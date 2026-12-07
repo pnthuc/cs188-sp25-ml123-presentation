@@ -1,4 +1,5 @@
 import pathlib
+import shutil
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -10,120 +11,121 @@ from pptx.enum.text import PP_ALIGN
 from pptx.enum.shapes import MSO_SHAPE
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
 ASSETS_DIR = BASE_DIR / "assets"
 ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 OUT_PPTX = BASE_DIR / "CS188-Sp25-ML123-Thien-Thuc.pptx"
+PUBLIC_PPTX = ROOT_DIR / "public" / "CS188-Sp25-ML123-Thien-Thuc.pptx"
 
-NAVY_BG = "#081122"
-CARD_BG = "#112240"
-GOLD = "#FDB515"
-CYAN = "#38BDF8"
-EMERALD = "#34D399"
-ROSE = "#FB7185"
-TEXT_LIGHT = "#F1F5F9"
+PAPER = "#F5F2E8"
+PAPER_2 = "#EBE6D6"
+INK = "#161D3F"
+COBALT = "#1F2BE0"
+VERMILION = "#C23B22"
+MUTED = "#5B627D"
 
 
 def style_ax(ax):
-    ax.set_facecolor(CARD_BG)
-    ax.tick_params(colors=TEXT_LIGHT, labelsize=9)
+    ax.set_facecolor(PAPER)
+    ax.tick_params(colors=INK, labelsize=9)
     for spine in ax.spines.values():
-        spine.set_color("#475569")
-    ax.xaxis.label.set_color(TEXT_LIGHT)
-    ax.yaxis.label.set_color(TEXT_LIGHT)
-    ax.title.set_color(GOLD)
+        spine.set_color(MUTED)
+    ax.xaxis.label.set_color(INK)
+    ax.yaxis.label.set_color(INK)
+    ax.title.set_color(COBALT)
 
 
 def generate_diagrams():
-    plt.rcParams["figure.facecolor"] = NAVY_BG
-    plt.rcParams["axes.facecolor"] = CARD_BG
-    plt.rcParams["text.color"] = TEXT_LIGHT
+    plt.rcParams["figure.facecolor"] = PAPER
+    plt.rcParams["axes.facecolor"] = PAPER
+    plt.rcParams["text.color"] = INK
 
     # 1. CS188 Lec 1-22 Map
-    fig, ax = plt.subplots(figsize=(8, 4.2), dpi=220)
-    ax.set_facecolor(NAVY_BG)
+    fig, ax = plt.subplots(figsize=(8, 4.0), dpi=220)
+    ax.set_facecolor(PAPER)
     ax.axis("off")
     boxes = [
-        (0.05, 0.55, 0.25, 0.3, "Lec 1–12\nSearch, CSP, Games\n(Môi trường biết trước)", "#1e3a5f"),
-        (0.37, 0.55, 0.25, 0.3, "Lec 13–19\nMDP & Bayes Nets\n(Xác suất & Tiện ích sẵn)", "#1e3a5f"),
-        (0.69, 0.55, 0.26, 0.3, "Lec 20–22\nMachine Learning 1–3\n(Học mô hình từ dữ liệu!)", "#78350f"),
-        (0.08, 0.12, 0.26, 0.26, "Lec 20: Naïve Bayes\nGenerative + Laplace k", "#0f3460"),
-        (0.38, 0.12, 0.26, 0.26, "Lec 21: Perceptron & Logistic\nDiscriminative + Softmax", "#0f3460"),
-        (0.68, 0.12, 0.27, 0.26, "Lec 22: Gradient & Neural Nets\nPhi tuyến + Backprop", "#064e3b"),
+        (0.04, 0.54, 0.27, 0.32, "Bài 1–12\nTìm kiếm và CSP\n(Mô hình cho trước)", PAPER_2),
+        (0.36, 0.54, 0.27, 0.32, "Bài 13–19\nMDP và Mạng Bayes\n(Bảng CPT và R có sẵn)", PAPER_2),
+        (0.68, 0.54, 0.28, 0.32, "Bài 20–22\nHọc máy 1–3\n(Tự học từ dữ liệu)", PAPER),
+        (0.06, 0.10, 0.27, 0.28, "Bài 20: Naïve Bayes\nMô hình sinh + Laplace k", PAPER),
+        (0.37, 0.10, 0.27, 0.28, "Bài 21: Perceptron\nTuyến tính + Softmax", PAPER),
+        (0.68, 0.10, 0.28, 0.28, "Bài 22: Mạng nơ-ron\nHạ gradient + Lan truyền ngược", PAPER),
     ]
     for x, y, w, h, txt, col in boxes:
-        rect = plt.Rectangle((x, y), w, h, facecolor=col, edgecolor=GOLD, lw=2)
+        rect = plt.Rectangle((x, y), w, h, facecolor=col, edgecolor=COBALT, lw=1.6)
         ax.add_patch(rect)
-        ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=9.5, fontweight="bold", color="#fff")
-    ax.annotate("", xy=(0.37, 0.70), xytext=(0.30, 0.70), arrowprops=dict(arrowstyle="->", color=CYAN, lw=2.5))
-    ax.annotate("", xy=(0.69, 0.70), xytext=(0.62, 0.70), arrowprops=dict(arrowstyle="->", color=GOLD, lw=2.5))
-    ax.annotate("", xy=(0.82, 0.38), xytext=(0.82, 0.55), arrowprops=dict(arrowstyle="->", color=GOLD, lw=2.2))
-    ax.set_title("Bản Đồ CS188 Spring 2025: Từ Dùng Mô Hình Có Sẵn Đến Tự Học", color=GOLD, fontsize=12, fontweight="bold")
+        ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=9.5, color=INK)
+    ax.annotate("", xy=(0.36, 0.70), xytext=(0.31, 0.70), arrowprops=dict(arrowstyle="->", color=COBALT, lw=1.8))
+    ax.annotate("", xy=(0.68, 0.70), xytext=(0.63, 0.70), arrowprops=dict(arrowstyle="->", color=COBALT, lw=1.8))
+    ax.annotate("", xy=(0.82, 0.38), xytext=(0.82, 0.54), arrowprops=dict(arrowstyle="->", color=COBALT, lw=1.8))
+    ax.set_title("Bản đồ CS188 Spring 2025: Từ dùng mô hình có sẵn đến tự học", color=COBALT, fontsize=11.5)
     fig.tight_layout()
     fig.savefig(ASSETS_DIR / "cs188_map.png", dpi=220)
     plt.close(fig)
 
     # 2. Naive Bayes DAG & Laplace k curve
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 4.0), dpi=220)
-    ax1.set_facecolor(CARD_BG)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 3.9), dpi=220)
+    ax1.set_facecolor(PAPER)
     ax1.axis("off")
-    ax1.set_title("Naïve Bayes DAG: P(Y) Π P(Fᵢ|Y)", fontsize=11, fontweight="bold", color=GOLD)
-    ax1.scatter([0.5], [0.8], s=900, color=GOLD, zorder=3)
-    ax1.text(0.5, 0.8, "Y", ha="center", va="center", color="#09111e", fontsize=13, fontweight="bold", zorder=4)
+    ax1.set_title("Mạng Bayes dạng sao: P(Y) Π P(Fᵢ|Y)", fontsize=10.5, color=COBALT)
+    ax1.scatter([0.5], [0.8], s=850, color=PAPER, edgecolors=COBALT, linewidths=2, zorder=3)
+    ax1.text(0.5, 0.8, "Y", ha="center", va="center", color=COBALT, fontsize=13, zorder=4)
     for fx, lbl in [(0.2, "F₁"), (0.5, "F₂"), (0.8, "Fₙ")]:
-        ax1.annotate("", xy=(fx, 0.32), xytext=(0.5, 0.72), arrowprops=dict(arrowstyle="->", color=CYAN, lw=2.2))
-        ax1.scatter([fx], [0.25], s=700, color="#173158", edgecolors=CYAN, linewidths=2, zorder=3)
-        ax1.text(fx, 0.25, lbl, ha="center", va="center", color="#fff", fontsize=11, fontweight="bold", zorder=4)
+        ax1.annotate("", xy=(fx, 0.32), xytext=(0.5, 0.72), arrowprops=dict(arrowstyle="->", color=COBALT, lw=1.6))
+        ax1.scatter([fx], [0.25], s=650, color=PAPER_2, edgecolors=INK, linewidths=1.5, zorder=3)
+        ax1.text(fx, 0.25, lbl, ha="center", va="center", color=INK, fontsize=11, zorder=4)
 
     style_ax(ax2)
     ks = np.linspace(0, 5, 100)
     p_unseen = (0 + ks) / (20 + ks * 10)
     p_seen = (8 + ks) / (20 + ks * 10)
-    ax2.plot(ks, p_unseen, color=ROSE, lw=2.5, label="Từ lạ c(w)=0 (k=0 → 0.000!)")
-    ax2.plot(ks, p_seen, color=EMERALD, lw=2.5, label="Từ quen c(w)=8")
-    ax2.scatter([0], [0], color=ROSE, s=70, zorder=5)
-    ax2.set_title("Ảnh Hưởng Hệ Số Laplace k", fontsize=11, fontweight="bold")
+    ax2.plot(ks, p_unseen, color=VERMILION, lw=2.2, label="Từ lạ c(w)=0 (k=0 cho 0.000)")
+    ax2.plot(ks, p_seen, color=COBALT, lw=2.2, label="Từ quen c(w)=8")
+    ax2.scatter([0], [0], color=VERMILION, s=60, zorder=5)
+    ax2.set_title("Ảnh hưởng của hệ số làm trơn Laplace k", fontsize=10.5)
     ax2.set_xlabel("k (độ mạnh Prior)")
     ax2.set_ylabel("P_LAP,k(w | Y)")
-    ax2.legend(facecolor=NAVY_BG, edgecolor="#475569", fontsize=8.5)
+    ax2.legend(facecolor=PAPER, edgecolor=MUTED, fontsize=8.5)
     fig.tight_layout()
     fig.savefig(ASSETS_DIR / "nb_dag_laplace.png", dpi=220)
     plt.close(fig)
 
     # 3. Perceptron vector update & XOR failure
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 4.0), dpi=220)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 3.9), dpi=220)
     style_ax(ax1)
-    ax1.axhline(0, color="#475569", lw=1)
-    ax1.axvline(0, color="#475569", lw=1)
-    ax1.quiver(0, 0, 1, 0.5, angles="xy", scale_units="xy", scale=1, color=CYAN, width=0.015, label="w cũ")
-    ax1.quiver(0, 0, -0.5, 1.5, angles="xy", scale_units="xy", scale=1, color=GOLD, width=0.015, label="x (y*=+1)")
-    ax1.quiver(0, 0, 0.5, 2.0, angles="xy", scale_units="xy", scale=1, color=EMERALD, width=0.018, label="w_new = w + x")
+    ax1.axhline(0, color=MUTED, lw=0.8)
+    ax1.axvline(0, color=MUTED, lw=0.8)
+    ax1.quiver(0, 0, 1, 0.5, angles="xy", scale_units="xy", scale=1, color=MUTED, width=0.015, label="w cũ")
+    ax1.quiver(0, 0, -0.5, 1.5, angles="xy", scale_units="xy", scale=1, color=VERMILION, width=0.015, label="x (y*=+1)")
+    ax1.quiver(0, 0, 0.5, 2.0, angles="xy", scale_units="xy", scale=1, color=COBALT, width=0.018, label="w_new = w + x")
     ax1.set_xlim(-1.5, 2.2)
     ax1.set_ylim(-0.5, 2.4)
-    ax1.set_title("Cập Nhật Vector: w ← w + y*·x", fontsize=11, fontweight="bold")
-    ax1.legend(facecolor=NAVY_BG, edgecolor="#475569", fontsize=8.5)
+    ax1.set_title("Cập nhật vector: w ← w + y*·x", fontsize=10.5)
+    ax1.legend(facecolor=PAPER, edgecolor=MUTED, fontsize=8.5)
 
     style_ax(ax2)
-    ax2.scatter([0, 1], [0, 1], color=ROSE, s=130, label="y = -1", zorder=4)
-    ax2.scatter([0, 1], [1, 0], color=CYAN, s=130, label="y = +1", zorder=4)
+    ax2.scatter([0, 1], [0, 1], color=VERMILION, s=110, label="y = -1", zorder=4)
+    ax2.scatter([0, 1], [1, 0], color=COBALT, s=110, label="y = +1", zorder=4)
     xs = np.linspace(-0.4, 1.4, 50)
-    ax2.plot(xs, 1.1 - xs, "--", color=GOLD, lw=2, label="Đường thẳng bất lực!")
+    ax2.plot(xs, 1.1 - xs, "--", color=INK, lw=1.8, label="Đường thẳng không tách được")
     ax2.set_xlim(-0.35, 1.35)
     ax2.set_ylim(-0.35, 1.35)
-    ax2.set_title("Bài Toán XOR (Không Tách Tuyến Tính)", fontsize=11, fontweight="bold")
-    ax2.legend(facecolor=NAVY_BG, edgecolor="#475569", fontsize=8.5)
+    ax2.set_title("Bài toán XOR (không tách tuyến tính)", fontsize=10.5)
+    ax2.legend(facecolor=PAPER, edgecolor=MUTED, fontsize=8.5)
     fig.tight_layout()
     fig.savefig(ASSETS_DIR / "perceptron_update_xor.png", dpi=220)
     plt.close(fig)
 
     # 4. Sigmoid & Softmax
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 3.8), dpi=220)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 3.7), dpi=220)
     style_ax(ax1)
     z = np.linspace(-6, 6, 200)
     sig = 1 / (1 + np.exp(-z))
-    ax1.plot(z, sig, color=GOLD, lw=3)
-    ax1.axhline(0.5, color="#64748b", ls="--", lw=1)
-    ax1.axvline(0, color="#64748b", ls="--", lw=1)
-    ax1.set_title("Hàm Sigmoid σ(z) = 1/(1+e⁻ᶻ)", fontsize=11, fontweight="bold")
+    ax1.plot(z, sig, color=COBALT, lw=2.5)
+    ax1.axhline(0.5, color=MUTED, ls="--", lw=1)
+    ax1.axvline(0, color=MUTED, ls="--", lw=1)
+    ax1.set_title("Hàm Sigmoid σ(z) = 1/(1+e⁻ᶻ)", fontsize=10.5)
     ax1.set_xlabel("z = w · f(x)")
     ax1.set_ylabel("P(y=+1 | x)")
 
@@ -131,27 +133,27 @@ def generate_diagrams():
     classes = ["Lớp A\n(z=2.0)", "Lớp B\n(z=1.0)", "Lớp C\n(z=0.1)"]
     scores = np.array([2.0, 1.0, 0.1])
     probs = np.exp(scores) / np.sum(np.exp(scores))
-    bars = ax2.bar(classes, probs, color=[GOLD, CYAN, EMERALD])
+    bars = ax2.bar(classes, probs, color=[COBALT, MUTED, VERMILION])
     for b, p in zip(bars, probs):
-        ax2.text(b.get_x() + b.get_width() / 2, p + 0.02, f"{p:.2f}", ha="center", color="#fff", fontsize=9.5, fontweight="bold")
+        ax2.text(b.get_x() + b.get_width() / 2, p + 0.02, f"{p:.2f}", ha="center", color=INK, fontsize=9.5)
     ax2.set_ylim(0, 0.8)
-    ax2.set_title("Softmax: Biến Điểm Số Thành Xác Suất", fontsize=11, fontweight="bold")
+    ax2.set_title("Softmax: chuẩn hóa điểm số thành xác suất", fontsize=10.5)
     fig.tight_layout()
     fig.savefig(ASSETS_DIR / "sigmoid_softmax.png", dpi=220)
     plt.close(fig)
 
     # 5. Gradient Descent alpha comparison
-    fig, axes = plt.subplots(1, 3, figsize=(9.0, 3.3), dpi=220)
+    fig, axes = plt.subplots(1, 3, figsize=(9.0, 3.2), dpi=220)
     xs = np.linspace(-4, 4, 200)
     ys = 0.5 * xs ** 2
     configs = [
-        ("α = 0.05 (Quá nhỏ)", 0.05, CYAN),
-        ("α = 0.35 (Chuẩn đẹp)", 0.35, EMERALD),
-        ("α = 1.08 (Nổ phân kỳ!)", 1.08, ROSE),
+        ("α = 0.05 (Quá nhỏ)", 0.05, MUTED),
+        ("α = 0.35 (Hội tụ tốt)", 0.35, COBALT),
+        ("α = 1.08 (Phân kỳ)", 1.08, VERMILION),
     ]
     for ax, (ttl, alpha, col) in zip(axes, configs):
         style_ax(ax)
-        ax.plot(xs, ys, color="#64748b", lw=2)
+        ax.plot(xs, ys, color=INK, lw=1.4, alpha=0.55)
         w = -3.2
         ws, ls = [w], [0.5 * w * w]
         for _ in range(7):
@@ -161,137 +163,147 @@ def generate_diagrams():
             ws.append(w)
             ls.append(0.5 * w * w)
         ax.plot(ws, ls, "o-", color=col, lw=2, markersize=5)
-        ax.set_title(ttl, fontsize=10, fontweight="bold", color=col)
+        ax.set_title(ttl, fontsize=9.5, color=col)
         ax.set_ylim(0, 8.5)
     fig.tight_layout()
     fig.savefig(ASSETS_DIR / "gd_alpha_compare.png", dpi=220)
     plt.close(fig)
 
     # 6. MLP XOR space warping
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 3.8), dpi=220)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 3.7), dpi=220)
     style_ax(ax1)
     gx, gy = np.meshgrid(np.linspace(-0.3, 1.3, 120), np.linspace(-0.3, 1.3, 120))
-    # Approximate XOR contour via 2 hidden units
     h1 = np.tanh(3.5 * (gx + gy - 0.5))
     h2 = np.tanh(3.5 * (gx + gy - 1.5))
     z_out = 4.0 * (h1 - h2 - 0.5)
-    ax1.contourf(gx, gy, z_out, levels=[-10, 0, 10], colors=["#3f1d2b", "#0f3a52"], alpha=0.85)
-    ax1.scatter([0, 1], [0, 1], color=ROSE, s=110, edgecolors="#fff", zorder=4)
-    ax1.scatter([0, 1], [1, 0], color=CYAN, s=110, edgecolors="#fff", zorder=4)
-    ax1.set_title("Không Gian Đầu Vào (x₁, x₂) — Biên Phi Tuyến", fontsize=10.5, fontweight="bold")
+    ax1.contourf(gx, gy, z_out, levels=[-10, 0, 10], colors=["#F5D5CE", "#D7DCF8"], alpha=0.85)
+    ax1.scatter([0, 1], [0, 1], color=VERMILION, s=100, edgecolors=INK, zorder=4)
+    ax1.scatter([0, 1], [1, 0], color=COBALT, s=100, edgecolors=INK, zorder=4)
+    ax1.set_title("Không gian đầu vào (x₁, x₂) — biên phi tuyến", fontsize=10)
 
     style_ax(ax2)
-    pts = [(0, 0, ROSE), (1, 1, ROSE), (0, 1, CYAN), (1, 0, CYAN)]
+    pts = [(0, 0, VERMILION), (1, 1, VERMILION), (0, 1, COBALT), (1, 0, COBALT)]
     for x1, x2, col in pts:
         v1 = np.tanh(3.5 * (x1 + x2 - 0.5))
         v2 = np.tanh(3.5 * (x1 + x2 - 1.5))
-        ax2.scatter([v1], [v2], color=col, s=120, edgecolors="#fff", zorder=4)
+        ax2.scatter([v1], [v2], color=col, s=110, edgecolors=INK, zorder=4)
     lx = np.linspace(-1.1, 1.1, 50)
-    ax2.plot(lx, lx - 0.3, "--", color=GOLD, lw=2.2, label="Tách tuyến tính được!")
-    ax2.set_title("Không Gian Ẩn (h₁, h₂) — Đã Tách Thẳng!", fontsize=10.5, fontweight="bold")
-    ax2.legend(facecolor=NAVY_BG, edgecolor="#475569", fontsize=8.5)
+    ax2.plot(lx, lx - 0.3, "--", color=INK, lw=1.8, label="Tách tuyến tính được")
+    ax2.set_title("Không gian ẩn (h₁, h₂) — đã tách thẳng", fontsize=10)
+    ax2.legend(facecolor=PAPER, edgecolor=MUTED, fontsize=8.5)
     fig.tight_layout()
     fig.savefig(ASSETS_DIR / "mlp_xor_warping.png", dpi=220)
     plt.close(fig)
 
     # 7. Backprop graph
-    fig, ax = plt.subplots(figsize=(8.8, 3.4), dpi=220)
-    ax.set_facecolor(NAVY_BG)
+    fig, ax = plt.subplots(figsize=(8.8, 3.2), dpi=220)
+    ax.set_facecolor(PAPER)
     ax.axis("off")
     nodes = [
-        (0.08, "Input\nx, w, b"),
+        (0.08, "Đầu vào\nx, w, b"),
         (0.28, "u = w·x"),
         (0.48, "z = u + b"),
         (0.68, "ŷ = σ(z)"),
-        (0.88, "Loss L"),
+        (0.88, "Mất mát L"),
     ]
     for i, (nx, lbl) in enumerate(nodes):
-        rect = plt.Rectangle((nx - 0.07, 0.35), 0.14, 0.32, facecolor=CARD_BG, edgecolor=GOLD, lw=2)
+        rect = plt.Rectangle((nx - 0.07, 0.35), 0.14, 0.32, facecolor=PAPER_2, edgecolor=COBALT, lw=1.6)
         ax.add_patch(rect)
-        ax.text(nx, 0.51, lbl, ha="center", va="center", fontsize=10, fontweight="bold", color="#fff")
+        ax.text(nx, 0.51, lbl, ha="center", va="center", fontsize=10, color=INK)
         if i < len(nodes) - 1:
             nx2 = nodes[i + 1][0]
             ax.annotate("", xy=(nx2 - 0.075, 0.57), xytext=(nx + 0.075, 0.57),
-                        arrowprops=dict(arrowstyle="->", color=EMERALD, lw=2))
+                        arrowprops=dict(arrowstyle="->", color=COBALT, lw=1.8))
             ax.annotate("", xy=(nx + 0.075, 0.43), xytext=(nx2 - 0.075, 0.43),
-                        arrowprops=dict(arrowstyle="->", color=ROSE, lw=2))
-    ax.text(0.5, 0.80, "Forward Pass (Tính giá trị từ trái → phải)", ha="center", color=EMERALD, fontsize=10.5, fontweight="bold")
-    ax.text(0.5, 0.18, "Backward Pass — Chain Rule: ∂L/∂w = (∂L/∂ŷ)(∂ŷ/∂z)(∂z/∂u)(∂u/∂w)", ha="center", color=ROSE, fontsize=10.5, fontweight="bold")
+                        arrowprops=dict(arrowstyle="->", color=VERMILION, lw=1.8))
+    ax.text(0.5, 0.80, "Lan truyền xuôi (trái sang phải)", ha="center", color=COBALT, fontsize=10.5)
+    ax.text(0.5, 0.18, "Lan truyền ngược — Quy tắc dây chuyền: ∂L/∂w = (∂L/∂ŷ)(∂ŷ/∂z)(∂z/∂u)(∂u/∂w)", ha="center", color=VERMILION, fontsize=10)
     fig.tight_layout()
     fig.savefig(ASSETS_DIR / "backprop_graph.png", dpi=220)
     plt.close(fig)
 
 
-def add_slide_chrome(slide, act, title, presenter_tag, slide_num, total_slides):
+def add_slide_chrome(slide, act, title, presenter_tag, timing_str, slide_num, total_slides):
     bg = slide.background
     fill = bg.fill
     fill.solid()
-    fill.fore_color.rgb = RGBColor(8, 17, 34)
+    fill.fore_color.rgb = RGBColor(245, 242, 232)
 
-    # Top gold accent bar
-    bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.08))
-    bar.fill.solid()
-    bar.fill.fore_color.rgb = RGBColor(253, 181, 21)
-    bar.line.fill.background()
+    # Top cobalt hairline
+    top_line = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.55), Inches(0.62), Inches(12.233), Inches(0.02))
+    top_line.fill.solid()
+    top_line.fill.fore_color.rgb = RGBColor(31, 43, 224)
+    top_line.line.fill.background()
 
-    # Act pill text
-    tb_act = slide.shapes.add_textbox(Inches(0.6), Inches(0.22), Inches(8.5), Inches(0.35))
+    # Bottom cobalt hairline
+    bot_line = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.55), Inches(6.95), Inches(12.233), Inches(0.02))
+    bot_line.fill.solid()
+    bot_line.fill.fore_color.rgb = RGBColor(31, 43, 224)
+    bot_line.line.fill.background()
+
+    # Header left: chapter
+    tb_act = slide.shapes.add_textbox(Inches(0.55), Inches(0.24), Inches(5.8), Inches(0.32))
     p_act = tb_act.text_frame.paragraphs[0]
-    p_act.text = act.upper()
-    p_act.font.size = Pt(11)
-    p_act.font.bold = True
-    p_act.font.color.rgb = RGBColor(253, 181, 21)
+    p_act.text = act
+    p_act.font.name = "IBM Plex Mono"
+    p_act.font.size = Pt(10.5)
+    p_act.font.color.rgb = RGBColor(22, 29, 63)
 
-    # Presenter badge
-    tb_pres = slide.shapes.add_textbox(Inches(9.5), Inches(0.20), Inches(3.25), Inches(0.38))
+    # Header right: presenter + timing + page
+    tb_pres = slide.shapes.add_textbox(Inches(6.4), Inches(0.24), Inches(6.38), Inches(0.32))
     p_pres = tb_pres.text_frame.paragraphs[0]
-    p_pres.text = presenter_tag
+    p_pres.text = f"{presenter_tag}   |   {timing_str}   |   Trang {slide_num} / {total_slides}"
     p_pres.alignment = PP_ALIGN.RIGHT
-    p_pres.font.size = Pt(11.5)
-    p_pres.font.bold = True
-    p_pres.font.color.rgb = RGBColor(56, 189, 248)
+    p_pres.font.name = "IBM Plex Mono"
+    p_pres.font.size = Pt(10.5)
+    if "Thức" in presenter_tag and "Thiện" not in presenter_tag:
+        p_pres.font.color.rgb = RGBColor(194, 59, 34)
+    else:
+        p_pres.font.color.rgb = RGBColor(31, 43, 224)
 
     # Title
-    tb_title = slide.shapes.add_textbox(Inches(0.6), Inches(0.55), Inches(12.1), Inches(0.7))
+    tb_title = slide.shapes.add_textbox(Inches(0.55), Inches(0.75), Inches(12.23), Inches(0.65))
     p_title = tb_title.text_frame.paragraphs[0]
     p_title.text = title
-    p_title.font.size = Pt(26)
-    p_title.font.bold = True
-    p_title.font.color.rgb = RGBColor(255, 255, 255)
+    p_title.font.name = "Newsreader"
+    p_title.font.size = Pt(24)
+    p_title.font.color.rgb = RGBColor(31, 43, 224)
 
     # Footer
-    tb_foot = slide.shapes.add_textbox(Inches(0.6), Inches(7.05), Inches(12.1), Inches(0.32))
+    tb_foot = slide.shapes.add_textbox(Inches(0.55), Inches(7.03), Inches(12.23), Inches(0.30))
     p_foot = tb_foot.text_frame.paragraphs[0]
-    p_foot.text = f"UC Berkeley CS188 Spring 2025 (Lec 20–22) • Tống Phúc Thiện & Phan Ngọc Thức    |    Slide {slide_num} / {total_slides}"
-    p_foot.font.size = Pt(10)
-    p_foot.font.color.rgb = RGBColor(148, 163, 184)
+    p_foot.text = "UC Berkeley CS188 Spring 2025 (Bài 20–22) — Tống Phúc Thiện và Phan Ngọc Thức"
+    p_foot.font.name = "IBM Plex Mono"
+    p_foot.font.size = Pt(9.5)
+    p_foot.font.color.rgb = RGBColor(91, 98, 125)
 
 
-def add_bullets_card(slide, left, top, width, height, heading, bullets, border_rgb=(56, 189, 248)):
-    box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(left), Inches(top), Inches(width), Inches(height))
+def add_monograph_panel(slide, left, top, width, height, heading, bullets, recessed=False):
+    box = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(left), Inches(top), Inches(width), Inches(height))
     box.fill.solid()
-    box.fill.fore_color.rgb = RGBColor(17, 34, 64)
-    box.line.color.rgb = RGBColor(*border_rgb)
-    box.line.width = Pt(1.5)
+    box.fill.fore_color.rgb = RGBColor(235, 230, 214) if recessed else RGBColor(245, 242, 232)
+    box.line.color.rgb = RGBColor(31, 43, 224)
+    box.line.width = Pt(0.75)
 
     tf = box.text_frame
     tf.word_wrap = True
-    tf.margin_left = Inches(0.22)
-    tf.margin_right = Inches(0.22)
-    tf.margin_top = Inches(0.16)
+    tf.margin_left = Inches(0.20)
+    tf.margin_right = Inches(0.20)
+    tf.margin_top = Inches(0.14)
 
     p0 = tf.paragraphs[0]
     p0.text = heading
-    p0.font.size = Pt(16)
-    p0.font.bold = True
-    p0.font.color.rgb = RGBColor(253, 181, 21)
+    p0.font.name = "Plus Jakarta Sans"
+    p0.font.size = Pt(14.5)
+    p0.font.color.rgb = RGBColor(31, 43, 224)
     p0.space_after = Pt(8)
 
     for b in bullets:
         p = tf.add_paragraph()
-        p.text = "• " + b
-        p.font.size = Pt(13.5)
-        p.font.color.rgb = RGBColor(226, 232, 240)
+        p.text = b
+        p.font.name = "Plus Jakarta Sans"
+        p.font.size = Pt(13)
+        p.font.color.rgb = RGBColor(22, 29, 63)
         p.space_after = Pt(6)
 
 
@@ -303,250 +315,233 @@ def build_pptx():
     blank = prs.slide_layouts[6]
 
     specs = [
-        ("Mở Đầu", "Hành Trình Dạy Máy Biết Học: Từ Nhà Thống Kê Ngây Thơ Đến Bộ Não Nơ-ron", "[Thiện & Thức]",
-         [("UC Berkeley CS188 • Spring 2025 • Lectures 20, 21, 22", [
-             "Trình bày: Tống Phúc Thiện (24120141) & Phan Ngọc Thức (24120228)",
-             "Cấu trúc 3 hồi kịch tính + 4 Demo tương tác trực tiếp trên Web Deck",
-             "Mục tiêu: Hiểu bản chất toán học và trực giác hình học của ML 1, 2, 3"
-         ])], None, "Chào mừng thầy/cô và các bạn đến với bài thuyết trình CS188 Spring 2025 Lectures 20–22."),
+        ("Mở đầu", "Từ nhà thống kê ngây thơ đến mạng nơ-ron", "Thiện và Thức", "45p 00:00–01:30 | 73p 00:00–02:00",
+         [("UC Berkeley CS188 Spring 2025 — Bài giảng 20, 21 và 22", [
+             "Trình bày: Tống Phúc Thiện (24120141) và Phan Ngọc Thức (24120228)",
+             "Cấu trúc 30 trang trình chiếu luân phiên cả ba phần cùng 5 mô phỏng tương tác trên Web Deck",
+             "Chuyển dịch từ dùng mô hình có sẵn sang tự học từ dữ liệu quan sát"
+         ])], None, "Chuyền mic cho Thiện (Trang 2)\n\nChào mừng thầy, cô và các bạn đến với phần trình bày CS188 Bài 20–22."),
 
-        ("Mở Đầu • Bức Tranh CS188", "Bước Ngoặt Lịch Sử Trong CS188 (Lec 1–19 → Lec 20–22)", "[Thiện]",
-         [("Từ Dùng Mô Hình Sẵn Sang Tự Học", [
-             "Lec 1–19 (Search, CSP, MDP, Bayes Nets): con người cung cấp sẵn bản đồ, hàm R, bảng CPT.",
-             "Lec 20–22 (Machine Learning): tự động học tham số mô hình từ dữ liệu gán nhãn (x, y*)."
-         ])], "cs188_map.png", "Giải thích chuyển dịch từ AI cổ điển dùng luật sẵn sang Machine Learning học từ dữ liệu."),
+        ("Mở đầu — Toàn cảnh CS188", "Bước chuyển CS188 từ Bài 1–19 sang Học máy", "Thiện", "45p 01:30–03:00 | 73p 02:00–05:00",
+         [("Giai đoạn 1 (Bài 1–19) sang Giai đoạn 2 (Bài 20–22)", [
+             "Tìm kiếm, CSP, MDP và Mạng Bayes giả định mô hình đã cho sẵn.",
+             "Học máy ước lượng tham số mô hình trực tiếp từ tập dữ liệu gán nhãn (x, y*)."
+         ])], "cs188_map.png", "Chuyền mic cho Thức (Trang 3)\n\nGiải thích bước ngoặt từ AI dùng luật sẵn sang Học máy."),
 
-        ("Mở Đầu • Cốt Truyện 3 Hồi", "Lộ Trình 3 Hồi Kịch Tính", "[Thiện & Thức]",
-         [("Hồi 1: Nhà Thống Kê Ngây Thơ (Lec 20)", ["Naïve Bayes: đếm tần suất P(Y, F₁..Fₙ) + Laplace Smoothing."]),
-          ("Hồi 2: Đường Thẳng Tàn Nhẫn (Lec 21)", ["Perceptron & Logistic Regression: vẽ ranh giới w·f(x)=0, Sigmoid/Softmax."]),
-          ("Hồi 3: Bộ Não Nơ-ron (Lec 22)", ["Gradient Descent, Activation phi tuyến giải XOR & Backpropagation."])],
-         None, "Giới thiệu mạch truyện 3 hồi: mỗi hồi giải quyết điểm yếu của hồi trước."),
+        ("Mở đầu — Cấu trúc ba phần", "Ba bài toán nối tiếp nhau trong Bài 20–22", "Thức", "45p 03:00–04:30 | 73p 05:00–07:00",
+         [("Bài 20: Naïve Bayes", ["Học phân phối sinh P(Y, F) bằng đếm tần suất và làm trơn Laplace."]),
+          ("Bài 21: Perceptron và Logistic", ["Học trực tiếp siêu phẳng tuyến tính w·f(x) = 0 và xác suất Sigmoid/Softmax."]),
+          ("Bài 22: Hạ gradient và Mạng nơ-ron", ["Tối ưu liên tục bằng đạo hàm và học đặc trưng phi tuyến nhiều tầng."])],
+         None, "Chuyền mic cho Thiện (Trang 4)\n\nGiới thiệu mạch nối tiếp giữa ba bài giảng."),
 
-        ("Hồi 1 • Naïve Bayes", "Bài Toán Phân Loại & Mô Hình Sinh (Generative)", "[Thiện]",
-         [("Classification: Input x → Nhãn y", [
-             "Email Spam/Ham, nhận dạng chữ số viết tay 0–9, chẩn đoán y tế.",
-             "Model-Based: học P(Y, F₁..Fₙ) rồi dùng quy tắc Bayes suy ra P(Y | F₁..Fₙ)."
-         ])], "nb_dag_laplace.png", "Phân biệt bài toán Classification và mô hình Bayes Net dạng sao của Naïve Bayes."),
+        ("Phần 1 — Naïve Bayes (Bài 20)", "Bài 20: Phân loại có giám sát và mô hình sinh", "Thiện", "45p 04:30–06:00 | 73p 07:00–09:30",
+         [("Đặt bài toán phân loại", [
+             "Đầu vào x là thư điện tử hoặc lưới điểm ảnh; đầu ra y là nhãn rời rạc.",
+             "Mô hình sinh xây dựng phân phối đồng thời P(Y, F₁, ..., Fₙ) rồi áp dụng quy tắc Bayes."
+         ])], "nb_dag_laplace.png", "Thiện giữ mic sang Trang 5\n\nTrình bày bài toán phân loại và tư duy mô hình sinh."),
 
-        ("Hồi 1 • Naïve Bayes", "Giả Định 'Ngây Thơ' & Suy Luận 3 Bước", "[Thiện]",
-         [("Công Thức Cốt Lõi", [
-             "Giả định độc lập có điều kiện: P(Y, F₁..Fₙ) = P(Y) · Πᵢ P(Fᵢ | Y).",
+        ("Phần 1 — Naïve Bayes (Bài 20)", "Cấu trúc mạng Bayes và độc lập có điều kiện", "Thiện", "45p 06:00–07:30 | 73p 09:30–12:00",
+         [("Giả định độc lập có điều kiện", [
+             "P(Y, F₁, ..., Fₙ) = P(Y) Π P(Fᵢ | Y).",
+             "Giảm số lượng tham số từ hàm mũ O(2ⁿ) xuống tuyến tính O(n)."
+         ])], "nb_dag_laplace.png", "Chuyền mic cho Thức (Trang 6)\n\nGiải thích đồ thị hình sao và ý nghĩa giả định độc lập."),
+
+        ("Phần 1 — Naïve Bayes (Bài 20)", "Quy trình suy luận hậu nghiệm và miền logarit", "Thức", "45p 07:30–09:00 | 73p 12:00–14:30",
+         [("Ba bước suy luận hậu nghiệm", [
              "Bước 1 (Joint): tính P(y) Π P(fᵢ | y) cho từng nhãn y.",
-             "Bước 2 (Evidence): cộng theo y ra P(f₁..fₙ).",
-             "Bước 3 (Normalize): chia Bước 1 cho Bước 2."
-         ])], None, "Nhấn mạnh giả định ngây thơ giảm số tham số từ hàm mũ xuống tuyến tính."),
+             "Bước 2 (Evidence): cộng theo y để ra P(f₁..fₙ).",
+             "Bước 3 (Normalize): chia Bước 1 cho Bước 2; dùng tổng logarit để tránh tràn số dưới."
+         ])], None, "Thức giữ mic sang Trang 7\n\nTrình bày 3 bước suy luận và kỹ thuật tính trong miền logarit."),
 
-        ("Hồi 1 • Naïve Bayes", "Bag-of-Words: Khi Naïve Bayes Đọc Email", "[Thiện]",
-         [("Mô Hình Túi Từ", [
-             "Mỗi vị trí từ i là một đặc trưng Wᵢ dùng chung bảng P(W | Y).",
-             "P(spam | w₁..wₙ) ∝ P(spam) · Πᵢ P(wᵢ | spam).",
-             "Xử lý được email độ dài bất kỳ với từ điển |V| cố định."
-         ])], None, "Giải thích Bag-of-Words giúp xử lý văn bản có độ dài thay đổi."),
-
-        ("Hồi 1 • Naïve Bayes", "Empirical Risk Minimization & Overfitting", "[Thiện]",
-         [("Chia Tập Dữ Liệu Chuẩn Mực", [
-             "Training Set: học tham số P(Y), P(W|Y).",
-             "Held-Out (Validation) Set: tinh chỉnh siêu tham số k.",
-             "Test Set: đo Accuracy = (TP+TN)/(TP+FP+TN+FN) trên dữ liệu mới."
+        ("Phần 1 — Naïve Bayes (Bài 20)", "Mô hình túi từ và đặc trưng điểm ảnh", "Thức", "45p 09:00–10:30 | 73p 14:30–17:00",
+         [("Mô hình túi từ (Bag-of-Words)", [
+             "Mỗi vị trí từ i dùng chung bảng phân phối P(W | Y) trên từ điển |V|.",
+             "P(spam | w₁..wₙ) ∝ P(spam) Π P(wᵢ | spam)."
          ]),
-          ("Bóng Ma Overfitting (MLE)", [
-              "P_MLE(w|y) = c(w,y)/c(y): chỉ 1 từ mới (c=0) làm cả tích sập về 0!"
-          ])], None, "Nhắc lại nguyên lý ERM và tại sao MLE thuần túy bị Overfitting."),
+          ("Tỷ lệ cược đặc trưng", [
+              "Các từ như free, winner có tỷ lệ P(w|spam)/P(w|ham) rất cao.",
+              "Các từ như deadline, lecture nghiêng mạnh về nhãn ham."
+          ])], None, "Chuyền mic cho Thiện (Trang 8)\n\nGiải thích cách Bag-of-Words biểu diễn văn bản có độ dài tùy ý."),
 
-        ("Hồi 1 • Naïve Bayes", "Cứu Tinh Laplace Smoothing (k)", "[Thiện]",
-         [("Công Thức CS188 Sp25", [
+        ("Phần 1 — Naïve Bayes (Bài 20)", "Ước lượng MLE và ba tập dữ liệu", "Thiện", "45p 10:30–12:00 | 73p 17:00–19:30",
+         [("Ba tập dữ liệu tách biệt", [
+             "Tập huấn luyện học tham số P(Y), P(W|Y).",
+             "Tập kiểm định (Held-Out) tinh chỉnh siêu tham số k.",
+             "Tập kiểm tra (Test) đo độ tổng quát hóa cuối cùng."
+         ]),
+          ("Ước lượng hợp lý cực đại (MLE)", [
+              "P_MLE(x) = c(x) / N là tần suất tương đối trên tập huấn luyện.",
+              "Nếu một từ mới có c(w, y) = 0, xác suất MLE bằng 0."
+          ])], None, "Thiện giữ mic sang Trang 9\n\nNhấn mạnh nguyên tắc tách bạch tập dữ liệu và nhược điểm MLE."),
+
+        ("Phần 1 — Naïve Bayes (Bài 20)", "Quá khớp và phép làm trơn Laplace", "Thiện", "45p 12:00–13:30 | 73p 19:30–22:00",
+         [("Công thức làm trơn Laplace", [
              "P_{LAP,k}(x) = (c(x) + k) / (N + k·|X|).",
-             "k = 0: MLE thuần túy (dính bẫy xác suất 0!).",
-             "k > 0: giả vờ đã thấy mỗi kết quả thêm k lần — k là độ mạnh của Prior."
-         ])], "nb_dag_laplace.png", "Trình bày công thức Laplace Smoothing và đồ thị ảnh hưởng của k."),
+             "Với k = 0 (MLE), một từ chưa thấy kéo tích xác suất về 0.0000.",
+             "Với k > 0, giả sử đã quan sát mỗi kết quả thêm k lần."
+         ])], "nb_dag_laplace.png", "Chuyền mic cho Thức (Trang 10 - Mô phỏng 1)\n\nPhân tích vai trò của k và chuẩn bị chạy Mô phỏng 1."),
 
-        ("Hồi 1 • Demo Live #1", "Demo 1: Bộ Lọc Spam Naïve Bayes & Laplace (k)", "[Thiện]",
-         [("Chạy Trực Tiếp Trên Web Deck (Slide 9)", [
-             "Nhập email tiếng Việt/Anh chứa từ lạ ('hcmus', 'freeship').",
-             "Bấm k = 0 để chứng kiến tích xác suất sập về 0.0000.",
-             "Tăng k ≥ 1 để giải cứu dự đoán ngay lập tức!"
-         ])], None, "Chuyển sang trình duyệt chạy Demo 1 trực tiếp cho cả lớp xem."),
+        ("Phần 1 — Mô phỏng 1", "Mô phỏng 1: Bộ lọc Spam Naïve Bayes và hệ số Laplace", "Thức", "45p 13:30–15:30 | 73p 22:00–25:00",
+         [("Thực hành trực tiếp trên Slidev Web Deck (Trang 10)", [
+             "Chọn mẫu thư chứa từ chưa gặp như hcmus hoặc freeship.",
+             "Đặt k = 0 để quan sát tích xác suất sập về 0.0000.",
+             "Tăng k lên 1.0 để khôi phục dự đoán chính xác."
+         ])], None, "Cùng dẫn Câu hỏi Phần 1: Thiện và Thức (Trang 11)\n\nChạy Mô phỏng 1 trực tiếp trên Slidev."),
 
-        ("Hồi 1 • Tổng Kết", "Giới Hạn Của Nhà Thống Kê & Quiz Hồi 1", "[Thiện]",
-         [("Tóm Tắt & Chuyển Giao", [
-             "Naïve Bayes nhanh nhưng lãng phí công học cả phân phối sinh P(X|Y).",
-             "Câu hỏi chuyển hồi: Tại sao không vẽ thẳng đường ranh giới phân tách?"
-         ])], None, "Mở Quiz Hồi 1 và chuyển mic cho Phan Ngọc Thức."),
+        ("Phần 1 — Đánh giá và Kiểm tra", "Đánh giá Naïve Bayes và câu hỏi kiểm tra", "Thiện và Thức", "45p 15:30–17:00 | 73p 25:00–27:00",
+         [("Tổng kết Phần 1", [
+             "Độ chính xác Accuracy = (TP + TN) / (TP + FP + TN + FN).",
+             "Hạn chế: phải học cả P(X|Y) thay vì tập trung vào ranh giới quyết định."
+         ])], None, "Chuyền mic cho Thiện (Trang 12)\n\nChạy ClassroomQuiz act1 và chuyển sang Bài 21."),
 
-        ("Hồi 2 • Perceptron", "Bước Ngoặt Discriminative: Vẽ Ranh Giới Quyết Định", "[Thức]",
-         [("Linear Classifier", [
+        ("Phần 2 — Perceptron và Logistic (Bài 21)", "Bài 21: Bộ phân loại tuyến tính và siêu phẳng", "Thiện", "45p 17:00–18:30 | 73p 27:00–29:30",
+         [("Quy tắc quyết định nhị phân", [
              "Dự đoán y = +1 nếu w·f(x) ≥ 0, ngược lại y = -1.",
-             "w là vector pháp tuyến vuông góc với siêu phẳng w·f(x) = 0."
-         ])], None, "Mở đầu Hồi 2: chuyển từ mô hình sinh sang phân biệt trực tiếp."),
+             "Vector trọng số w vuông góc với siêu phẳng phân cách w·f(x) = 0."
+         ])], None, "Thiện giữ mic sang Trang 13\n\nMở đầu Bài 21 với tư duy phân biệt trực tiếp."),
 
-        ("Hồi 2 • Perceptron", "Binary Perceptron: Học Từ Sai Lầm", "[Thức]",
-         [("Quy Tắc Cập Nhật (CS188 Lec 21)", [
-             "Khởi tạo w = 0. Duyệt từng mẫu (x, y*).",
-             "Nếu đoán ĐÚNG (y = y*): giữ nguyên w!",
-             "Nếu đoán SAI (y ≠ y*): w ← w + y* · f(x)."
-         ])], "perceptron_update_xor.png", "Giải thích trực giác hình học khi cộng/trừ vector f(x)."),
+        ("Phần 2 — Perceptron và Logistic (Bài 21)", "Thuật toán Binary Perceptron", "Thiện", "45p 18:30–20:00 | 73p 29:30–32:00",
+         [("Quy trình học dựa trên sai lầm", [
+             "Khởi tạo w = 0; duyệt từng mẫu (x, y*).",
+             "Nếu đoán đúng (y = y*): giữ nguyên w.",
+             "Nếu đoán sai (y ≠ y*): cập nhật w ← w + y*·f(x)."
+         ])], "perceptron_update_xor.png", "Chuyền mic cho Thức (Trang 14)\n\nGiải thích trực giác hình học của phép cộng trừ vector f(x)."),
 
-        ("Hồi 2 • Perceptron", "Multiclass Perceptron: Cuộc Đua Điểm Số", "[Thức]",
-         [("Quy Tắc Đa Lớp", [
-             "Mỗi lớp y có vector trọng số riêng w_y; dự đoán y = argmax_{y'} w_{y'}·f(x).",
-             "Nếu sai (y ≠ y*): hạ lớp nhầm w_y ← w_y - f(x), tăng lớp đúng w_{y*} ← w_{y*} + f(x)."
-         ])], None, "Mở rộng Binary Perceptron lên K lớp."),
+        ("Phần 2 — Perceptron và Logistic (Bài 21)", "Multiclass Perceptron", "Thức", "45p 20:00–21:30 | 73p 32:00–34:30",
+         [("Quy tắc đa lớp", [
+             "Mỗi lớp y có vector w_y riêng; dự đoán y = argmax_{y'} w_{y'}·f(x).",
+             "Khi sai (y ≠ y*): w_y ← w_y - f(x) và w_{y*} ← w_{y*} + f(x)."
+         ])], None, "Thức giữ mic sang Trang 15 (Mô phỏng 2)\n\nMở rộng Binary Perceptron lên nhiều lớp."),
 
-        ("Hồi 2 • Demo Live #2", "Demo 2: Huấn Luyện Perceptron 2D Từng Bước", "[Thức]",
-         [("Chạy Trực Tiếp Trên Web Deck (Slide 14)", [
-             "Thử 3 preset: Tách Tuyến Tính (AND/OR), Dữ Liệu Nhiễu, và Bài Toán XOR.",
-             "Quan sát half-space shading, vector pháp tuyến w và bước sửa sai w_new = w + y*x."
-         ])], None, "Chuyển sang trình duyệt chạy Demo 2."),
+        ("Phần 2 — Mô phỏng 2", "Mô phỏng 2: Huấn luyện Perceptron 2D từng bước", "Thức", "45p 21:30–23:30 | 73p 34:30–39:00",
+         [("Thực hành trực tiếp trên Slidev Web Deck (Trang 15)", [
+             "Thử nghiệm ba bộ dữ liệu: Tách tuyến tính, Dữ liệu nhiễu và XOR.",
+             "Quan sát nửa không gian phân tách, vector pháp tuyến w và bước sửa sai."
+         ])], None, "Chuyền mic cho Thiện (Trang 16)\n\nChạy Mô phỏng 2 trực tiếp trên Slidev."),
 
-        ("Hồi 2 • Perceptron", "Ba Căn Bệnh Chí Mạng Của Perceptron", "[Thức]",
-         [("Hạn Chế Cốt Tử", [
-             "1. Không hội tụ khi dữ liệu có nhiễu (non-separable).",
-             "2. Bất lực hoàn toàn trước bài toán phi tuyến XOR.",
-             "3. Quá tự tin: chỉ trả về +1/-1 cứng nhắc, thiếu xác suất tin cậy."
-         ])], "perceptron_update_xor.png", "Tổng hợp 3 hạn chế dẫn tới Logistic Regression và Neural Nets."),
+        ("Phần 2 — Perceptron và Logistic (Bài 21)", "Định lý hội tụ, ba hạn chế và bài toán XOR", "Thiện", "45p 23:30–25:00 | 73p 39:00–41:30",
+         [("Tổng kết hạn chế của Perceptron", [
+             "Hội tụ trong hữu hạn bước nếu dữ liệu tách tuyến tính được.",
+             "Không hội tụ khi có nhiễu, không giải được XOR, và thiếu xác suất tin cậy."
+         ])], "perceptron_update_xor.png", "Thiện giữ mic sang Trang 17\n\nPhân tích ba hạn chế dẫn tới Hồi quy Logistic."),
 
-        ("Hồi 2 • Logistic Regression", "Cứu Tinh Xác Suất: Sigmoid & Logistic Regression", "[Thức]",
+        ("Phần 2 — Hồi quy Logistic (Bài 21–22)", "Hàm Sigmoid và Hồi quy Logistic nhị phân", "Thiện", "45p 25:00–26:30 | 73p 41:30–43:30",
          [("Hàm Sigmoid", [
              "P(y = +1 | x) = σ(w·f(x)) = 1 / (1 + e^{-w·f(x)}).",
-             "Biến điểm số thực (-∞, +∞) thành xác suất mượt mà ∈ (0, 1)."
-         ])], "sigmoid_softmax.png", "Giới thiệu hàm Sigmoid trong Lec 21 & 22."),
+             "Ánh xạ điểm số thực về xác suất mượt trong khoảng (0, 1)."
+         ])], "sigmoid_softmax.png", "Chuyền mic cho Thức (Trang 18)\n\nGiới thiệu Sigmoid như cầu nối sang xác suất khả vi."),
 
-        ("Hồi 2 • Logistic Regression", "Mở Rộng Đa Lớp: Softmax & Maximum Likelihood", "[Thức]",
-         [("Multiclass Logistic Regression", [
-             "Softmax: P(y | x; w) = exp(w_y·f(x)) / Σ_{y'} exp(w_{y'}·f(x)).",
-             "Tìm w tối ưu bằng MLE: max_w Σ log P(y⁽ⁱ⁾ | x⁽ⁱ⁾; w) (Cross-Entropy Loss)."
-         ])], "sigmoid_softmax.png", "Giới thiệu Softmax và hàm mục tiêu Log-Likelihood / Cross-Entropy."),
+        ("Phần 2 — Hồi quy Logistic (Bài 21–22)", "Hàm Softmax đa lớp và mục tiêu MLE", "Thức", "45p 26:30–28:00 | 73p 43:30–45:30",
+         [("Softmax và Maximum Likelihood", [
+             "P(y | x; w) = exp(w_y·f(x)) / Σ_{y'} exp(w_{y'}·f(x)).",
+             "Tìm w bằng cực đại hóa log-likelihood ℓ(w) hoặc tối thiểu hóa Cross-Entropy L(w)."
+         ])], "sigmoid_softmax.png", "Cùng dẫn Câu hỏi Phần 2: Thiện và Thức (Trang 19)\n\nTrình bày Softmax và hàm mục tiêu khả vi."),
 
-        ("Hồi 2 • Tổng Kết", "Cầu Nối Sang Hồi 3 & Quiz Hồi 2", "[Thức]",
-         [("Làm Sao Tìm w Tối Ưu?", [
-             "Logistic Regression cho ta hàm mục tiêu liên tục khả vi L(w).",
-             "Hồi 3 sẽ cung cấp la bàn Gradient Descent & bộ não Neural Nets!"
-         ])], None, "Mở Quiz Hồi 2 và chuyển sang Hồi 3."),
+        ("Phần 2 — Tổng kết và Kiểm tra", "Tổng kết Phần 2 và câu hỏi kiểm tra", "Thiện và Thức", "45p 28:00–29:00 | 73p 45:30–47:30",
+         [("Cầu nối sang Bài 22", [
+             "Hồi quy Logistic cung cấp hàm mất mát trơn L(w) nhưng cần thuật toán tìm cực tiểu.",
+             "Phần 3 giới thiệu Hạ gradient và Mạng nơ-ron nhiều tầng."
+         ])], None, "Chuyền mic cho Thiện (Trang 20)\n\nChạy ClassroomQuiz act2 và mở đầu Bài 22."),
 
-        ("Hồi 3 • Optimization", "La Bàn Xuống Núi: Gradient Descent", "[Thiện]",
-         [("Tối Ưu Hóa Liên Tục (Lec 22)", [
-             "Gradient Descent (giảm Loss): w ← w - α · ∇_w L(w).",
-             "Gradient Ascent (tăng Log-Likelihood): w ← w + α · ∇_w ℓ(w).",
-             "Dựa trên khai triển Taylor bậc 1: hướng ngược Gradient giảm nhanh nhất."
-         ])], None, "Giải thích Gradient Descent và mối liên hệ với Gradient Ascent trong Lec 22."),
+        ("Phần 3 — Tối ưu hóa và Mạng nơ-ron (Bài 22)", "Bài 22: Tối ưu hóa bằng Hạ gradient", "Thiện", "45p 29:00–30:30 | 73p 47:30–50:00",
+         [("Hạ gradient và Leo gradient", [
+             "Hạ gradient (giảm mất mát): w ← w - α ∇_w L(w).",
+             "Leo gradient (tăng likelihood): w ← w + α ∇_w ℓ(w).",
+             "Theo khai triển Taylor bậc nhất, hướng ngược gradient giảm hàm nhanh nhất."
+         ])], None, "Chuyền mic cho Thức (Trang 21)\n\nTrình bày quy tắc cập nhật gradient."),
 
-        ("Hồi 3 • Optimization", "Nghệ Thuật Chọn Learning Rate (α) & Mini-Batch SGD", "[Thiện]",
-         [("Ba Biến Thể Gradient", [
-             "Batch: dùng toàn bộ N mẫu (chậm nhưng chuẩn).",
-             "Stochastic (SGD): 1 mẫu ngẫu nhiên (nhanh nhưng nhiễu).",
-             "Mini-Batch: nhóm J mẫu (chuẩn công nghiệp, tối ưu GPU)."
-         ])], "gd_alpha_compare.png", "So sánh 3 biến thể Gradient và tác động của learning rate α."),
+        ("Phần 3 — Tối ưu hóa (Bài 22)", "Tốc độ học alpha và Batch / SGD / Mini-Batch", "Thức", "45p 30:30–32:00 | 73p 50:00–53:00",
+         [("Ba biến thể tính gradient", [
+             "Batch dùng toàn bộ N mẫu; SGD dùng 1 mẫu; Mini-Batch dùng J mẫu.",
+             "Quy tắc thực hành Bài 22: mỗi bước cập nhật làm đổi trọng số khoảng 0.1% đến 1%."
+         ])], "gd_alpha_compare.png", "Thức giữ mic sang Trang 22 (Mô phỏng 3)\n\nSo sánh Batch, SGD, Mini-Batch và tốc độ học alpha."),
 
-        ("Hồi 3 • Demo Live #3", "Demo 3: Mô Phỏng Gradient Descent & Learning Rate (α)", "[Thiện]",
-         [("Chạy Trực Tiếp Trên Web Deck (Slide 21)", [
-             "So sánh α = 0.02 (quá nhỏ), α = 0.18 (chuẩn đẹp), α = 1.05 (nổ phân kỳ!).",
-             "Chuyển đổi giữa địa hình Convex Bowl và Non-Convex Hills."
-         ])], None, "Chuyển sang trình duyệt chạy Demo 3."),
+        ("Phần 3 — Mô phỏng 3", "Mô phỏng 3: Hạ gradient và ảnh hưởng của tốc độ học", "Thức", "45p 32:00–34:00 | 73p 53:00–56:00",
+         [("Thực hành trực tiếp trên Slidev Web Deck (Trang 22)", [
+             "Thử alpha = 0.02 (chậm), 0.18 (hội tụ tốt), 1.05 (phân kỳ).",
+             "Chuyển giữa bề mặt lồi và bề mặt không lồi để quan sát cực tiểu địa phương."
+         ])], None, "Chuyền mic cho Thiện (Trang 23)\n\nChạy Mô phỏng 3 trực tiếp trên Slidev."),
 
-        ("Hồi 3 • Neural Networks", "Từ Logistic Regression Đến Mạng Nơ-ron Sâu", "[Thức]",
-         [("Tự Động Học Đặc Trưng", [
-             "Logistic Regression: dùng đặc trưng f(x) viết tay.",
-             "Deep Neural Network: tầng ẩn h = g(W⁽¹⁾x + b⁽¹⁾) tự học biểu diễn mới!"
-         ])], None, "Giải thích bước nhảy từ 1 tầng sang nhiều tầng ẩn."),
+        ("Phần 3 — Mạng nơ-ron (Bài 22)", "Từ đặc trưng thủ công đến mạng nhiều tầng", "Thiện", "45p 34:00–35:30 | 73p 56:00–58:30",
+         [("Tự động học biểu diễn đặc trưng", [
+             "Hồi quy Logistic phụ thuộc đặc trưng thiết kế thủ công f(x).",
+             "Mạng nơ-ron dùng tầng ẩn h = g(W⁽¹⁾x + b⁽¹⁾) để tự học đặc trưng từ dữ liệu thô."
+         ])], None, "Thiện giữ mic sang Trang 24\n\nGiải thích bước chuyển sang mạng nhiều tầng."),
 
-        ("Hồi 3 • Neural Networks", "Sức Mạnh Phi Tuyến: Tại Sao Phải Có Activation?", "[Thức]",
-         [("Các Hàm Kích Hoạt Phổ Biến", [
-             "ReLU: max(0, z) • Sigmoid: 1/(1+e⁻ᶻ) • Tanh: tanh(z).",
-             "Nếu không có Activation: W₂(W₁x) = (W₂W₁)x → mạng sâu sập thành 1 đường thẳng!"
-         ])], None, "Chứng minh trực quan tại sao thiếu phi tuyến thì mạng sâu vô dụng."),
+        ("Phần 3 — Mạng nơ-ron (Bài 22)", "Giải XOR bằng mạng hai tầng và tính phi tuyến", "Thiện", "45p 35:30–37:00 | 73p 58:30–61:00",
+         [("Vai trò bắt buộc của tính phi tuyến", [
+             "Tầng ẩn biến đổi (x₁, x₂) sang không gian ẩn (h₁, h₂) tách tuyến tính được.",
+             "Nếu thiếu hàm kích hoạt phi tuyến: W⁽²⁾(W⁽¹⁾x) = (W⁽²⁾W⁽¹⁾)x vẫn là tuyến tính."
+         ])], "mlp_xor_warping.png", "Chuyền mic cho Thức (Trang 25)\n\nChứng minh vì sao phải có kích hoạt phi tuyến."),
 
-        ("Hồi 3 • Neural Networks", "Định Lý Xấp Xỉ Vạn Năng (Universal Approximation)", "[Thức]",
-         [("Cybenko (1989) & Hornik (1991)", [
-             "Mạng 2 tầng (1 tầng ẩn đủ rộng + Activation phi tuyến) xấp xỉ mọi hàm liên tục với sai số ε nhỏ tùy ý.",
-             "Cho phép uốn cong không gian để giải quyết XOR và mọi ranh giới phức tạp."
-         ])], "mlp_xor_warping.png", "Trình bày định lý xấp xỉ vạn năng và minh họa bẻ cong không gian XOR."),
+        ("Phần 3 — Mạng nơ-ron (Bài 22)", "Hàm kích hoạt và Định lý Xấp xỉ Vạn năng", "Thức", "45p 37:00–38:30 | 73p 61:00–63:00",
+         [("Các hàm kích hoạt và Định lý Cybenko/Hornik", [
+             "ReLU max(0, z), Sigmoid 1/(1+e⁻ᶻ), và Tanh tanh(z).",
+             "Mạng hai tầng đủ rộng với kích hoạt phi tuyến xấp xỉ mọi hàm liên tục với sai số ε tùy ý."
+         ])], "mlp_xor_warping.png", "Thức giữ mic sang Trang 26 (Mô phỏng 4A)\n\nTrình bày ba hàm kích hoạt và Định lý Xấp xỉ Vạn năng."),
 
-        ("Hồi 3 • Demo Live #4A", "Demo 4A: Mạng Nơ-ron 2 Tầng Giải XOR & Đổi Activation", "[Thức]",
-         [("Chạy Trực Tiếp Trên Web Deck (Slide 25)", [
-             "Train với Tanh/ReLU để thấy không gian ẩn (h₁, h₂) tách thẳng được XOR.",
-             "Đổi sang 'Tuyến tính' để thấy đường biên cong sụp đổ thành 1 đường thẳng thất bại!"
-         ])], None, "Chuyển sang trình duyệt chạy Demo 4A."),
+        ("Phần 3 — Mô phỏng 4A", "Mô phỏng 4A: Mạng nơ-ron hai tầng giải bài toán XOR", "Thức", "45p 38:30–40:30 | 73p 63:00–66:00",
+         [("Thực hành trực tiếp trên Slidev Web Deck (Trang 26)", [
+             "Huấn luyện với Tanh hoặc ReLU để tách sạch bốn điểm XOR.",
+             "Chuyển sang chế độ Tuyến tính để thấy ranh giới cong sụp đổ thành một đường thẳng."
+         ])], None, "Chuyền mic cho Thiện (Trang 27)\n\nChạy Mô phỏng 4A trực tiếp trên Slidev."),
 
-        ("Hồi 3 • Demo Live #4B", "Demo 4B: Đồ Thị Tính Toán & Lan Truyền Ngược (Backprop)", "[Thiện]",
-         [("Chạy Trực Tiếp Trên Web Deck (Slide 26)", [
-             "Forward → sáng xanh lá từ trái sang phải.",
-             "← Backward (Chain Rule) sáng đỏ đạo hàm ∂L/∂· từ phải sang trái."
-         ])], "backprop_graph.png", "Chuyển sang trình duyệt chạy Demo 4B."),
+        ("Phần 3 — Lan truyền ngược (Bài 22)", "Đồ thị tính toán, quy tắc dây chuyền và Lan truyền ngược", "Thiện", "45p 40:30–42:00 | 73p 66:00–68:30",
+         [("Lan truyền xuôi và Lan truyền ngược", [
+             "Pha xuôi tính giá trị trung gian từ đầu vào đến hàm mất mát L.",
+             "Pha ngược áp dụng quy tắc dây chuyền ∂L/∂w = (∂L/∂ŷ)(∂ŷ/∂z)(∂z/∂u)(∂u/∂w)."
+         ])], "backprop_graph.png", "Thiện giữ mic sang Trang 28 (Mô phỏng 4B)\n\nGiải thích cơ chế đồ thị tính toán và quy tắc dây chuyền."),
 
-        ("Hồi 3 • Thực Tế", "Automatic Differentiation & Cuộc Cách Mạng Deep Learning", "[Thức]",
-         [("Từ Lý Thuyết Ra Công Nghiệp", [
-             "PyTorch / TensorFlow tự động hóa Chain Rule qua Autograd.",
-             "Từ đặc trưng thủ công (HoG) sang AlexNet (2012) tạo đột phá Thị giác máy tính."
-         ])], None, "Kết nối bài học CS188 với PyTorch/TensorFlow và AlexNet."),
+        ("Phần 3 — Mô phỏng 4B", "Mô phỏng 4B: Đồ thị tính toán và Lan truyền ngược", "Thiện", "45p 42:00–43:30 | 73p 68:30–70:30",
+         [("Thực hành trực tiếp trên Slidev Web Deck (Trang 28)", [
+             "Chạy pha xuôi để quan sát giá trị tính từ trái sang phải.",
+             "Chạy pha ngược để quan sát gradient truyền từ phải sang trái và cập nhật w."
+         ])], None, "Chuyền mic cho Thức (Trang 29)\n\nChạy Mô phỏng 4B trực tiếp trên Slidev."),
 
-        ("Tổng Kết", "Bảng Vàng Tổng Kết 3 Hồi & Hỏi Đáp (Q&A)", "[Thiện & Thức]",
-         [("Hành Trình Trọn Vẹn CS188 Lec 20–22", [
-             "Naïve Bayes (Generative + Laplace k) → Perceptron & Softmax (Discriminative) → Neural Nets (Gradient + Activation + Backprop).",
-             "Cảm ơn Thầy/Cô và Các Bạn! — Tống Phúc Thiện (24120141) & Phan Ngọc Thức (24120228)."
-         ])], None, "Tổng kết toàn bộ bài thuyết trình và mời lớp đặt câu hỏi.")
-    ]
+        ("Phần 3 — Thực tiễn học sâu (Bài 22)", "Đạo hàm tự động, dừng sớm và học sâu hiện đại", "Thức", "45p 43:30–44:15 | 73p 70:30–71:45",
+         [("Từ lý thuyết đến công nghiệp", [
+             "PyTorch và TensorFlow tự động hóa Lan truyền ngược qua Automatic Differentiation.",
+             "Dừng sớm (Early Stopping) ngăn quá khớp khi lỗi trên tập kiểm định tăng.",
+             "AlexNet (2012) đánh dấu bước chuyển từ đặc trưng thủ công HoG sang học đặc trưng sâu."
+         ])], None, "Cùng tổng kết và hỏi đáp: Thiện và Thức (Trang 30)\n\nKết nối CS188 với PyTorch và AlexNet."),
 
-    PING_PONG_PACING = [
-        ("[Thiện & Thức]", "00:00–01:30", "00:00–02:00", "👉 Chuyền mic cho Thiện (Slide 2)"),
-        ("[Thiện]", "01:30–03:00", "02:00–05:00 (Game 1 If-Else)", "👉 Chuyền mic cho Thức (Slide 3)"),
-        ("[Thức]", "03:00–04:30", "05:00–07:00", "👉 Chuyền mic cho Thiện (Slide 4)"),
-        ("[Thiện]", "04:30–06:00", "07:00–09:30", "🎤 Thiện giữ mic sang Slide 5"),
-        ("[Thiện]", "06:00–07:30", "09:30–12:00", "👉 Chuyền mic cho Thức (Slide 6)"),
-        ("[Thức]", "07:30–09:00", "12:00–14:30", "🎤 Thức giữ mic sang Slide 7"),
-        ("[Thức]", "09:00–10:30", "14:30–17:30 (Game 2 Bẫy Số 0)", "👉 Chuyền mic cho Thiện (Slide 8)"),
-        ("[Thiện]", "10:30–12:00", "17:30–20:00", "👉 Chuyền mic cho Thức (Slide 9 - Demo 1)"),
-        ("[Thức]", "12:00–14:00", "20:00–23:00 (Demo 1)", "👉 Cùng dẫn Quiz Hồi 1: Thiện & Thức (Slide 10)"),
-        ("[Thiện & Thức]", "14:00–15:30", "23:00–25:00 (Quiz Hồi 1)", "👉 Chuyền mic cho Thiện (Slide 11)"),
-        ("[Thiện]", "15:30–17:00", "25:00–27:30", "🎤 Thiện giữ mic sang Slide 12"),
-        ("[Thiện]", "17:00–18:30", "27:30–30:00", "👉 Chuyền mic cho Thức (Slide 13)"),
-        ("[Thức]", "18:30–20:00", "30:00–32:30", "🎤 Thức giữ mic sang Slide 14 (Demo 2)"),
-        ("[Thức]", "20:00–22:30", "32:30–37:30 (Demo 2 + Game 3 Dây XOR)", "👉 Chuyền mic cho Thiện (Slide 15)"),
-        ("[Thiện]", "22:30–24:00", "37:30–39:30", "🎤 Thiện giữ mic sang Slide 16"),
-        ("[Thiện]", "24:00–25:30", "39:30–41:30", "👉 Chuyền mic cho Thức (Slide 17)"),
-        ("[Thức]", "25:30–27:00", "41:30–43:30", "👉 Cùng dẫn Quiz Hồi 2: Thiện & Thức (Slide 18)"),
-        ("[Thiện & Thức]", "27:00–28:30", "43:30–45:30 (Quiz Hồi 2)", "👉 Chuyền mic cho Thiện (Slide 19)"),
-        ("[Thiện]", "28:30–30:00", "45:30–48:00", "👉 Chuyền mic cho Thức (Slide 20)"),
-        ("[Thức]", "30:00–31:30", "48:00–51:00 (Game 4 Bịt mắt dò α)", "🎤 Thức giữ mic sang Slide 21 (Demo 3)"),
-        ("[Thức]", "31:30–33:30", "51:00–54:00 (Demo 3)", "👉 Chuyền mic cho Thiện (Slide 22)"),
-        ("[Thiện]", "33:30–35:00", "54:00–56:30", "🎤 Thiện giữ mic sang Slide 23"),
-        ("[Thiện]", "35:00–36:30", "56:30–59:00", "👉 Chuyền mic cho Thức (Slide 24)"),
-        ("[Thức]", "36:30–38:00", "59:00–61:00", "🎤 Thức giữ mic sang Slide 25 (Demo 4A)"),
-        ("[Thức]", "38:00–40:00", "61:00–64:00 (Demo 4A)", "👉 Chuyền mic cho Thiện (Slide 26 - Demo 4B)"),
-        ("[Thiện]", "40:00–42:00", "64:00–67:30 (Demo 4B)", "👉 Chuyền mic cho Thức (Slide 27)"),
-        ("[Thức]", "42:00–43:30", "67:30–69:30", "👉 Cùng tổng kết & Q&A: Thiện & Thức (Slide 28)"),
-        ("[Thiện & Thức]", "43:30–45:00", "69:30–73:00 (Q&A)", "🎬 Kết thúc & Mời Q&A!"),
+        ("Tổng kết", "Tổng hợp so sánh bốn mô hình và câu hỏi cuối buổi", "Thiện và Thức", "45p 44:15–45:00 | 73p 71:45–73:00",
+         [("Tổng kết 30 trang trình chiếu", [
+             "Naïve Bayes (Mô hình sinh) -> Perceptron và Logistic (Tuyến tính phân biệt) -> Mạng nơ-ron (Học đặc trưng phi tuyến).",
+             "Cảm ơn thầy, cô và các bạn. Tống Phúc Thiện (24120141) và Phan Ngọc Thức (24120228)."
+         ])], None, "Kết thúc bài trình bày\n\nChạy ClassroomQuiz act3 và mời lớp đặt câu hỏi.")
     ]
 
     total = len(specs)
-    for idx, (act, title, _orig_tag, cards, img_name, note) in enumerate(specs, start=1):
-        tag, t45, t73, cue = PING_PONG_PACING[idx - 1]
+    for idx, (act, title, tag, timing_str, cards, img_name, note) in enumerate(specs, start=1):
         slide = prs.slides.add_slide(blank)
-        add_slide_chrome(slide, act, title, tag, idx, total)
+        add_slide_chrome(slide, act, title, tag, timing_str, idx, total)
 
         if img_name:
-            # Left column cards, right column image
-            y = 1.45
-            card_h = (5.2 - 0.18 * (len(cards) - 1)) / len(cards)
+            y = 1.55
+            card_h = (5.15 - 0.18 * (len(cards) - 1)) / len(cards)
             for heading, bullets in cards:
-                add_bullets_card(slide, 0.6, y, 5.7, card_h, heading, bullets)
+                add_monograph_panel(slide, 0.55, y, 5.75, card_h, heading, bullets, recessed=(idx % 2 == 0))
                 y += card_h + 0.18
-            slide.shapes.add_picture(str(ASSETS_DIR / img_name), Inches(6.55), Inches(1.45), width=Inches(6.15))
+            slide.shapes.add_picture(str(ASSETS_DIR / img_name), Inches(6.55), Inches(1.55), width=Inches(6.20))
         else:
             if len(cards) == 1:
-                add_bullets_card(slide, 0.8, 1.55, 11.7, 5.0, cards[0][0], cards[0][1], border_rgb=(253, 181, 21))
+                add_monograph_panel(slide, 0.55, 1.55, 12.23, 5.05, cards[0][0], cards[0][1], recessed=False)
             elif len(cards) == 2:
-                add_bullets_card(slide, 0.6, 1.55, 5.9, 5.0, cards[0][0], cards[0][1], border_rgb=(56, 189, 248))
-                add_bullets_card(slide, 6.8, 1.55, 5.9, 5.0, cards[1][0], cards[1][1], border_rgb=(253, 181, 21))
+                add_monograph_panel(slide, 0.55, 1.55, 5.95, 5.05, cards[0][0], cards[0][1], recessed=False)
+                add_monograph_panel(slide, 6.80, 1.55, 5.98, 5.05, cards[1][0], cards[1][1], recessed=True)
             else:
-                w = 3.85
+                w = 3.90
                 for i, (heading, bullets) in enumerate(cards[:3]):
-                    add_bullets_card(slide, 0.6 + i * 4.12, 1.55, w, 5.0, heading, bullets)
+                    add_monograph_panel(slide, 0.55 + i * 4.16, 1.55, w, 5.05, heading, bullets, recessed=(i == 1))
 
         notes_slide = slide.notes_slide
-        notes_slide.notes_text_frame.text = f"⏱ 45p: {t45} | 73p: {t73}\n{cue}\n\n{note}"
+        notes_slide.notes_text_frame.text = f"{timing_str}\n{note}"
 
     prs.save(str(OUT_PPTX))
-    print(f"Generated {OUT_PPTX} with {len(prs.slides)} slides and {len(list(ASSETS_DIR.glob('*.png')))} diagrams.")
+    PUBLIC_PPTX.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(OUT_PPTX, PUBLIC_PPTX)
+    print(f"Generated {OUT_PPTX} ({len(prs.slides)} slides) and copied to {PUBLIC_PPTX}.")
 
 
 if __name__ == "__main__":

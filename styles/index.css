@@ -1,0 +1,203 @@
+:root {
+  --paper: #F5F2E8;
+  --paper-2: #EBE6D6;
+  --ink: #161D3F;
+  --cobalt: #1F2BE0;
+  --vermilion: #C23B22;
+  --muted: #5B627D;
+  --rule-faint: rgba(31, 43, 224, 0.16);
+  --grid: rgba(31, 43, 224, 0.065);
+}
+
+html, body, #app {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+
+code, pre, .font-mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.slidev-layout {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+  color: var(--ink);
+  padding: 58px 48px 44px;
+  height: 100%;
+  overflow: hidden;
+  font-size: 14.5px;
+  line-height: 1.5;
+  border-radius: 0px;
+  box-shadow: none;
+}
+
+.slidev-layout.cover {
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slidev-layout h1 {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.18;
+  color: var(--cobalt);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.slidev-layout.cover h1 {
+  font-size: 42px;
+  line-height: 1.14;
+  color: var(--cobalt);
+}
+
+.slidev-layout h2 {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  font-size: 19px;
+  color: var(--cobalt);
+  margin-bottom: 6px;
+}
+
+.slidev-layout h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 400;
+  font-size: 14.5px;
+  color: var(--cobalt);
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--rule-faint);
+  padding-bottom: 3px;
+}
+
+.slidev-layout p,
+.slidev-layout li {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.slidev-layout ul,
+.slidev-layout ol {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.slidev-layout li + li {
+  margin-top: 4px;
+}
+
+.mono-cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.mono-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.mono-panel {
+  background: var(--paper);
+  border: 1px solid var(--rule-faint);
+  padding: 12px 14px;
+  border-radius: 0px;
+  box-shadow: none;
+}
+
+.mono-panel.recessed {
+  background: var(--paper-2);
+}
+
+.mono-note {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: var(--paper-2);
+  border-left: 2px solid var(--cobalt);
+  font-size: 13.5px;
+  color: var(--ink);
+  border-radius: 0px;
+}
+
+.mono-formula {
+  margin: 6px 0;
+  padding: 8px 12px;
+  background: var(--paper-2);
+  border-left: 2px solid var(--cobalt);
+  border-radius: 0px;
+  box-shadow: none;
+}
+
+.ledger-table,
+.slidev-layout table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 4px;
+}
+
+.ledger-table th,
+.ledger-table td,
+.slidev-layout table th,
+.slidev-layout table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--rule-faint);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+
+.ledger-table th,
+.slidev-layout table th {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: var(--cobalt);
+  border-bottom: 1.5px solid var(--cobalt);
+}
+
+.mermaid svg {
+  max-width: 100%;
+  max-height: 250px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.mono-btn-link {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid var(--cobalt);
+  background: var(--paper);
+  color: var(--cobalt);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  text-decoration: none;
+  border-radius: 0px;
+  box-shadow: none;
+}
+
+.mono-btn-link:hover {
+  background: var(--cobalt);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.katex {
+  font-size: 0.96em;
+  color: var(--ink);
+}
