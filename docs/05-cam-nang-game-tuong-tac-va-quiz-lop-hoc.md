@@ -1,29 +1,29 @@
 # Cẩm Nang Hoạt Động Tương Tác & Quiz Lớp Học
 
-> Dành cho: Tống Phúc Thiện (24120141) & Phan Ngọc Thức (24120228)  
+> Dành cho: Người Phần Đầu — Tống Phúc Thiện (24120141, Slides 1–16) & Người Phần Cuối — Phan Ngọc Thức (24120228, Slides 17–30)  
 > Nguyên tắc vàng: Đạo cụ gần như bằng 0 (chỉ dùng giơ tay, 1–4 bạn tình nguyện, 1 sợi dây/cây thước dài và máy chiếu), dễ khuấy động không khí trong giảng đường đại học, và mỗi hoạt động đều dẫn thẳng tới một công thức cốt lõi.
 
 ---
 
 ## Phần 1 — Playbook 4 Hoạt Động Lớp Học
 
-### Hoạt Động 1 (Mở màn — 3 phút): *"Thử Thách Luật If-Else Bất Khả Thi"*
+### Hoạt Động 1 (Slides 1–16 — 3 phút): *"Thử Thách Luật If-Else Bất Khả Thi"*
 - Vị trí: Slide 2 (Bước chuyển sang học trực tiếp từ dữ liệu).
 - Mục tiêu sư phạm: Cho cả lớp tự nếm trải sự bất lực của việc viết luật thủ công (`if-else`) trước dữ liệu thực tế (chữ viết tay méo, SMS lừa đảo biến thể) → từ đó thấy rõ lý do cần Học máy.
 - Đạo cụ: Máy chiếu / bảng.
-- Phân vai: Thức làm MC thách đố lớp; Thiện đóng vai "Trình biên dịch luật" gõ/đọc phản biện.
+- Phụ trách: **Người Phần Đầu (Thiện)** dẫn chính toàn bộ hoạt động.
 
 **Kịch bản 4 bước:**
-1. Đặt cược (30s): Thức hỏi: *"Trước khi dùng Học máy, thử xem lớp mình viết code `if-else` có chặn được tin nhắn lừa đảo không. Bạn nào cho mình 1 từ khóa để `if`?"*
+1. Đặt cược (30s): Thiện hỏi: *"Trước khi dùng Học máy, thử xem lớp mình viết code `if-else` có chặn được tin nhắn lừa đảo không. Bạn nào cho mình 1 từ khóa để `if`?"*
 2. Lớp đề xuất (60s): Mời nhanh 2–3 bạn (thường sẽ nói: `"trúng thưởng"`, `"chuyển khoản"`, `"nhấn link"`).
-3. Phản công (60s): Thiện/Thức bật lần lượt 2 ca bẫy:
+3. Phản công (60s): Thiện đưa ra lần lượt 2 ca bẫy:
    - Bẫy 1 (False Negative): Kẻ gian viết `"Chuc mung ban tr.ung thu.ong 50tr"` hoặc gửi ảnh chụp màn hình → `if` trượt sạch.
    - Bẫy 2 (False Positive): Giáo vụ gửi `"Nhắc đóng học phí bằng chuyển khoản trước thứ 6"` → `if "chuyển khoản"` chặn luôn email quan trọng của trường.
 4. Chốt hạ (30s): *"Viết 10 luật thì lọt lưới, viết 10 triệu luật thì không xuể. Ta cần máy tự ước lượng quy luật từ dữ liệu."*
 
 ---
 
-### Hoạt Động 2 (Phần 1 — 4 phút): *"Cú Lừa Số 0 — Human Naïve Bayes & Phát Minh Ra Laplace Smoothing"*
+### Hoạt Động 2 (Slides 1–16 — 4 phút): *"Cú Lừa Số 0 — Human Naïve Bayes & Phát Minh Ra Laplace Smoothing"*
 - Vị trí: Slide 9–10 (Ngay trước thực nghiệm phân loại văn bản).
 - Mục tiêu sư phạm: Cả lớp tự tay làm bộ não Naïve Bayes, tự đụng phải "Bẫy xác suất 0" và tự phát minh ra phép làm trơn Laplace (`+k`) trước khi nhìn công thức.
 - Đạo cụ: Bảng/Slide hiện sẵn bảng đếm cực gọn:
@@ -33,27 +33,27 @@
     - `"Free"`: $P(\text{Free}\mid\text{Spam}) = 0.4$, $P(\text{Free}\mid\text{Ham}) = 0.05$
     - `"hoc bong"`: $P(\text{hoc bong}\mid\text{Spam}) = 0.3$, $P(\text{hoc bong}\mid\text{Ham}) = 0.10$
     - `"HCMUS"`: $P(\text{HCMUS}\mid\text{Spam}) = 0$, $P(\text{HCMUS}\mid\text{Ham}) = 0.20$
-- Phân vai: Thức dẫn tính nhẩm; Thiện chốt công thức $P_{\text{LAP},k}$.
+- Phụ trách: **Người Phần Đầu (Thiện)** dẫn chính, hướng dẫn tính nhẩm và chốt công thức $P_{\text{LAP},k}$.
 
 **Kịch bản 4 bước:**
-1. Chia phe (30s): Thức chỉ định nửa lớp bên trái tính điểm Ham, nửa lớp bên phải tính điểm Spam.
+1. Chia phe (30s): Thiện chỉ định nửa lớp bên trái tính điểm Ham, nửa lớp bên phải tính điểm Spam.
 2. Tính nhẩm (60s):
    - Bên Ham tính: $0.5 \times 0.05 \times 0.10 \times 0.20 = 0.0005$ (nhỏ nhưng $> 0$).
    - Bên Spam tính: $0.5 \times 0.4 \times 0.3 \times 0 = 0$.
-3. Bắt quả tang (90s): Thức hỏi bên Spam: *"Có `Free` rất rõ ràng mà sao kết quả lại bằng 0 tuyệt đối, thua cả bên Ham?"* → Cho lớp 15 giây thảo luận cách sửa: *"Làm sao để một từ chưa từng thấy không biến phép nhân thành 0?"* (Sinh viên sẽ đề xuất cộng thêm 1).
+3. Bắt quả tang (90s): Thiện hỏi bên Spam: *"Có `Free` rất rõ ràng mà sao kết quả lại bằng 0 tuyệt đối, thua cả bên Ham?"* → Cho lớp 15 giây thảo luận cách sửa: *"Làm sao để một từ chưa từng thấy không biến phép nhân thành 0?"* (Sinh viên sẽ đề xuất cộng thêm 1).
 4. Chốt hạ (60s): Thiện chốt: *"Lớp mình vừa phát minh lại công thức làm trơn Laplace $+k$."* → Chuyển sang Slide 10 kéo thanh trượt thực nghiệm.
 
 ---
 
-### Hoạt Động 3 (Phần 2 — 5 phút): *"Sợi Dây Perceptron & Bài Toán XOR"*
-- Vị trí: Slide 15–16 (Sau thực nghiệm Perceptron 2D).
+### Hoạt Động 3 (Slides 1–16 — 5 phút): *"Sợi Dây Perceptron & Bài Toán XOR"*
+- Vị trí: Slide 15–16 (Tại thực nghiệm Perceptron 2D).
 - Mục tiêu sư phạm: Trải nghiệm bằng mắt thường tại sao 1 Perceptron = 1 đường thẳng, tại sao XOR bất khả thi với 1 đường thẳng, và tại sao 2 đường thẳng (tầng ẩn) giải được XOR.
 - Đạo cụ: 4 bạn tình nguyện + 1 sợi dây dài ~3m (hoặc 1 cây thước dài).
-- Phân vai: Thức đạo diễn 4 bạn đứng đội hình; Thiện cùng Thức cầm 2 đầu sợi dây thử tách nhóm.
+- Phụ trách: **Người Phần Đầu (Thiện)** dẫn chính và giải thích toàn bộ hoạt động; Người Phần Cuối (Thức) chỉ phụ giữ đầu dây đối diện nếu cần.
 
 **Kịch bản 4 bước:**
-1. Dựng sân khấu 2D (60s): Mời 4 bạn lên đứng thành hình vuông 4 góc trước bục giảng theo bảng chân trị XOR: $(0,0)\to -1$, $(0,1)\to +1$, $(1,0)\to +1$, $(1,1)\to -1$ (ví dụ: *"Uống đúng 1 ly trà sữa hoặc cà phê thì tỉnh táo (+1), không uống hoặc uống cả 2 ly thì mệt (-1)"*).
-2. Thử thách 1 sợi dây (90s): Thiện & Thức cầm 1 sợi dây thẳng: *"Sợi dây này là 1 Perceptron. Đố cả lớp tụi mình căng sợi dây thẳng sao cho 2 bạn +1 ở một bên, 2 bạn -1 ở bên kia."* → Thử cắt ngang, cắt dọc, cắt chéo → đều dính 1 bạn đối phương.
+1. Dựng sân khấu 2D (60s): Thiện mời 4 bạn lên đứng thành hình vuông 4 góc trước bục giảng theo bảng chân trị XOR: $(0,0)\to -1$, $(0,1)\to +1$, $(1,0)\to +1$, $(1,1)\to -1$ (ví dụ: *"Uống đúng 1 ly trà sữa hoặc cà phê thì tỉnh táo (+1), không uống hoặc uống cả 2 ly thì mệt (-1)"*).
+2. Thử thách 1 sợi dây (90s): Căng 1 sợi dây thẳng: *"Sợi dây này là 1 Perceptron. Đố cả lớp làm sao căng sợi dây thẳng sao cho 2 bạn +1 ở một bên, 2 bạn -1 ở bên kia."* → Thử cắt ngang, cắt dọc, cắt chéo → đều dính 1 bạn đối phương.
 3. Bẻ cong không gian (90s): Hỏi lớp: *"Làm sao cứu?"* → Gợi ý 2 cách:
    - Cách A: Dùng 2 sợi dây kẹp ở giữa → 2 bạn `+1` nằm gọn trong dải giữa (tương ứng 2 nơ-ron ở tầng ẩn).
    - Cách B: Thêm chiều thứ 3 (nhấc 1 bạn lên cao hơn) → 1 mặt phẳng cắt ngọt.
@@ -61,20 +61,20 @@
 
 ---
 
-### Hoạt Động 4 (Phần 3 — 4 phút): *"Bịt Mắt Xuống Đồi ($\alpha$) & Truyền Tin Đổ Lỗi (Lan Truyền Ngược)"*
+### Hoạt Động 4 (Slides 17–30 — 4 phút): *"Bịt Mắt Xuống Đồi ($\alpha$) & Truyền Tin Đổ Lỗi (Lan Truyền Ngược)"*
 - Vị trí: Slide 21 (Hạ gradient & tốc độ học $\alpha$) và Slide 27 (Quy tắc dây chuyền).
 - Mục tiêu sư phạm: Cảm nhận trực quan vai trò của tốc độ học $\alpha$ và quy tắc dây chuyền (Chain Rule) trong Lan truyền ngược.
 - Đạo cụ: 1 tờ giấy ghi chữ `ĐÁY LOSS` đặt dưới sàn, 1 bạn tình nguyện nhắm mắt.
-- Phân vai: Thức làm "Đạo hàm $\nabla L$" chỉ hướng; Thiện bình luận thuật toán.
+- Phụ trách: **Người Phần Cuối (Thức)** dẫn chính toàn bộ hoạt động.
 
 **Kịch bản nhanh (2 hiệp x 2 phút):**
 - Hiệp A — Bịt mắt xuống đồi ($\alpha$):
-  - Mời 1 bạn đứng cách tờ giấy `ĐÁY LOSS` khoảng 3 mét, nhắm mắt lại. Thức chỉ nói hướng (`"Tiến"` / `"Lùi"` = dấu của Gradient), cả lớp hô kích thước bước ($\alpha$):
+  - Thức mời 1 bạn đứng cách tờ giấy `ĐÁY LOSS` khoảng 3 mét, nhắm mắt lại. Thức chỉ nói hướng (`"Tiến"` / `"Lùi"` = dấu của Gradient), cả lớp hô kích thước bước ($\alpha$):
     - Lần 1: Lớp hô $\alpha = 0.05$ (bước nhích 5cm) → mãi không tới đích.
     - Lần 2: Lớp hô $\alpha = 10$ (nhảy sải 2m) → nhảy vọt qua tờ giấy, rồi nhảy ngược lại lố tiếp (phân kỳ / overshoot).
     - Lần 3: Lớp hô $\alpha$ vừa phải → đáp trúng tờ giấy `ĐÁY LOSS`.
 - Hiệp B — Truyền tin đổ lỗi (Chain Rule):
-  - Chỉ vào 1 hàng 3 bạn ngồi bàn đầu (Bạn 1 = $w_1$, Bạn 2 = $h$, Bạn 3 = $\hat{y}$).
+  - Thức chỉ vào 1 hàng 3 bạn ngồi bàn đầu (Bạn 1 = $w_1$, Bạn 2 = $h$, Bạn 3 = $\hat{y}$).
   - Thức đưa Bạn 3 con số lỗi `"-10"` và nói: *"Bạn 3 nhân với hệ số `2` của bạn rồi truyền về Bạn 2."* → Bạn 3 hô `"-20"` → Bạn 2 nhân hệ số `0.5` của mình truyền về Bạn 1 → Bạn 1 hô `"-10"`.
   - Chốt: *"Đó là Lan truyền ngược: mỗi nút chỉ cần biết đạo hàm cục bộ của riêng mình rồi nhân dây chuyền ngược về trước."*
 
