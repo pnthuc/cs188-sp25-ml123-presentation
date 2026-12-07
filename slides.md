@@ -12,71 +12,60 @@ fonts:
   serif: Newsreader
   mono: IBM Plex Mono
   provider: google
-title: "CS188 Sp25 (Bài 20–22): Từ Nhà thống kê ngây thơ đến Mạng nơ-ron — Thiện và Thức"
+title: "Từ nhà thống kê ngây thơ đến mạng nơ-ron — Thiện và Thức"
 act: "Mở đầu"
-presenter: "Thiện và Thức"
-timing: "45p 00:00–01:30 | 73p 00:00–02:00"
 layout: cover
 ---
 
 # Từ nhà thống kê ngây thơ đến mạng nơ-ron
-## UC Berkeley CS188 Spring 2025 — Bài giảng 20, 21 và 22
 
-Bài trình bày phân tích quá trình chuyển dịch từ mô hình xác suất sinh sang bộ phân loại tuyến tính, tối ưu hóa liên tục và mạng nơ-ron nhiều tầng.
+Hành trình chuyển dịch từ mô hình xác suất sinh sang bộ phân loại tuyến tính, tối ưu hóa liên tục và mạng nơ-ron nhiều tầng.
 
-<div class="mono-cols-2" style="margin-top:18px;">
+<div class="mono-cols-2" style="margin-top:24px;">
 <div class="mono-panel">
 
 ### Tống Phúc Thiện
 
-`MSSV 24120141` — Phụ trách luân phiên cả ba phần
+`24120141`
 
 </div>
 <div class="mono-panel">
 
 ### Phan Ngọc Thức
 
-`MSSV 24120228` — Phụ trách luân phiên cả ba phần
+`24120228`
 
 </div>
-</div>
-
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center;">
-  <a class="mono-btn-link" href="./CS188-Sp25-ML123-Thien-Thuc.pptx" download>Tải bản PowerPoint (.pptx)</a>
-  <a class="mono-btn-link" href="https://github.com/pnthuc/cs188-sp25-ml123-presentation/tree/main/docs" target="_blank" rel="noopener">Tài liệu tham khảo (docs/)</a>
-  <span class="font-mono" style="font-size:12px;color:#5B627D;">Phím tắt: Mũi tên chuyển trang, P mở ghi chú, O xem toàn bộ, C vẽ trực tiếp</span>
 </div>
 
 <!--
-45p 00:00–01:30 | 73p 00:00–02:00
+Người nói: Thiện và Thức | 45p 00:00–01:30 | 73p 00:00–02:00
 Chuyền mic cho Thiện (Trang 2)
 
-Chào mừng thầy, cô và các bạn. Hôm nay Tống Phúc Thiện và Phan Ngọc Thức sẽ luân phiên trình bày ba bài giảng Học máy cốt lõi của CS188 Spring 2025 (Bài 20, 21, 22) qua 30 trang trình chiếu và năm mô phỏng trực tiếp.
+Chào mừng thầy, cô và các bạn. Hôm nay Tống Phúc Thiện và Phan Ngọc Thức sẽ luân phiên trình bày hành trình từ mô hình xác suất sinh Naïve Bayes đến bộ phân loại tuyến tính và mạng nơ-ron nhiều tầng.
 -->
 
 ---
-act: "Mở đầu — Toàn cảnh CS188"
-presenter: "Thiện"
-timing: "45p 01:30–03:00 | 73p 02:00–05:00"
+act: "Mở đầu"
 ---
 
-# Bước chuyển CS188 từ Bài 1–19 sang Học máy
+# Từ mô hình cho sẵn sang học trực tiếp từ dữ liệu
 
 <div class="mono-cols-2">
 <div class="mono-panel">
 
-### Giai đoạn 1 (Bài 1–19): Sử dụng mô hình có sẵn
+### Khi quy luật môi trường đã biết trước
 
 | Chủ đề | Mô hình cho trước |
 | :--- | :--- |
-| Tìm kiếm và CSP | Đồ thị trạng thái, hàm chi phí và ràng buộc đã được cho trước. |
-| MDP và Expectimax | Hàm phần thưởng $R$ và xác suất chuyển trạng thái $T$ có sẵn. |
-| Mạng Bayes | Bảng xác suất có điều kiện CPT do chuyên gia cung cấp. |
+| Tìm kiếm và thỏa mãn ràng buộc | Đồ thị trạng thái, hàm chi phí và ràng buộc đã được cho trước. |
+| Quyết định theo chuỗi (MDP) | Hàm phần thưởng $R$ và xác suất chuyển trạng thái $T$ có sẵn. |
+| Mạng Bayes cổ điển | Bảng xác suất có điều kiện CPT do chuyên gia cung cấp. |
 
 </div>
 <div class="mono-panel recessed">
 
-### Giai đoạn 2 (Bài 20–22): Học mô hình từ dữ liệu
+### Khi tham số được ước lượng từ dữ liệu
 
 | Thành phần | Vai trò trong Học máy |
 | :--- | :--- |
@@ -88,40 +77,36 @@ timing: "45p 01:30–03:00 | 73p 02:00–05:00"
 </div>
 
 <!--
-45p 01:30–03:00 | 73p 02:00–05:00 (Trò chơi 1: Luật If-Else)
+Người nói: Thiện | 45p 01:30–03:00 | 73p 02:00–05:00 (Trò chơi 1: Luật If-Else)
 Chuyền mic cho Thức (Trang 3)
 
-Từ bài 1 đến bài 19, ta luôn giả định đã biết trước mô hình môi trường. Từ bài 20, Học máy đặt câu hỏi: làm sao máy tự rút ra các xác suất và trọng số đó từ dữ liệu kinh nghiệm.
+Trước đây ta luôn giả định đã biết trước mô hình môi trường. Học máy đặt câu hỏi: làm sao máy tự rút ra các xác suất và trọng số đó từ dữ liệu kinh nghiệm.
 -->
 
 ---
-act: "Mở đầu — Cấu trúc ba phần"
-presenter: "Thức"
-timing: "45p 03:00–04:30 | 73p 05:00–07:00"
+act: "Mở đầu"
 ---
 
-# Ba bài toán nối tiếp nhau trong Bài 20–22
+# Ba bước phát triển của các mô hình phân loại
 
-| Bài giảng | Mô hình đại diện | Ý tưởng cốt lõi | Giới hạn thúc đẩy bước tiếp theo |
+| Giai đoạn | Mô hình đại diện | Ý tưởng cốt lõi | Giới hạn thúc đẩy bước tiếp theo |
 | :--- | :--- | :--- | :--- |
-| Bài 20 (ML 1) | Naïve Bayes | Học phân phối sinh $P(Y, F)$ bằng đếm tần suất và làm trơn Laplace. | Giả định độc lập có điều kiện và chi phí học cả phân phối $P(X \mid Y)$. |
-| Bài 21 (ML 2) | Perceptron và Logistic | Học trực tiếp ranh giới quyết định tuyến tính $w \cdot f(x) = 0$. | Không hội tụ khi dữ liệu nhiễu và không giải được bài toán XOR. |
-| Bài 22 (ML 3) | Hạ gradient và Mạng nơ-ron | Tối ưu liên tục bằng đạo hàm và học đặc trưng phi tuyến nhiều tầng. | Yêu cầu chọn tốc độ học hợp lý và lượng dữ liệu đủ lớn. |
+| Phần 1 | Naïve Bayes | Học phân phối sinh $P(Y, F)$ bằng đếm tần suất và làm trơn Laplace. | Giả định độc lập có điều kiện và chi phí học cả phân phối $P(X \mid Y)$. |
+| Phần 2 | Perceptron và Logistic | Học trực tiếp ranh giới quyết định tuyến tính $w \cdot f(x) = 0$. | Không hội tụ khi dữ liệu nhiễu và không giải được bài toán XOR. |
+| Phần 3 | Hạ gradient và Mạng nơ-ron | Tối ưu liên tục bằng đạo hàm và học đặc trưng phi tuyến nhiều tầng. | Yêu cầu chọn tốc độ học hợp lý và lượng dữ liệu đủ lớn. |
 
 <!--
-45p 03:00–04:30 | 73p 05:00–07:00
+Người nói: Thức | 45p 03:00–04:30 | 73p 05:00–07:00
 Chuyền mic cho Thiện (Trang 4)
 
-Ba bài giảng nối tiếp nhau theo chuỗi vấn đề và giải pháp: mỗi mô hình mới ra đời để khắc phục đúng giới hạn của mô hình đứng trước nó.
+Ba phần nối tiếp nhau theo chuỗi vấn đề và giải pháp: mỗi mô hình mới ra đời để khắc phục đúng giới hạn của mô hình đứng trước nó.
 -->
 
 ---
-act: "Phần 1 — Naïve Bayes (Bài 20)"
-presenter: "Thiện"
-timing: "45p 04:30–06:00 | 73p 07:00–09:30"
+act: "Phần 1: Mô hình Naïve Bayes"
 ---
 
-# Bài 20: Phân loại có giám sát và mô hình sinh
+# Phân loại có giám sát và mô hình sinh
 
 <div class="mono-cols-2">
 <div class="mono-panel">
@@ -155,16 +140,14 @@ $$P(Y \mid F_1, \dots, F_n) = \frac{P(Y) \, P(F_1, \dots, F_n \mid Y)}{P(F_1, \d
 </div>
 
 <!--
-45p 04:30–06:00 | 73p 07:00–09:30
+Người nói: Thiện | 45p 04:30–06:00 | 73p 07:00–09:30
 Thiện giữ mic sang Trang 5
 
-Mở đầu Bài 20: phân loại có giám sát là bài toán dự đoán nhãn rời rạc. Hướng mô hình sinh sử dụng quy tắc Bayes để suy ngược từ xác suất sinh đặc trưng về xác suất nhãn.
+Mở đầu Phần 1: phân loại có giám sát là bài toán dự đoán nhãn rời rạc. Hướng mô hình sinh sử dụng quy tắc Bayes để suy ngược từ xác suất sinh đặc trưng về xác suất nhãn.
 -->
 
 ---
-act: "Phần 1 — Naïve Bayes (Bài 20)"
-presenter: "Thiện"
-timing: "45p 06:00–07:30 | 73p 09:30–12:00"
+act: "Phần 1: Mô hình Naïve Bayes"
 ---
 
 # Cấu trúc mạng Bayes và độc lập có điều kiện
@@ -207,16 +190,14 @@ Số lượng tham số giảm từ hàm mũ $O(2^n)$ xuống tuyến tính $O(n
 </div>
 
 <!--
-45p 06:00–07:30 | 73p 09:30–12:00
+Người nói: Thiện | 45p 06:00–07:30 | 73p 09:30–12:00
 Chuyền mic cho Thức (Trang 6)
 
 Chữ "ngây thơ" xuất phát từ giả định rằng các đặc trưng hoàn toàn độc lập với nhau khi biết Y. Dù thực tế các từ hay điểm ảnh có liên kết, giả định này giúp tính toán gọn nhẹ.
 -->
 
 ---
-act: "Phần 1 — Naïve Bayes (Bài 20)"
-presenter: "Thức"
-timing: "45p 07:30–09:00 | 73p 12:00–14:30"
+act: "Phần 1: Mô hình Naïve Bayes"
 ---
 
 # Quy trình suy luận hậu nghiệm và miền logarit
@@ -267,16 +248,14 @@ Khi số lượng đặc trưng $n$ lớn, tích nhiều xác suất nhỏ dễ 
 </div>
 
 <!--
-45p 07:30–09:00 | 73p 12:00–14:30
+Người nói: Thức | 45p 07:30–09:00 | 73p 12:00–14:30
 Thức giữ mic sang Trang 7
 
-Đây là ba bước suy luận chuẩn trong Bài 20. Khi lập trình thực tế, phép nhân hàng nghìn xác suất sẽ tiệm cận 0, nên ta luôn cộng logarit.
+Đây là ba bước suy luận chuẩn của Naïve Bayes. Khi lập trình thực tế, phép nhân hàng nghìn xác suất sẽ tiệm cận 0, nên ta luôn cộng logarit.
 -->
 
 ---
-act: "Phần 1 — Naïve Bayes (Bài 20)"
-presenter: "Thức"
-timing: "45p 09:00–10:30 | 73p 14:30–17:00"
+act: "Phần 1: Mô hình Naïve Bayes"
 ---
 
 # Mô hình túi từ và đặc trưng điểm ảnh
@@ -312,16 +291,14 @@ Thứ tự từ bị bỏ qua, chỉ giữ lại tần suất xuất hiện.
 </div>
 
 <!--
-45p 09:00–10:30 | 73p 14:30–17:00
+Người nói: Thức | 45p 09:00–10:30 | 73p 14:30–17:00
 Chuyền mic cho Thiện (Trang 8)
 
 Với ảnh chữ số, mỗi ô điểm ảnh là một biến nhị phân. Với văn bản có độ dài thay đổi, mô hình túi từ dùng chung bảng xác suất P(W|Y) cho mọi vị trí.
 -->
 
 ---
-act: "Phần 1 — Naïve Bayes (Bài 20)"
-presenter: "Thiện"
-timing: "45p 10:30–12:00 | 73p 17:00–19:30"
+act: "Phần 1: Mô hình Naïve Bayes"
 ---
 
 # Ước lượng MLE và ba tập dữ liệu
@@ -356,16 +333,14 @@ Nguyên lý Tối thiểu hóa Rủi ro Thực nghiệm (ERM) tìm mô hình đ�
 </div>
 
 <!--
-45p 10:30–12:00 | 73p 17:00–19:30
+Người nói: Thiện | 45p 10:30–12:00 | 73p 17:00–19:30
 Thiện giữ mic sang Trang 9
 
 Tuyệt đối không điều chỉnh siêu tham số trên tập Test. Ước lượng MLE bằng cách đếm tần suất rất trực quan nhưng ẩn chứa rủi ro lớn khi gặp sự kiện chưa từng xuất hiện.
 -->
 
 ---
-act: "Phần 1 — Naïve Bayes (Bài 20)"
-presenter: "Thiện"
-timing: "45p 12:00–13:30 | 73p 19:30–22:00"
+act: "Phần 1: Mô hình Naïve Bayes"
 ---
 
 # Quá khớp và phép làm trơn Laplace
@@ -399,33 +374,29 @@ Giả sử đã quan sát mỗi kết quả thêm $k$ lần. Khi $k$ vừa phả
 </div>
 
 <!--
-45p 12:00–13:30 | 73p 19:30–22:00
-Chuyền mic cho Thức (Trang 10 - Mô phỏng 1)
+Người nói: Thiện | 45p 12:00–13:30 | 73p 19:30–22:00
+Chuyền mic cho Thức (Trang 10)
 
-Lưu ý phân biệt |X| (số giá trị của một biến) với |V| (kích thước từ điển). Mời Thức trình bày Mô phỏng 1 để kiểm chứng tác động của k.
+Lưu ý phân biệt |X| (số giá trị của một biến) với |V| (kích thước từ điển). Mời Thức thực nghiệm phân loại văn bản để kiểm chứng tác động của k.
 -->
 
 ---
-act: "Phần 1 — Mô phỏng 1"
-presenter: "Thức"
-timing: "45p 13:30–15:30 | 73p 22:00–25:00"
+act: "Phần 1: Mô hình Naïve Bayes"
 ---
 
-# Mô phỏng 1: Bộ lọc Spam Naïve Bayes và hệ số Laplace
+# Thực nghiệm phân loại văn bản với Naïve Bayes
 
 <NaiveBayesDemo />
 
 <!--
-45p 13:30–15:30 | 73p 22:00–25:00 (Mô phỏng 1)
+Người nói: Thức | 45p 13:30–15:30 | 73p 22:00–25:00
 Cùng dẫn Câu hỏi Phần 1: Thiện và Thức (Trang 11)
 
 Chọn mẫu thư có từ "hcmus", đặt k = 0 để thấy cả P(spam|email) và P(ham|email) sập về 0.0000, sau đó tăng k lên 1.0 để khôi phục dự đoán chính xác.
 -->
 
 ---
-act: "Phần 1 — Đánh giá và Kiểm tra"
-presenter: "Thiện và Thức"
-timing: "45p 15:30–17:00 | 73p 25:00–27:00"
+act: "Phần 1: Mô hình Naïve Bayes"
 ---
 
 # Đánh giá Naïve Bayes và câu hỏi kiểm tra
@@ -433,7 +404,7 @@ timing: "45p 15:30–17:00 | 73p 25:00–27:00"
 <div class="mono-cols-2" style="align-items:start;">
 <div class="mono-panel">
 
-### Ưu điểm và giới hạn dẫn sang Bài 21
+### Ưu điểm và giới hạn dẫn sang mô hình phân biệt
 
 | Tiêu chí | Nhận xét |
 | :--- | :--- |
@@ -446,19 +417,17 @@ timing: "45p 15:30–17:00 | 73p 25:00–27:00"
 </div>
 
 <!--
-45p 15:30–17:00 | 73p 25:00–27:00 (Câu hỏi Phần 1)
+Người nói: Thiện và Thức | 45p 15:30–17:00 | 73p 25:00–27:00 (Câu hỏi Phần 1)
 Chuyền mic cho Thiện (Trang 12)
 
-Cả hai cùng giải đáp câu hỏi trắc nghiệm Phần 1 với lớp, rồi Thiện chuyển sang Bài 21: Bộ phân loại tuyến tính.
+Cả hai cùng giải đáp câu hỏi trắc nghiệm Phần 1 với lớp, rồi Thiện chuyển sang Phần 2: Bộ phân loại tuyến tính Perceptron.
 -->
 
 ---
-act: "Phần 2 — Perceptron và Logistic (Bài 21)"
-presenter: "Thiện"
-timing: "45p 17:00–18:30 | 73p 27:00–29:30"
+act: "Phần 2: Perceptron và Hồi quy Logistic"
 ---
 
-# Bài 21: Bộ phân loại tuyến tính và siêu phẳng
+# Bộ phân loại tuyến tính và siêu phẳng
 
 <div class="mono-cols-2">
 <div class="mono-panel">
@@ -490,16 +459,14 @@ Siêu phẳng $w \cdot f(x) = 0$ chia không gian đặc trưng thành hai nửa
 </div>
 
 <!--
-45p 17:00–18:30 | 73p 27:00–29:30
+Người nói: Thiện | 45p 17:00–18:30 | 73p 27:00–29:30
 Thiện giữ mic sang Trang 13
 
 Khác với Naïve Bayes, bộ phân loại phân biệt (Discriminative) không ước lượng P(X|Y) mà học thẳng siêu phẳng phân tách hai lớp.
 -->
 
 ---
-act: "Phần 2 — Perceptron và Logistic (Bài 21)"
-presenter: "Thiện"
-timing: "45p 18:30–20:00 | 73p 29:30–32:00"
+act: "Phần 2: Perceptron và Hồi quy Logistic"
 ---
 
 # Thuật toán Binary Perceptron
@@ -538,16 +505,14 @@ Tích vô hướng tăng lên, xoay siêu phẳng về phía phân loại đúng
 </div>
 
 <!--
-45p 18:30–20:00 | 73p 29:30–32:00
+Người nói: Thiện | 45p 18:30–20:00 | 73p 29:30–32:00
 Chuyền mic cho Thức (Trang 14)
 
 Perceptron chỉ cập nhật khi gặp lỗi (mistake-driven). Khi đoán đúng, trọng số không thay đổi.
 -->
 
 ---
-act: "Phần 2 — Perceptron và Logistic (Bài 21)"
-presenter: "Thức"
-timing: "45p 20:00–21:30 | 73p 32:00–34:30"
+act: "Phần 2: Perceptron và Hồi quy Logistic"
 ---
 
 # Multiclass Perceptron
@@ -580,33 +545,29 @@ Ta hạ điểm của lớp đoán nhầm $y$ bằng cách trừ $f(x)$ và nân
 </div>
 
 <!--
-45p 20:00–21:30 | 73p 32:00–34:30
-Thức giữ mic sang Trang 15 (Mô phỏng 2)
+Người nói: Thức | 45p 20:00–21:30 | 73p 32:00–34:30
+Thức giữ mic sang Trang 15
 
 Mở rộng lên nhiều lớp rất tự nhiên: thay vì một vector w duy nhất, mỗi lớp có một vector w_y cạnh tranh điểm số.
 -->
 
 ---
-act: "Phần 2 — Mô phỏng 2"
-presenter: "Thức"
-timing: "45p 21:30–23:30 | 73p 34:30–39:00"
+act: "Phần 2: Perceptron và Hồi quy Logistic"
 ---
 
-# Mô phỏng 2: Huấn luyện Perceptron 2D từng bước
+# Thực nghiệm cập nhật siêu phẳng Perceptron 2D
 
 <PerceptronDemo />
 
 <!--
-45p 21:30–23:30 | 73p 34:30–39:00 (Mô phỏng 2 + Trò chơi 3: Dây XOR)
+Người nói: Thức | 45p 21:30–23:30 | 73p 34:30–39:00 (Trò chơi 3: Dây XOR)
 Chuyền mic cho Thiện (Trang 16)
 
 Chạy lần lượt ba bộ dữ liệu: Tách tuyến tính (hội tụ 100%), Dữ liệu nhiễu (trọng số dao động mãi) và XOR (không đường thẳng nào tách được).
 -->
 
 ---
-act: "Phần 2 — Perceptron và Logistic (Bài 21)"
-presenter: "Thiện"
-timing: "45p 23:30–25:00 | 73p 39:00–41:30"
+act: "Phần 2: Perceptron và Hồi quy Logistic"
 ---
 
 # Định lý hội tụ, ba hạn chế và bài toán XOR
@@ -638,16 +599,14 @@ Ngược lại, khi dữ liệu không tách tuyến tính được (như XOR ho
 </div>
 
 <!--
-45p 23:30–25:00 | 73p 39:00–41:30
+Người nói: Thiện | 45p 23:30–25:00 | 73p 39:00–41:30
 Thiện giữ mic sang Trang 17
 
-Ba hạn chế này giải thích vì sao ta cần chuyển sang mô hình xác suất mượt mà (Hồi quy Logistic) và sau đó là mạng phi tuyến (Hồi 3).
+Ba hạn chế này giải thích vì sao ta cần chuyển sang mô hình xác suất mượt mà (Hồi quy Logistic) và sau đó là mạng phi tuyến (Phần 3).
 -->
 
 ---
-act: "Phần 2 — Hồi quy Logistic (Bài 21–22)"
-presenter: "Thiện"
-timing: "45p 25:00–26:30 | 73p 41:30–43:30"
+act: "Phần 2: Perceptron và Hồi quy Logistic"
 ---
 
 # Hàm Sigmoid và Hồi quy Logistic nhị phân
@@ -692,16 +651,14 @@ $$P(y = +1 \mid x) = \sigma(z) = \frac{1}{1 + e^{-w \cdot f(x)}}$$
 </div>
 
 <!--
-45p 25:00–26:30 | 73p 41:30–43:30
+Người nói: Thiện | 45p 25:00–26:30 | 73p 41:30–43:30
 Chuyền mic cho Thức (Trang 18)
 
 Hàm Sigmoid vừa cung cấp xác suất tin cậy nằm trong (0, 1), vừa khả vi tại mọi điểm để chuẩn bị cho tối ưu hóa bằng đạo hàm.
 -->
 
 ---
-act: "Phần 2 — Hồi quy Logistic (Bài 21–22)"
-presenter: "Thức"
-timing: "45p 26:30–28:00 | 73p 43:30–45:30"
+act: "Phần 2: Perceptron và Hồi quy Logistic"
 ---
 
 # Hàm Softmax đa lớp và mục tiêu MLE
@@ -743,16 +700,14 @@ Hàm mục tiêu trơn, liên tục và lồi đối với Hồi quy Logistic tu
 </div>
 
 <!--
-45p 26:30–28:00 | 73p 43:30–45:30
+Người nói: Thức | 45p 26:30–28:00 | 73p 43:30–45:30
 Cùng dẫn Câu hỏi Phần 2: Thiện và Thức (Trang 19)
 
 Softmax biến mọi vector điểm số thành một phân phối xác suất hợp lệ. Việc tìm w trở thành bài toán tối ưu hàm khả vi.
 -->
 
 ---
-act: "Phần 2 — Tổng kết và Kiểm tra"
-presenter: "Thiện và Thức"
-timing: "45p 28:00–29:00 | 73p 45:30–47:30"
+act: "Phần 2: Perceptron và Hồi quy Logistic"
 ---
 
 # Tổng kết Phần 2 và câu hỏi kiểm tra
@@ -760,12 +715,12 @@ timing: "45p 28:00–29:00 | 73p 45:30–47:30"
 <div class="mono-cols-2" style="align-items:start;">
 <div class="mono-panel">
 
-### Cầu nối sang Bài 22
+### Cầu nối sang tối ưu hóa liên tục
 
 | Mô hình | Đặc điểm và bước tiếp theo |
 | :--- | :--- |
 | Perceptron | Cập nhật rời rạc theo từng lỗi, không có hàm mất mát trơn. |
-| Logistic và Softmax | Có hàm mục tiêu khả vi $\ell(w)$ và $L(w)$ nhưng chưa có thuật toán giải. |
+| Logistic và Softmax | Có hàm mục tiêu khả vi $\ell(w)$ và $L(w)$ nhưng cần thuật toán giải tổng quát. |
 | Câu hỏi mở ra Phần 3 | Làm thế nào tìm $w$ tối ưu trong không gian nhiều chiều và vượt qua rào cản tuyến tính XOR. |
 
 </div>
@@ -773,19 +728,17 @@ timing: "45p 28:00–29:00 | 73p 45:30–47:30"
 </div>
 
 <!--
-45p 28:00–29:00 | 73p 45:30–47:30 (Câu hỏi Phần 2)
+Người nói: Thiện và Thức | 45p 28:00–29:00 | 73p 45:30–47:30 (Câu hỏi Phần 2)
 Chuyền mic cho Thiện (Trang 20)
 
 Mời cả lớp trả lời câu hỏi trắc nghiệm Phần 2, sau đó Thiện bắt đầu Phần 3 với thuật toán Hạ gradient.
 -->
 
 ---
-act: "Phần 3 — Tối ưu hóa và Mạng nơ-ron (Bài 22)"
-presenter: "Thiện"
-timing: "45p 29:00–30:30 | 73p 47:30–50:00"
+act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
 
-# Bài 22: Tối ưu hóa bằng Hạ gradient
+# Tối ưu hóa bằng Hạ gradient
 
 <div class="mono-cols-2">
 <div class="mono-panel">
@@ -825,16 +778,14 @@ $$L(w + \delta) \approx L(w) + \nabla L(w) \cdot \delta$$
 </div>
 
 <!--
-45p 29:00–30:30 | 73p 47:30–50:00
+Người nói: Thiện | 45p 29:00–30:30 | 73p 47:30–50:00
 Chuyền mic cho Thức (Trang 21)
 
-CS188 Bài 22 trình bày Leo gradient cho hàm log-likelihood, tương đương hoàn toàn với Hạ gradient trên hàm mất mát Cross-Entropy.
+Leo gradient cho hàm log-likelihood tương đương hoàn toàn với Hạ gradient trên hàm mất mát Cross-Entropy.
 -->
 
 ---
-act: "Phần 3 — Tối ưu hóa (Bài 22)"
-presenter: "Thức"
-timing: "45p 30:30–32:00 | 73p 50:00–53:00"
+act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
 
 # Tốc độ học alpha và Batch / SGD / Mini-Batch
@@ -853,38 +804,34 @@ timing: "45p 30:30–32:00 | 73p 50:00–53:00"
 
 <div class="mono-note">
 
-Kinh nghiệm thực hành trong Bài 22: thử nhiều giá trị $\alpha$ khác nhau (Learning Rate Finder); một bước cập nhật hợp lý thường làm thay đổi trọng số khoảng 0.1% đến 1%.
+Kinh nghiệm thực hành khi chọn tốc độ học: thử nhiều giá trị $\alpha$ khác nhau (Learning Rate Finder); một bước cập nhật hợp lý thường làm thay đổi trọng số khoảng 0.1% đến 1%.
 
 </div>
 
 <!--
-45p 30:30–32:00 | 73p 50:00–53:00 (Trò chơi 4: Bịt mắt dò alpha)
-Thức giữ mic sang Trang 22 (Mô phỏng 3)
+Người nói: Thức | 45p 30:30–32:00 | 73p 50:00–53:00 (Trò chơi 4: Bịt mắt dò alpha)
+Thức giữ mic sang Trang 22
 
 Nếu chạy kịch bản 73 phút, tổ chức Trò chơi 4 tại đây để lớp cảm nhận trực tiếp tác động của bước nhảy quá nhỏ và quá lớn.
 -->
 
 ---
-act: "Phần 3 — Mô phỏng 3"
-presenter: "Thức"
-timing: "45p 32:00–34:00 | 73p 53:00–56:00"
+act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
 
-# Mô phỏng 3: Hạ gradient và ảnh hưởng của tốc độ học
+# Thực nghiệm Hạ gradient và tốc độ học
 
 <GradientDescentDemo />
 
 <!--
-45p 32:00–34:00 | 73p 53:00–56:00 (Mô phỏng 3)
+Người nói: Thức | 45p 32:00–34:00 | 73p 53:00–56:00
 Chuyền mic cho Thiện (Trang 23)
 
 Trình diễn ba mức alpha: 0.02 (tiến rất chậm), 0.18 (hội tụ êm xuống đáy), và 1.05 (vượt quá đáy và phân kỳ), sau đó thử địa hình không lồi.
 -->
 
 ---
-act: "Phần 3 — Mạng nơ-ron (Bài 22)"
-presenter: "Thiện"
-timing: "45p 34:00–35:30 | 73p 56:00–58:30"
+act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
 
 # Từ đặc trưng thủ công đến mạng nhiều tầng
@@ -917,16 +864,14 @@ $$h = g(W^{(1)}x + b^{(1)}) \qquad \hat{y} = \text{Softmax}(W^{(2)}h + b^{(2)})$
 </div>
 
 <!--
-45p 34:00–35:30 | 73p 56:00–58:30
+Người nói: Thiện | 45p 34:00–35:30 | 73p 56:00–58:30
 Thiện giữ mic sang Trang 24
 
 Điểm đột phá của Mạng nơ-ron là biến tầng ẩn thành bộ trích xuất đặc trưng có thể học được qua dữ liệu.
 -->
 
 ---
-act: "Phần 3 — Mạng nơ-ron (Bài 22)"
-presenter: "Thiện"
-timing: "45p 35:30–37:00 | 73p 58:30–61:00"
+act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
 
 # Giải XOR bằng mạng hai tầng và tính phi tuyến
@@ -963,16 +908,14 @@ Mạng nhiều tầng không có kích hoạt phi tuyến hoàn toàn tương đ
 </div>
 
 <!--
-45p 35:30–37:00 | 73p 58:30–61:00
+Người nói: Thiện | 45p 35:30–37:00 | 73p 58:30–61:00
 Chuyền mic cho Thức (Trang 25)
 
 Phép chứng minh đại số đơn giản này giải thích vì sao tính phi tuyến là điều kiện bắt buộc của mọi mạng nơ-ron sâu.
 -->
 
 ---
-act: "Phần 3 — Mạng nơ-ron (Bài 22)"
-presenter: "Thức"
-timing: "45p 37:00–38:30 | 73p 61:00–63:00"
+act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
 
 # Hàm kích hoạt và Định lý Xấp xỉ Vạn năng
@@ -1026,33 +969,29 @@ $$g(z) = \tanh(z)$$
 </div>
 
 <!--
-45p 37:00–38:30 | 73p 61:00–63:00
-Thức giữ mic sang Trang 26 (Mô phỏng 4A)
+Người nói: Thức | 45p 37:00–38:30 | 73p 61:00–63:00
+Thức giữ mic sang Trang 26
 
-Chuẩn bị sang Mô phỏng 4A để quan sát trực tiếp tầng ẩn bẻ cong không gian XOR và kiểm chứng điều xảy ra khi tắt hàm phi tuyến.
+Chuẩn bị quan sát trực tiếp tầng ẩn bẻ cong không gian XOR và kiểm chứng điều xảy ra khi tắt hàm phi tuyến.
 -->
 
 ---
-act: "Phần 3 — Mô phỏng 4A"
-presenter: "Thức"
-timing: "45p 38:30–40:30 | 73p 63:00–66:00"
+act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
 
-# Mô phỏng 4A: Mạng nơ-ron hai tầng giải bài toán XOR
+# Thực nghiệm mạng hai tầng giải bài toán XOR
 
 <NeuralXorDemo />
 
 <!--
-45p 38:30–40:30 | 73p 63:00–66:00 (Mô phỏng 4A)
+Người nói: Thức | 45p 38:30–40:30 | 73p 63:00–66:00
 Chuyền mic cho Thiện (Trang 27)
 
 Huấn luyện 50 chu kỳ với Tanh hoặc ReLU để đạt 100% độ chính xác trên XOR, sau đó chọn chế độ Tuyến tính để thấy ranh giới cong sụp đổ thành một đường thẳng.
 -->
 
 ---
-act: "Phần 3 — Lan truyền ngược (Bài 22)"
-presenter: "Thiện"
-timing: "45p 40:30–42:00 | 73p 66:00–68:30"
+act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
 
 # Đồ thị tính toán, quy tắc dây chuyền và Lan truyền ngược
@@ -1085,33 +1024,29 @@ Nhờ lưu lại các giá trị trung gian ở pha xuôi, thuật toán Lan tru
 </div>
 
 <!--
-45p 40:30–42:00 | 73p 66:00–68:30
-Thiện giữ mic sang Trang 28 (Mô phỏng 4B)
+Người nói: Thiện | 45p 40:30–42:00 | 73p 66:00–68:30
+Thiện giữ mic sang Trang 28
 
-Đây là cơ chế toán học đứng sau việc huấn luyện mọi mạng nơ-ron hiện đại. Giờ ta sẽ chạy từng bước trên Mô phỏng 4B.
+Đây là cơ chế toán học đứng sau việc huấn luyện mọi mạng nơ-ron hiện đại. Giờ ta sẽ chạy từng bước trên đồ thị tính toán.
 -->
 
 ---
-act: "Phần 3 — Mô phỏng 4B"
-presenter: "Thiện"
-timing: "45p 42:00–43:30 | 73p 68:30–70:30"
+act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
 
-# Mô phỏng 4B: Đồ thị tính toán và Lan truyền ngược
+# Thực nghiệm đồ thị tính toán và Lan truyền ngược
 
 <BackpropDemo />
 
 <!--
-45p 42:00–43:30 | 73p 68:30–70:30 (Mô phỏng 4B)
+Người nói: Thiện | 45p 42:00–43:30 | 73p 68:30–70:30
 Chuyền mic cho Thức (Trang 29)
 
 Bấm Lan truyền xuôi để tính giá trị màu xanh từ trái sang phải, sau đó bấm Lan truyền ngược để tính gradient màu đỏ từ phải sang trái, rồi cập nhật trọng số w.
 -->
 
 ---
-act: "Phần 3 — Thực tiễn học sâu (Bài 22)"
-presenter: "Thức"
-timing: "45p 43:30–44:15 | 73p 70:30–71:45"
+act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
 
 # Đạo hàm tự động, dừng sớm và học sâu hiện đại
@@ -1139,16 +1074,14 @@ Từ cột mốc AlexNet (2012), mạng nơ-ron sâu tự học đặc trưng ph
 </div>
 
 <!--
-45p 43:30–44:15 | 73p 70:30–71:45
+Người nói: Thức | 45p 43:30–44:15 | 73p 70:30–71:45
 Cùng tổng kết và hỏi đáp: Thiện và Thức (Trang 30)
 
-Kết nối nội dung CS188 với công cụ thực tế như PyTorch và cột mốc lịch sử AlexNet.
+Kết nối nội dung vừa học với công cụ thực tế như PyTorch và cột mốc lịch sử AlexNet.
 -->
 
 ---
 act: "Tổng kết"
-presenter: "Thiện và Thức"
-timing: "45p 44:15–45:00 | 73p 71:45–73:00"
 ---
 
 # Tổng hợp so sánh bốn mô hình và câu hỏi cuối buổi
@@ -1163,17 +1096,12 @@ timing: "45p 44:15–45:00 | 73p 71:45–73:00"
 | Logistic / Softmax | Phân biệt | Hạ gradient trên Cross-Entropy | Ranh giới quyết định vẫn tuyến tính |
 | Mạng nơ-ron | Học sâu | Hạ gradient và Lan truyền ngược | Cần nhiều dữ liệu và chọn $\alpha$ tốt |
 
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-  <a class="mono-btn-link" href="./CS188-Sp25-ML123-Thien-Thuc.pptx" download>Tải bản PowerPoint (.pptx)</a>
-  <a class="mono-btn-link" href="https://github.com/pnthuc/cs188-sp25-ml123-presentation/tree/main/docs" target="_blank" rel="noopener">Tài liệu ôn tập (docs/)</a>
-</div>
-
 </div>
 <ClassroomQuiz quizId="act3" />
 </div>
 
 <!--
-45p 44:15–45:00 | 73p 71:45–73:00 (Câu hỏi Phần 3 và Q&A)
+Người nói: Thiện và Thức | 45p 44:15–45:00 | 73p 71:45–73:00 (Câu hỏi Phần 3 và Q&A)
 Kết thúc bài trình bày
 
 Cảm ơn thầy, cô và các bạn đã theo dõi phần trình bày của Tống Phúc Thiện (24120141) và Phan Ngọc Thức (24120228). Mời cả lớp hoàn thành câu hỏi cuối và đặt câu hỏi thảo luận.

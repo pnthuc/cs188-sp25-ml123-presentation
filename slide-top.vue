@@ -6,18 +6,9 @@
       <span v-if="$frontmatter?.act" class="text-[#161D3F]">
         {{ $frontmatter.act }}
       </span>
-      <div class="flex items-center gap-4 tabular-nums">
-        <span
-          v-if="$frontmatter?.presenter"
-          :class="$frontmatter.presenter.includes('Thức') && !$frontmatter.presenter.includes('Thiện')
-            ? 'text-[#C23B22]'
-            : 'text-[#1F2BE0]'"
-        >
-          {{ $frontmatter.presenter }}
-        </span>
-        <span v-if="$frontmatter?.timing">{{ $frontmatter.timing }}</span>
-        <span class="text-[#161D3F]">Trang {{ $nav.currentPage }} / {{ $nav.total }}</span>
-      </div>
+      <span class="tabular-nums text-[#161D3F]">
+        {{ $nav.currentPage }} / {{ $nav.total }}
+      </span>
     </header>
 
     <div

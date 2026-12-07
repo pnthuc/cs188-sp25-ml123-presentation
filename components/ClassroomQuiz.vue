@@ -15,7 +15,7 @@ interface QuizItem {
 
 const QUIZZES: Record<'act1' | 'act2' | 'act3', QuizItem> = {
   act1: {
-    badge: 'Kiểm tra Phần 1: Naïve Bayes và làm trơn Laplace',
+    badge: 'Câu hỏi thảo luận',
     question:
       "Vì sao Naïve Bayes được gọi là 'Ngây thơ', và k = 0 trong phép làm trơn Laplace gây ra hệ quả gì?",
     options: [
@@ -28,7 +28,7 @@ const QUIZZES: Record<'act1' | 'act2' | 'act3', QuizItem> = {
       'Naïve Bayes giả định các đặc trưng độc lập có điều kiện khi biết nhãn Y: P(F₁..Fₙ | Y) = Π P(Fᵢ | Y). Với k = 0 (MLE thuần túy), chỉ một từ chưa từng xuất hiện có P = 0 sẽ kéo toàn bộ tích xác suất về 0.',
   },
   act2: {
-    badge: 'Kiểm tra Phần 2: Perceptron và Softmax',
+    badge: 'Câu hỏi thảo luận',
     question:
       'Trong Binary Perceptron, khi dự đoán đúng (y = y*) trọng số w thay đổi ra sao, và vì sao hồi quy Logistic/Softmax được ưa chuộng hơn?',
     options: [
@@ -41,7 +41,7 @@ const QUIZZES: Record<'act1' | 'act2' | 'act3', QuizItem> = {
       'Perceptron chỉ cập nhật khi dự đoán sai theo quy tắc w = w + y*·f(x). Hồi quy Logistic và Softmax chuyển điểm số tuyến tính thành xác suất P(y | x) liên tục để tối ưu hóa bằng MLE.',
   },
   act3: {
-    badge: 'Kiểm tra Phần 3: Tính phi tuyến và Lan truyền ngược',
+    badge: 'Câu hỏi thảo luận',
     question:
       'Điều gì xảy ra nếu xếp 10 tầng mạng nơ-ron mà không dùng hàm kích hoạt phi tuyến (như ReLU hay Tanh), và Lan truyền ngược dựa trên quy tắc nào?',
     options: [
