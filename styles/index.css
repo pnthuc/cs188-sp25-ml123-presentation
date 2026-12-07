@@ -1,0 +1,201 @@
+:root {
+  --bg-deep: #070d19;
+  --bg-card: rgba(14, 27, 46, 0.84);
+  --bg-card-strong: rgba(17, 34, 64, 0.94);
+  --gold: #fdb515;
+  --cyan: #38bdf8;
+  --emerald: #34d399;
+  --rose: #fb7185;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(148, 163, 184, 0.22);
+}
+
+html, body, #app {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+code, pre, .font-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.slidev-layout {
+  background: radial-gradient(circle at 90% 10%, rgba(253, 181, 21, 0.08) 0%, transparent 45%),
+              radial-gradient(circle at 10% 90%, rgba(56, 189, 248, 0.07) 0%, transparent 45%),
+              #070d19;
+  color: var(--text-main);
+  padding: 3.1rem 2.2rem 1.4rem;
+  height: 100%;
+  overflow: hidden;
+  font-size: 0.92rem;
+  line-height: 1.42;
+}
+
+.slidev-layout.cover {
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slidev-layout h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 0.35rem;
+}
+
+.slidev-layout.cover h1 {
+  font-size: 2.35rem;
+  background: linear-gradient(90deg, #ffffff 0%, #fde68a 55%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.slidev-layout h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.slidev-layout h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cyan);
+  margin-bottom: 0.25rem;
+}
+
+.slidev-layout p, .slidev-layout li {
+  font-size: 0.88rem;
+  color: #dbeafe;
+}
+
+.slidev-layout ul, .slidev-layout ol {
+  margin: 0.25rem 0;
+  padding-left: 1.2rem;
+}
+
+.slidev-layout li + li {
+  margin-top: 0.22rem;
+}
+
+.ucb-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.45rem;
+}
+
+.ucb-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.45rem;
+}
+
+.ucb-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  backdrop-filter: blur(8px);
+}
+
+.ucb-card.gold {
+  border-color: rgba(253, 181, 21, 0.45);
+  background: linear-gradient(155deg, rgba(253, 181, 21, 0.08), var(--bg-card-strong));
+}
+
+.ucb-card.cyan {
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+.ucb-card.rose {
+  border-color: rgba(251, 113, 133, 0.45);
+  background: linear-gradient(155deg, rgba(251, 113, 133, 0.08), var(--bg-card-strong));
+}
+
+.ucb-card.emerald {
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.ucb-callout {
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(253, 181, 21, 0.11);
+  border: 1px solid rgba(253, 181, 21, 0.38);
+  font-size: 0.84rem;
+  color: #fef3c7;
+}
+
+.ucb-formula {
+  margin: 0.35rem 0;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  background: #040914;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-left: 3px solid var(--gold);
+}
+
+.ucb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.ucb-table th, .ucb-table td {
+  padding: 0.32rem 0.48rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  text-align: left;
+}
+
+.ucb-table th {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.ucb-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--cyan);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  transition: all 0.15s ease;
+}
+
+.ucb-link-btn:hover {
+  background: var(--cyan);
+  color: #070d19;
+}
+
+.ucb-link-btn.gold {
+  background: rgba(253, 181, 21, 0.16);
+  color: var(--gold);
+  border-color: rgba(253, 181, 21, 0.45);
+}
+
+.ucb-link-btn.gold:hover {
+  background: var(--gold);
+  color: #070d19;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.katex {
+  font-size: 0.96em;
+}

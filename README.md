@@ -1,7 +1,9 @@
 # CS188 (Spring 2025) — Machine Learning 1–2–3 Presentation Kit
 
-> **Xem trực tiếp (GitHub Pages):** https://pnthuc.github.io/cs188-sp25-ml123-presentation/  
-> **Mở ngay Web Slide Deck:** https://pnthuc.github.io/cs188-sp25-ml123-presentation/presentation/  
+> **Xem trực tiếp Slidev Web Deck (GitHub Pages):** https://pnthuc.github.io/cs188-sp25-ml123-presentation/  
+> **Presenter View (Ghi chú & Đồng hồ):** https://pnthuc.github.io/cs188-sp25-ml123-presentation/#/presenter/1  
+> **Slide Overview Grid:** https://pnthuc.github.io/cs188-sp25-ml123-presentation/#/overview  
+> **Legacy Zero-Install HTML5 Deck:** https://pnthuc.github.io/cs188-sp25-ml123-presentation/presentation/  
 > **Nhóm thực hiện:** **Tống Phúc Thiện (24120141)** & **Phan Ngọc Thức (24120228)**  
 > **Nội dung:** UC Berkeley CS188 Spring 2025 — **Lecture 20** (Naïve Bayes), **Lecture 21** (Perceptrons & Logistic Regression), **Lecture 22** (Optimization & Neural Networks).  
 > **Phong cách:** Kể chuyện xuyên suốt **28 slide** chia làm 3 hồi (*"Hành Trình Dạy Máy Biết Học: Từ Nhà Thống Kê Ngây Thơ Đến Bộ Não Nơ-ron"*), song ca **ping-pong đều 2 người** (**12 slide Thiện + 12 slide Thức + 4 slide Cả hai**, tối đa 2 slide solo liên tiếp), hỗ trợ **Dual-Track Pacing (`45p` chuẩn / `73p` đầy đủ)**, kèm **4 Demo tương tác sống** và **4 Mini-Game + 8 Quiz lớp học**.
@@ -20,7 +22,16 @@
 | `docs/04-de-xuat-huong-slide-va-kich-ban-thuyet-trinh.md` | Đề xuất 4 hướng làm slide, Sườn xương sống câu chuyện 1 trang, Bảng thời lượng (`45p` vs `73p`) và Kịch bản song ca **28 slides ping-pong** đồng bộ 1-1 với Web/PPTX. |
 | `docs/05-cam-nang-game-tuong-tac-va-quiz-lop-hoc.md` | Playbook 4 Mini-Game lớp học (đạo cụ tối giản) + 8 câu hỏi Interactive Quiz / Kahoot kèm đáp án & giải thích 1 câu. |
 
-### Bộ Slide & Demo Tương Tác (`presentation/`)
+### Bộ Slide Chính Thức (Slidev + Vue 3 SFCs)
+| Tập tin | Mô tả |
+| :--- | :--- |
+| `slides.md` | **Slidev Deck 28 slide** với KaTeX, Mermaid, `v-clicks`, Presenter Notes (`<!-- ... -->`) và lịch ping-pong 12–12–4 (`45p \| 73p`). |
+| `components/` | 6 Vue 3 SFCs (`NaiveBayesDemo.vue`, `PerceptronDemo.vue`, `GradientDescentDemo.vue`, `NeuralXorDemo.vue`, `BackpropDemo.vue`, `ClassroomQuiz.vue`). |
+| `global-top.vue`, `slide-top.vue` | Thanh **Live Stopwatch (`45p/73p`) + Demo Jump (`NB/Perc/GD/XOR/BP`)** và badge `act / presenter / timing`. |
+| `styles/index.css` | Giao diện UC Berkeley Dark Editorial (`#070d19`, `#fdb515`, `#38bdf8`, `Be Vietnam Pro` + `JetBrains Mono`). |
+| `public/CS188-Sp25-ML123-Thien-Thuc.pptx` | Bản PowerPoint 16:9 tải trực tiếp ngay từ trang bìa Slidev. |
+
+### Bộ Slide & Demo Dự Phòng (`presentation/`)
 | Tập tin | Mô tả |
 | :--- | :--- |
 | `presentation/index.html` | **Web Slide Deck tương tác HTML5** (mở trực tiếp bằng Chrome/Edge, không cần cài đặt hay build), tích hợp **Live Stopwatch & nút chuyển chế độ `45p / 73p`**. |
@@ -37,15 +48,26 @@
 
 ## 2. Hướng Dẫn Chạy Nhanh (Quick-Launch)
 
-### Cách 1: Trình chiếu Web Slide Deck Tương Tác (Khuyên dùng)
-1. Mở trực tiếp [GitHub Pages Slide Deck](https://pnthuc.github.io/cs188-sp25-ml123-presentation/presentation/) hoặc mở file `presentation/index.html` bằng **Google Chrome** / **Microsoft Edge**.
-2. Nhấn **`F11`** để vào chế độ toàn màn hình.
-3. Công cụ & phím tắt điều khiển khi thuyết trình:
-   - **`→`** / **`Space`** / **`←`**: Chuyển slide tới / lùi.
-   - **`S`**: Bật / tắt **Speaker Notes Drawer** (xem thoại gợi ý, mốc giờ `⏱ 45p | 73p`, và câu chuyển mic `👉 Chuyền mic cho Thức / Thiện`).
-   - **`G`**: Mở **Slide Grid** để nhảy nhanh tới bất kỳ slide nào trong 28 slide.
-   - **Live Stopwatch & `45p / 73p` Mode Toggle**: Bấm chạy/tạm dừng đồng hồ ngay trên thanh điều khiển để canh đúng tiến độ theo gói 45 phút hoặc 73 phút.
-   - **Demo Jump Bar**: Nhảy thẳng tới 4 Live Demos hoặc bật Classroom Quiz.
+### Cách 1: Trình chiếu Slidev Web Deck (Khuyên dùng)
+1. Mở trực tiếp [Slidev GitHub Pages](https://pnthuc.github.io/cs188-sp25-ml123-presentation/) hoặc chạy local bằng Windows PowerShell:
+   ```powershell
+   pnpm.cmd install
+   pnpm.cmd run dev
+   ```
+2. Build bản tĩnh SPA:
+   ```powershell
+   pnpm.cmd exec slidev build --base /cs188-sp25-ml123-presentation/ --out dist
+   ```
+3. Phím tắt & URL hữu ích khi trình chiếu Slidev:
+   - **`→`** / **`Space`** / **`←`**: Chuyển slide / kích hoạt `v-clicks`.
+   - **`P`** hoặc **`/#/presenter/1`**: Mở **Presenter View** (xem ghi chú, mốc giờ `⏱ 45p | 73p`, câu chuyển mic `👉 Chuyền mic`).
+   - **`O`** hoặc **`/#/overview`**: Mở **Slide Overview Grid** để nhảy nhanh tới bất kỳ slide nào trong 28 slide.
+   - **`C`**: Bật/tắt chế độ **Drawing (Vẽ trực tiếp lên slide)**.
+   - **Thanh góc trên phải (`global-top.vue`)**: Nhảy nhanh tới 5 demo (`NB`, `Perc`, `GD`, `XOR`, `BP`) và bấm **Live Stopwatch (`45p / 73p`)**.
+
+### Cách 2: Trình chiếu Web HTML5 Zero-Install (`presentation/index.html`)
+1. Mở [Legacy HTML5 Deck](https://pnthuc.github.io/cs188-sp25-ml123-presentation/presentation/) hoặc mở file `presentation/index.html` trực tiếp bằng **Chrome / Edge**.
+2. Phím tắt: **`S`** (Speaker Notes Drawer), **`G`** (Slide Grid), **`R`** (Reset đồng hồ).
 
 ### Cách 2: Trình chiếu / Chỉnh sửa bằng PowerPoint
 - Mở `presentation/CS188-Sp25-ML123-Thien-Thuc.pptx` bằng Microsoft PowerPoint (khuyên dùng chế độ **Presenter View** để đọc Speaker Notes kèm mốc giờ `45p | 73p` ở dưới mỗi slide).
