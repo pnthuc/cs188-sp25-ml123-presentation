@@ -50,7 +50,7 @@ code, pre, .font-mono {
   font-size: 30px;
   line-height: 1.18;
   color: var(--cobalt);
-  margin-bottom: 10px;
+  margin-bottom: 14px;
   letter-spacing: -0.01em;
 }
 
@@ -200,4 +200,14 @@ code, pre, .font-mono {
 .katex {
   font-size: 0.96em;
   color: var(--ink);
+}
+
+.slidev-layout svg text {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12.5px;
+}
+
+#slidev-goto-dialog.-top-20 {
+  display: none !important;
+  pointer-events: none !important;
 }

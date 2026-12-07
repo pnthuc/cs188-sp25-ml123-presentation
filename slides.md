@@ -12,28 +12,26 @@ fonts:
   serif: Newsreader
   mono: IBM Plex Mono
   provider: google
-title: "Từ nhà thống kê ngây thơ đến mạng nơ-ron — Thiện và Thức"
+title: "Học máy: Naïve Bayes, Perceptron và Mạng nơ-ron"
 act: "Mở đầu"
 layout: cover
 ---
 
-# Từ nhà thống kê ngây thơ đến mạng nơ-ron
+# Học máy: Naïve Bayes, Perceptron và Mạng nơ-ron
 
-Hành trình chuyển dịch từ mô hình xác suất sinh sang bộ phân loại tuyến tính, tối ưu hóa liên tục và mạng nơ-ron nhiều tầng.
-
-<div class="mono-cols-2" style="margin-top:24px;">
+<div class="mono-cols-2" style="margin-top:28px;max-width:560px;">
 <div class="mono-panel">
 
 ### Tống Phúc Thiện
 
-`24120141`
+MSSV: `24120141`
 
 </div>
 <div class="mono-panel">
 
 ### Phan Ngọc Thức
 
-`24120228`
+MSSV: `24120228`
 
 </div>
 </div>
@@ -42,7 +40,7 @@ Hành trình chuyển dịch từ mô hình xác suất sinh sang bộ phân lo�
 Người trình bày: Phần đầu — Tống Phúc Thiện
 Thời lượng: 45p 00:00–01:30 | 73p 00:00–02:00
 
-Chào mừng thầy, cô và các bạn. Tống Phúc Thiện phụ trách Phần đầu (Trang 1–16) từ đặt vấn đề, Naïve Bayes đến Perceptron; sau đó Phan Ngọc Thức tiếp nối Phần cuối (Trang 17–30).
+Xin chào thầy, cô và các bạn. Nhóm gồm Tống Phúc Thiện và Phan Ngọc Thức. Hôm nay nhóm trình bày ba mô hình phân loại trong Học máy: Naïve Bayes, Perceptron và Mạng nơ-ron. Thiện phụ trách phần đầu từ Trang 1 đến Trang 16, sau đó Thức trình bày phần cuối từ Trang 17 đến Trang 30.
 -->
 
 ---
@@ -173,17 +171,22 @@ Số lượng tham số giảm từ hàm mũ $O(2^n)$ xuống tuyến tính $O(n
 ### Đồ thị mạng Bayes dạng sao
 
 <svg viewBox="0 0 300 175" style="width:260px;height:155px;display:block;margin:10px auto 0;">
+  <defs>
+    <marker id="nb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1F2BE0" />
+    </marker>
+  </defs>
+  <line x1="135" y1="50" x2="66" y2="114" stroke="#1F2BE0" stroke-width="1.5" marker-end="url(#nb-arrow)" />
+  <line x1="150" y1="56" x2="150" y2="111" stroke="#1F2BE0" stroke-width="1.5" marker-end="url(#nb-arrow)" />
+  <line x1="165" y1="50" x2="234" y2="114" stroke="#1F2BE0" stroke-width="1.5" marker-end="url(#nb-arrow)" />
   <circle cx="150" cy="34" r="22" fill="#F5F2E8" stroke="#1F2BE0" stroke-width="2" />
-  <text x="150" y="39" text-anchor="middle" fill="#1F2BE0" font-family="IBM Plex Mono" font-size="14">Y</text>
-  <line x1="136" y1="52" x2="62" y2="112" stroke="#1F2BE0" stroke-width="1.5" />
-  <line x1="150" y1="56" x2="150" y2="112" stroke="#1F2BE0" stroke-width="1.5" />
-  <line x1="164" y1="52" x2="238" y2="112" stroke="#1F2BE0" stroke-width="1.5" />
+  <text x="150" y="34" text-anchor="middle" dominant-baseline="central" fill="#1F2BE0" style="font-size:14px;font-family:'IBM Plex Mono',monospace;">Y</text>
   <circle cx="54" cy="134" r="20" fill="#EBE6D6" stroke="#161D3F" stroke-width="1.5" />
-  <text x="54" y="139" text-anchor="middle" fill="#161D3F" font-family="IBM Plex Mono" font-size="13">F1</text>
+  <text x="54" y="134" text-anchor="middle" dominant-baseline="central" fill="#161D3F" style="font-size:13px;font-family:'IBM Plex Mono',monospace;">F1</text>
   <circle cx="150" cy="134" r="20" fill="#EBE6D6" stroke="#161D3F" stroke-width="1.5" />
-  <text x="150" y="139" text-anchor="middle" fill="#161D3F" font-family="IBM Plex Mono" font-size="13">F2</text>
+  <text x="150" y="134" text-anchor="middle" dominant-baseline="central" fill="#161D3F" style="font-size:13px;font-family:'IBM Plex Mono',monospace;">F2</text>
   <circle cx="246" cy="134" r="20" fill="#EBE6D6" stroke="#161D3F" stroke-width="1.5" />
-  <text x="246" y="139" text-anchor="middle" fill="#161D3F" font-family="IBM Plex Mono" font-size="13">Fn</text>
+  <text x="246" y="134" text-anchor="middle" dominant-baseline="central" fill="#161D3F" style="font-size:13px;font-family:'IBM Plex Mono',monospace;">Fn</text>
 </svg>
 
 </div>
@@ -644,9 +647,9 @@ $$P(y = +1 \mid x) = \sigma(z) = \frac{1}{1 + e^{-w \cdot f(x)}}$$
   <line x1="20" y1="85" x2="300" y2="85" stroke="#1F2BE0" stroke-opacity="0.25" stroke-dasharray="4" />
   <path d="M 25 142 C 110 140, 130 85, 160 85 C 190 85, 210 30, 295 28" fill="none" stroke="#1F2BE0" stroke-width="2.5" />
   <circle cx="160" cy="85" r="4" fill="#C23B22" />
-  <text x="168" y="79" fill="#C23B22" font-family="IBM Plex Mono" font-size="11">0.5</text>
-  <text x="168" y="21" fill="#5B627D" font-family="IBM Plex Mono" font-size="11">1.0</text>
-  <text x="248" y="162" fill="#5B627D" font-family="IBM Plex Mono" font-size="11">z = w·f(x)</text>
+  <text x="168" y="79" fill="#C23B22" style="font-size:11px;font-family:'IBM Plex Mono',monospace;">0.5</text>
+  <text x="168" y="21" fill="#5B627D" style="font-size:11px;font-family:'IBM Plex Mono',monospace;">1.0</text>
+  <text x="248" y="162" fill="#5B627D" style="font-size:11px;font-family:'IBM Plex Mono',monospace;">z = w·f(x)</text>
 </svg>
 
 </div>

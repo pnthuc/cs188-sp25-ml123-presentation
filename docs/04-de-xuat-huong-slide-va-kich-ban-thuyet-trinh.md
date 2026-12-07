@@ -101,7 +101,7 @@ Trước khi chốt bộ slide cuối cùng, nhóm có thể cân nhắc 4 hư�
   - Người trình bày: **Phần đầu — Tống Phúc Thiện** | Timing: `45p: 00:00-01:30 | 73p: 00:00-02:00`
   - Visual & Trigger: Trang bìa Light Cobalt Monograph, tên đề tài và hai thẻ thành viên Tống Phúc Thiện (24120141) & Phan Ngọc Thức (24120228).
   - Spoken Script:
-    - "Xin chào thầy/cô và các bạn. Hôm nay mình là Thiện, cùng với Thức, sẽ trình bày hành trình phát triển của các mô hình Học máy từ xác suất thống kê đến mạng nơ-ron nhân tạo. Mình sẽ phụ trách phần đầu từ bước chuyển tư duy sang học từ dữ liệu, mô hình Naïve Bayes đến Perceptron; sau đó Thức sẽ tiếp nối phần Hồi quy Logistic, Tối ưu hóa và Mạng nơ-ron."
+    - "Xin chào thầy/cô và các bạn. Nhóm gồm Tống Phúc Thiện và Phan Ngọc Thức. Hôm nay nhóm trình bày ba mô hình phân loại trong Học máy: Naïve Bayes, Perceptron và Mạng nơ-ron. Thiện phụ trách phần đầu từ Trang 1 đến Trang 16, sau đó Thức trình bày phần cuối từ Trang 17 đến Trang 30."
 
 - **[Slide 2: Từ mô hình cho sẵn sang học trực tiếp từ dữ liệu (+ Hoạt động 1)]**
   - Người trình bày: **Phần đầu — Tống Phúc Thiện** | Timing: `45p: 01:30-03:00 | 73p: 02:00-05:00`
