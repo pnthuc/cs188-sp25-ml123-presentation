@@ -12,7 +12,36 @@ fonts:
   serif: Newsreader
   mono: IBM Plex Mono
   provider: google
-title: "Naïve Bayes, Perceptron và Mạng nơ-ron"
+title: "Học máy (Machine Learning)"
+class: lecture group-intro
+---
+
+# Học máy (Machine Learning)
+
+<div class="intro-course">CS 188 · Introduction to Artificial Intelligence · UC Berkeley · Spring 2025</div>
+
+<div class="intro-grid">
+<div>
+
+## Từ Naïve Bayes đến mạng nơ-ron
+
+Naïve Bayes, hồi quy Logistic và mạng nơ-ron học cách phân loại từ dữ liệu như thế nào?
+
+<div class="intro-authors">
+<div>Tống Phúc Thiện <small>24120141</small></div>
+<div>Phan Ngọc Thức <small>24120228</small></div>
+</div>
+</div>
+<img src="/images/robot-train-teacher.png" alt="Robot học cách phân biệt hình quả táo và ô tô" />
+</div>
+
+<!--
+Thiện · Mở đầu
+
+Nếu chỉ cho máy xem vài hình đã ghi nhãn, làm sao nó nhận ra một hình mới? Thiện trình bày cách Naïve Bayes và hồi quy Logistic dự đoán xác suất của nhãn. Thức giải thích cách tìm trọng số và cách mạng nơ-ron học đặc trưng. Bắt đầu với Naïve Bayes.
+-->
+
+---
 act: "Naïve Bayes"
 layout: cover
 ---
@@ -257,6 +286,7 @@ act: "Mô hình Naïve Bayes"
 </div>
 
 ---
+class: digit-features
 act: "Mô hình Naïve Bayes"
 ---
 
@@ -275,16 +305,7 @@ Giả sử **mọi đặc trưng độc lập có điều kiện** với nhau kh
 - Mỗi ô lưới $\langle i, j \rangle$ là một biến nhị phân $F_{i,j}$ (`1` nếu độ đậm $> 0.5$, ngược lại `0`).
 - Mỗi ảnh đầu vào trở thành một vector nhị phân:
 
-<div style="display:flex;align-items:center;gap:10px;background:#EBE6D6;padding:8px 10px;margin:8px 0;">
-  <img src="/images/digit-1.png" alt="Chữ số 1" class="pdf-img" style="height:40px;margin:0;" />
-  <span class="font-mono" style="font-size:12px;">→ ⟨F<sub>0,0</sub>=0, F<sub>0,1</sub>=0, F<sub>0,2</sub>=1, F<sub>0,3</sub>=1, …, F<sub>15,15</sub>=0⟩</span>
-</div>
 
-<div class="mono-formula">
-
-$$P(Y \mid F_{0,0} \dots F_{15,15}) \propto P(Y) \prod_{i,j} P(F_{i,j} \mid Y)$$
-
-</div>
 
 </div>
 </div>
@@ -323,7 +344,24 @@ $$P(Y \mid F_{0,0} \dots F_{15,15}) \propto P(Y) \prod_{i,j} P(F_{i,j} \mid Y)$$
 </div>
 </div>
 
+<div class="pixel-vector">
+  <img src="/images/digit-1.png" alt="Chữ số 1" class="pdf-img" style="height:40px;margin:0;" />
+
+<div>
+
+$$\rightarrow\; \langle F_{0,0}=0,\ F_{0,1}=0,\ F_{0,2}=1,\ F_{0,3}=1,\ \dots,\ F_{15,15}=0\rangle$$
+
+</div>
+</div>
+
+<div class="mono-formula">
+
+$$P(Y \mid F_{0,0} \dots F_{15,15}) \propto P(Y) \prod_{i,j} P(F_{i,j} \mid Y)$$
+
+</div>
+
 ---
+class: joint-model
 act: "Mô hình Naïve Bayes"
 ---
 
@@ -349,14 +387,7 @@ $$P(Y, F_1, \dots, F_n) = P(Y) \prod_{i=1}^{n} P(F_i \mid Y)$$
 
 </div>
 
-<div class="mono-note" style="margin-top:12px;">
 
-- Chỉ cần mô tả **từng đặc trưng phụ thuộc vào nhãn ra sao**.
-- Tổng số tham số tăng **tuyến tính theo $n$** thay vì hàm mũ.
-- Ví dụ với ảnh $16 \times 16$ ($n = 256$), 10 chữ số: giảm từ $10 \times 2^{256}$ xuống chỉ còn $10 + 256 \times 2 \times 10 = 5{,}130$!
-- Mô hình tuy rất đơn giản nhưng **thực tế chạy rất tốt**.
-
-</div>
 </div>
 <div class="mono-panel recessed">
 
@@ -387,7 +418,17 @@ Tham số $\theta$ = tập hợp tất cả các xác suất $P(Y)$ và $P(F_i \
 </div>
 </div>
 
+<div class="mono-note" style="margin-top:12px;">
+
+- Chỉ cần mô tả **từng đặc trưng phụ thuộc vào nhãn ra sao**.
+- Tổng số tham số tăng **tuyến tính theo $n$** thay vì hàm mũ.
+- Ví dụ với ảnh $16 \times 16$ ($n = 256$), 10 chữ số: giảm từ $10 \times 2^{256}$ xuống chỉ còn $10 + 256 \times 2 \times 10 = 5{,}130$!
+- Mô hình tuy rất đơn giản nhưng **thực tế chạy rất tốt**.
+
+</div>
+
 ---
+class: bayes-steps
 act: "Mô hình Naïve Bayes"
 ---
 
@@ -515,6 +556,7 @@ Vì mọi vị trí dùng chung $P(W \mid Y)$, mô hình **không quan tâm th�
 </div>
 
 ---
+class: word-counts
 act: "Naïve Bayes cho văn bản"
 ---
 
@@ -582,6 +624,7 @@ Những từ thông dụng như <code>the, to, of</code> chiếm đầu bảng �
 </div>
 
 ---
+class: spam-logs
 act: "Naïve Bayes cho văn bản"
 ---
 
@@ -628,6 +671,7 @@ $$P(\text{spam} \mid w) = \frac{e^{-76.0}}{e^{-76.0} + e^{-80.5}} = \mathbf{98.9
 </div>
 
 ---
+class: train-split
 act: "Huấn luyện & Đánh giá"
 ---
 
@@ -783,6 +827,7 @@ $$P_{\text{ML}}(x) = \frac{\text{count}(x)}{\text{tổng số mẫu}}$$
 </div>
 
 ---
+class: parameter-fit
 act: "Ước lượng & Làm trơn"
 ---
 
@@ -959,6 +1004,7 @@ act: "Ước lượng & Làm trơn"
 </div>
 
 ---
+class: tuning-plot
 act: "Tinh chỉnh & Đặc trưng"
 ---
 
@@ -1042,12 +1088,26 @@ Nhiều email quảng cáo hợp lệ (hoặc lừa đảo tinh vi) viết rất
 </div>
 
 ---
-act: "Thực nghiệm"
+class: lecture
 ---
 
-# Thực nghiệm tương tác: Naïve Bayes & Laplace
+# Một từ có thể đổi dự đoán của Naïve Bayes?
+
+## Hai lớp có xác suất ban đầu 50% mỗi lớp. Từ điển chỉ gồm bốn từ.
 
 <NaiveBayesDemo />
+
+<!--
+Thiện · Phỏng theo ý tưởng lọc thư và làm trơn trong CS 188 Spring 2025, Lecture 20, tr. 17 và 33–35. Số liệu minh họa do nhóm tự đặt.
+
+Bấm Đặt lại. Trong tập huấn luyện có số thư mỗi lớp bằng nhau, nên mỗi lớp có xác suất ban đầu 0,5. Mỗi cột đếm 10 lượt từ. Với k = 0, thư “nhận quà” có điểm thư rác 0,5 × 4/10 × 5/10 = 0,1, điểm thư thường 0,005. Chia điểm thư rác cho tổng hai điểm được 95,2%.
+
+Hỏi lớp liệu thêm “ngay” có làm thư trông giống quảng cáo hơn. Bấm Thêm “ngay”. Từ này có trong từ điển nhưng chưa từng gặp ở lớp thư rác. Một thừa số bằng 0 khiến điểm thư rác bằng 0, trong khi điểm thư thường vẫn dương.
+
+Bấm 1. Mỗi từ được cộng một lượt giả, nên mẫu số là 10 + 4 = 14. Hai tích có chung hệ số 0,5/14³. Tử số lần lượt là 5 × 6 × 1 = 30 và 2 × 2 × 3 = 12. Xác suất spam là 30/42 ≈ 71,4%. Dùng số chưa làm tròn để chuẩn hóa.
+
+Bấm 100. Hai phân phối từ gần đều nên dự đoán gần 50%. Làm trơn không bảo đảm dự đoán đúng. Chọn k bằng tập kiểm định. Hỏi lớp vì sao từ có số đếm 0 không nhất thiết là sự kiện bất khả thi, rồi chuyển sang quiz.
+-->
 
 ---
 act: "Tổng kết"
@@ -1074,566 +1134,827 @@ act: "Tổng kết"
 <ClassroomQuiz quizId="act1" />
 </div>
 
----
-act: "Tổng quan tiếp theo"
----
+<!--
+Thiện · Từ Naïve Bayes sang hồi quy Logistic
 
-# Ba bước phát triển của các mô hình phân loại
-
-| Giai đoạn | Mô hình đại diện | Ý tưởng cốt lõi | Giới hạn thúc đẩy bước tiếp theo |
-| :--- | :--- | :--- | :--- |
-| Phần 1 (Trang 1–29) | Naïve Bayes | Học phân phối sinh $P(Y, F)$ bằng đếm tần suất và làm trơn Laplace. | Giả định độc lập có điều kiện và chi phí học cả phân phối $P(X \mid Y)$. |
-| Phần 2 (Trang 31–38) | Perceptron và Logistic | Học trực tiếp ranh giới quyết định tuyến tính $w \cdot f(x) = 0$. | Không hội tụ khi dữ liệu nhiễu và không giải được bài toán XOR. |
-| Phần 3 (Trang 39–49) | Hạ gradient và Mạng nơ-ron | Tối ưu liên tục bằng đạo hàm và học đặc trưng phi tuyến nhiều tầng. | Yêu cầu chọn tốc độ học hợp lý và lượng dữ liệu đủ lớn. |
+Naïve Bayes học xác suất quan sát các đặc trưng khi biết nhãn, rồi dùng Bayes để suy ra xác suất của nhãn. Ta có thể học trực tiếp xác suất spam từ các đặc trưng của email không?
+-->
 
 ---
-act: "Phần 2: Perceptron và Hồi quy Logistic"
+class: lecture
 ---
 
-# Bộ phân loại tuyến tính và siêu phẳng
+# Nhắc lại bộ phân loại tuyến tính
 
-<div class="mono-cols-2">
-<div class="mono-panel">
+## Perceptron dùng dấu của điểm số để quyết định nhãn.
 
-### Quy tắc quyết định nhị phân
+$$z=w^\top x+b=w_1x_1+\cdots+w_dx_d+b$$
 
-<div class="mono-formula">
+- $x$ là vector gồm $d$ đặc trưng của email. Mỗi $x_j$ là giá trị của đặc trưng thứ $j$.
+- $w$ là vector trọng số. Tích vô hướng $w^\top x$ cộng các tích $w_jx_j$.
+- $b$ là hệ số tự do. Cộng $b$ vào tổng trên cho ta điểm số $z$.
 
-$$y = \begin{cases} +1 & \text{nếu } w \cdot f(x) \ge 0 \\ -1 & \text{nếu } w \cdot f(x) < 0 \end{cases}$$
+$$z\ge 0 \Rightarrow \text{thư rác} \qquad z<0 \Rightarrow \text{thư thường}$$
 
-</div>
+### Nhân cả $w$ và $b$ với 10 thì điểm số tăng gấp 10 lần về độ lớn nhưng nhãn vẫn giữ nguyên. Vậy điểm số cho biết gì về xác suất?
 
-| Thành phần | Vai trò |
-| :--- | :--- |
-| Vector đặc trưng $f(x)$ | Chứa các giá trị đầu vào, thường thêm thành phần $1$ cho hệ số tự do $b$. |
-| Vector trọng số $w$ | Vector pháp tuyến vuông góc với siêu phẳng $w \cdot f(x) = 0$. |
+<!--
+Thiện · Từ nhãn sang xác suất
 
-</div>
-<div class="mono-panel recessed">
-
-### Ý nghĩa hình học của tích vô hướng
-
-Siêu phẳng $w \cdot f(x) = 0$ chia không gian đặc trưng thành hai nửa không gian (half-spaces):
-
-- Điểm nằm cùng phía với $w$ tạo góc nhọn, cho $w \cdot f(x) > 0$ và nhận nhãn $+1$.
-- Điểm nằm phía đối diện tạo góc tù, cho $w \cdot f(x) < 0$ và nhận nhãn $-1$.
-
-</div>
-</div>
+Trong cách viết gộp, b là trọng số của một đặc trưng luôn bằng 1. Ví dụ tiếp theo chỉ dùng một đặc trưng, nên tích vô hướng trở thành phép nhân hai số. Với cùng một mô hình, điểm cho phép xếp hạng các thư, nhưng chưa thể đọc trực tiếp thành xác suất.
+-->
 
 ---
-act: "Phần 2: Perceptron và Hồi quy Logistic"
+class: lecture
 ---
 
-# Thuật toán Binary Perceptron
+# Hai email cùng bị đánh dấu là thư rác
 
-<div class="mono-cols-2">
-<div class="mono-panel">
+## Chỉ dùng một đặc trưng nên điểm số rút gọn thành $z=wx+b$.
 
-### Quy trình học dựa trên sai lầm
+Đặt $x=1$ nếu người gửi có trong danh bạ, $x=0$ nếu chưa có.
 
-1. Khởi tạo vector trọng số $w = \mathbf{0}$.
-2. Với mỗi mẫu $(x, y^*)$, dự đoán $y = \text{sign}(w \cdot f(x))$.
-3. Nếu $y = y^*$ (dự đoán đúng): giữ nguyên $w$.
-4. Nếu $y \neq y^*$ (dự đoán sai): cập nhật trọng số:
+Dùng trọng số minh họa $w=-2{,}9$ và hệ số tự do $b=3$.
 
-<div class="mono-formula">
+$$z=wx+b \qquad \text{Dự đoán spam nếu } z\ge 0$$
 
-$$w \leftarrow w + y^* \cdot f(x)$$
+| Email | Người gửi | Điểm $z$ | Dự đoán |
+|---|---|---|---|
+| A | Chưa lưu | $-2{,}9\times 0+3=3$ | Spam |
+| B | Đã lưu | $-2{,}9\times 1+3=0{,}1$ | Spam |
 
-</div>
-</div>
-<div class="mono-panel recessed">
+### Điểm 3 và 0,1 cho biết gì về xác suất thư rác?
 
-### Chứng minh hướng cập nhật
+<!--
+Thiện · CS188 L21
 
-Giả sử nhãn thật $y^* = +1$ nhưng mô hình đoán sai $w \cdot f(x) < 0$. Sau cập nhật $w_{\text{new}} = w + f(x)$:
-
-<div class="mono-formula">
-
-$$w_{\text{new}} \cdot f(x) = w \cdot f(x) + \|f(x)\|^2 > w \cdot f(x)$$
-
-</div>
-
-Tích vô hướng tăng lên, xoay siêu phẳng về phía phân loại đúng điểm $x$.
-
-</div>
-</div>
+Mời lớp tính điểm B trước. Ở cùng một mô hình, điểm vẫn thể hiện thứ tự nhưng không có đơn vị xác suất. Nhân cả w và b với 10 vẫn giữ mọi quyết định, dù số điểm đổi hẳn. Hai trọng số được đặt để minh họa, chưa phải kết quả huấn luyện.
+-->
 
 ---
-act: "Phần 2: Perceptron và Hồi quy Logistic"
+class: lecture
 ---
 
-# Multiclass Perceptron
+# Từ điểm số đến xác suất
 
-<div class="mono-panel">
+## Hồi quy Logistic dùng hàm sigmoid để dự đoán xác suất spam.
 
-### Quy tắc quyết định đa lớp
+<div class="lesson-split">
 
-Mỗi lớp $y$ sở hữu một vector trọng số riêng $w_y$. Điểm số (activation) của lớp $y$ là $w_y \cdot f(x)$, và lớp có điểm cao nhất được chọn:
+<LectureFigure kind="sigmoid" />
 
-<div class="mono-formula">
+<div>
 
-$$y = \arg\max_{y'} \left( w_{y'} \cdot f(x) \right)$$
+$$p=\sigma(z)=\frac{1}{1+e^{-z}}$$
 
-</div>
-</div>
+$p=P(y=1\mid x)$ với nhãn thật $y=1$ cho spam và $y=0$ cho thư thường. $e$ là cơ số logarit tự nhiên.
 
-<div class="mono-panel recessed" style="margin-top:10px;">
+### Thử lại hai email
 
-### Quy tắc cập nhật khi dự đoán sai ($y \neq y^*$)
+A có $z=3$ nên $p\approx95{,}3\%$.
 
-<div class="mono-formula">
-
-$$w_y \leftarrow w_y - f(x) \qquad\qquad w_{y^*} \leftarrow w_{y^*} + f(x)$$
+B có $z=0{,}1$ nên $p\approx52{,}5\%$.
 
 </div>
-
-Ta hạ điểm của lớp đoán nhầm $y$ bằng cách trừ $f(x)$ và nâng điểm của lớp đúng $y^*$ bằng cách cộng $f(x)$. Trường hợp nhị phân là trường hợp riêng khi lớp âm có trọng số cố định bằng $0$.
-
 </div>
+
+### Đây là dự đoán của mô hình. Ta chọn trọng số theo tiêu chí nào?
+
+<!--
+Thiện · CS188 L21
+
+Đổi mã nhãn âm từ −1 sang 0. Chỉ vào hai điểm cam. Hàm tăng, σ(0)=0,5 và hai đầu tiến về 0, 1. Áp sigmoid lên điểm Perceptron tùy ý chưa đảm bảo xác suất đáng tin. Ta cần học theo nhãn thật.
+-->
 
 ---
-act: "Phần 2: Perceptron và Hồi quy Logistic"
+class: lecture
 ---
 
-# Thực nghiệm cập nhật siêu phẳng Perceptron 2D
+# Đoán đúng nhãn đã đủ chưa?
 
-<PerceptronDemo />
+## Giả sử cả A và B đều là spam. So sánh hai mô hình dự đoán độc lập từng thư.
 
----
-act: "Phần 2: Perceptron và Hồi quy Logistic"
----
+| Mô hình | $P(\text{spam}\mid A)$ | $P(\text{spam}\mid B)$ | Số nhãn đúng |
+|---|---|---|---|
+| Mô hình ban đầu | 0,953 | 0,525 | 2/2 |
+| Mô hình thứ hai | 0,80 | 0,80 | 2/2 |
 
-# Định lý hội tụ, ba hạn chế và bài toán XOR
+<v-click>
 
-<div class="mono-cols-2">
-<div class="mono-panel">
+### Dùng ngưỡng 0,5 thì hai mô hình hòa nhau.
 
-### Định lý hội tụ Perceptron
+Nếu các nhãn độc lập khi đã biết đầu vào và tham số, xác suất mô hình gán cho **cả hai nhãn đúng** là tích hai xác suất.
 
-Nếu dữ liệu huấn luyện tách tuyến tính được với lề dương $\gamma > 0$, thuật toán Perceptron được bảo đảm hội tụ sau hữu hạn bước cập nhật.
+$$0{,}953\times0{,}525\approx0{,}500 \quad < \quad 0{,}80\times0{,}80=0{,}640$$
 
-<div class="mono-note">
+### Nếu B là thư thường thì thừa số thứ hai phải đổi thế nào?
 
-Ngược lại, khi dữ liệu không tách tuyến tính được (như XOR hoặc có nhiễu), các trọng số sẽ dao động không dừng.
+</v-click>
 
-</div>
-</div>
-<div class="mono-panel">
+<!--
+Thiện · CS188 L21
 
-### Ba hạn chế thực tế của Perceptron
-
-| Hạn chế | Hệ quả |
-| :--- | :--- |
-| 1. Không hội tụ khi nhiễu | Một điểm ngoại lai đủ làm siêu phẳng quay vòng vô tận. |
-| 2. Không giải được XOR | Không tồn tại đường thẳng đơn tách $(0,0),(1,1)$ khỏi $(0,1),(1,0)$. |
-| 3. Thiếu xác suất tin cậy | Chỉ xuất nhãn cứng $+1$ hoặc $-1$, không phân biệt điểm gần và xa lề. |
-
-</div>
-</div>
+Chỉ so sánh trên hai mẫu giả định, chưa kết luận về dữ liệu mới. Với B là ham, dùng 1−p. Khi ấy hai tích lần lượt xấp xỉ 0,453 và 0,16. Mục tiêu khen xác suất của nhãn thật, không khen dự đoán spam cao bằng mọi giá.
+-->
 
 ---
-act: "Phần 2: Perceptron và Hồi quy Logistic"
+class: lecture
 ---
 
-# Hàm Sigmoid và Hồi quy Logistic nhị phân
+# Học từ xác suất của nhãn thật
 
-<div class="mono-cols-2">
-<div class="mono-panel">
+## Mỗi email đóng góp một thừa số vào hàm hợp lý.
 
-### Biến điểm số thành xác suất mượt
+Với mẫu thứ $i$, đặt $p_i=\sigma(wx_i+b)$. Xác suất của **nhãn thật** $y_i$ là
 
-Thay vì dùng hàm bước nhảy $\text{sign}(z)$, ta đưa giá trị kích hoạt $z = w \cdot f(x)$ qua hàm Sigmoid:
-
-<div class="mono-formula">
-
-$$P(y = +1 \mid x) = \sigma(z) = \frac{1}{1 + e^{-w \cdot f(x)}}$$
-
-</div>
-
-| Giá trị $z$ | Xác suất $\sigma(z)$ |
-| :--- | :--- |
-| $z \to +\infty$ | Tiến về $1$. |
-| $z = 0$ | Bằng $0.5$ tại siêu phẳng ranh giới. |
-| $z \to -\infty$ | Tiến về $0$. |
-
-</div>
-<div class="mono-panel recessed">
-
-### Đồ thị hàm Sigmoid
-
-<svg viewBox="0 0 320 170" style="width:280px;height:155px;display:block;margin:10px auto 0;">
-  <line x1="20" y1="145" x2="300" y2="145" stroke="#5B627D" stroke-width="1" />
-  <line x1="160" y1="15" x2="160" y2="155" stroke="#5B627D" stroke-width="1" />
-  <line x1="20" y1="25" x2="300" y2="25" stroke="#1F2BE0" stroke-opacity="0.25" stroke-dasharray="4" />
-  <line x1="20" y1="85" x2="300" y2="85" stroke="#1F2BE0" stroke-opacity="0.25" stroke-dasharray="4" />
-  <path d="M 25 142 C 110 140, 130 85, 160 85 C 190 85, 210 30, 295 28" fill="none" stroke="#1F2BE0" stroke-width="2.5" />
-  <circle cx="160" cy="85" r="4" fill="#C23B22" />
-  <text x="168" y="79" fill="#C23B22" style="font-size:11px;font-family:'IBM Plex Mono',monospace;">0.5</text>
-  <text x="168" y="21" fill="#5B627D" style="font-size:11px;font-family:'IBM Plex Mono',monospace;">1.0</text>
-  <text x="248" y="162" fill="#5B627D" style="font-size:11px;font-family:'IBM Plex Mono',monospace;">z = w·f(x)</text>
-</svg>
-
-</div>
-</div>
-
----
-act: "Phần 2: Perceptron và Hồi quy Logistic"
----
-
-# Hàm Softmax đa lớp và mục tiêu MLE
-
-<div class="mono-panel">
-
-### Hàm Softmax cho $K$ lớp
-
-Tổng quát hóa Sigmoid sang nhiều lớp bằng cách lũy thừa hóa các điểm số tuyến tính và chuẩn hóa theo tổng:
-
-<div class="mono-formula">
-
-$$P(y \mid x; w) = \frac{\exp(w_y \cdot f(x))}{\sum_{y'} \exp(w_{y'} \cdot f(x))}$$
-
-</div>
-</div>
-
-<div class="mono-cols-2" style="margin-top:10px;">
-<div class="mono-panel">
+$$q_i=\begin{cases}p_i & \text{khi } y_i=1 \text{ (spam)},\\ 1-p_i & \text{khi } y_i=0 \text{ (thư thường).}\end{cases}$$
 
 ### Ước lượng hợp lý cực đại (MLE)
 
-<div class="mono-formula">
+Chọn $\theta=(w,b)$ để tăng tích $L$ trên $N$ mẫu huấn luyện. Đặt $\ell$ là log-likelihood.
 
-$$\max_w \ell(w) = \sum_{i} \log P(y^{(i)} \mid x^{(i)}; w)$$
+$$L(\theta)=\prod_{i=1}^{N}q_i
+\quad\Longrightarrow\quad
+\ell(\theta)=\ln L(\theta)=\sum_{i=1}^{N}\ln q_i$$
 
-</div>
+Log tự nhiên tăng nghiêm ngặt nên tối đa hóa $L$ tương đương tối đa hóa $\ell$.
 
-Tối đa hóa hàm log-likelihood tương đương với tối thiểu hóa hàm mất mát Cross-Entropy $L(w) = -\ell(w)$.
+<!--
+Thiện · CS188 L21
 
-</div>
-<div class="mono-panel recessed">
-
-### Tính chất tối ưu
-
-Hàm mục tiêu trơn, liên tục và lồi đối với Hồi quy Logistic tuyến tính, đảm bảo tồn tại nghiệm toàn cục mà không bị dao động như Perceptron.
-
-</div>
-</div>
+L là likelihood khi xem dữ liệu cố định và thay đổi tham số. Đọc ℓ là log-likelihood. Tối đa hóa tổng log tương đương giảm tổng cross-entropy −ℓ. Với dữ liệu tách hoàn toàn và không điều chuẩn, có thể không tồn tại nghiệm hữu hạn. Ở ví dụ sắp tới, mỗi nhóm chứa cả hai nhãn.
+-->
 
 ---
-act: "Phần 2: Perceptron và Hồi quy Logistic"
+class: lecture
 ---
 
-# Tổng kết Phần 2 và câu hỏi kiểm tra
+# Nếu có nhiều hơn hai nhãn thì sao?
 
-<div class="mono-cols-2" style="align-items:start;">
-<div class="mono-panel">
+## Một email chỉ được xếp vào một trong ba thư mục.
 
-### Cầu nối sang tối ưu hóa liên tục
+Với $K$ lớp, lớp thứ $k$ có điểm $z_k=w_k^\top f(x)+b_k$. Ở đây $f(x)$ là vector đặc trưng, $w_k^\top f(x)$ là tích vô hướng và $b_k$ là độ lệch riêng.
 
-| Mô hình | Đặc điểm và bước tiếp theo |
-| :--- | :--- |
-| Perceptron | Cập nhật rời rạc theo từng lỗi, không có hàm mất mát trơn. |
-| Logistic và Softmax | Có hàm mục tiêu khả vi $\ell(w)$ và $L(w)$ nhưng cần thuật toán giải tổng quát. |
-| Câu hỏi mở ra Phần 3 | Làm thế nào tìm $w$ tối ưu trong không gian nhiều chiều và vượt qua rào cản tuyến tính XOR. |
+$$P(y=k\mid x)=\frac{e^{z_k}}{\sum_{j=1}^{K} e^{z_j}}\qquad (j\text{ chạy qua các lớp})$$
 
-</div>
-<ClassroomQuiz quizId="act2" />
-</div>
+| Lớp | Học tập | Cá nhân | Spam |
+|---|---|---|---|
+| Điểm ví dụ | $\ln 2$ | $0$ | $\ln 7$ |
+| Sau khi lấy hàm mũ | 2 | 1 | 7 |
+| Xác suất Softmax | 20% | 10% | 70% |
 
----
-act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
----
+### Nếu nhãn thật là học tập, mẫu này đóng góp $\ln(0{,}2)$ vào $\ell$.
 
-# Tối ưu hóa bằng Hạ gradient
+<!--
+Thiện · CS188 L21
 
-<div class="mono-cols-2">
-<div class="mono-panel">
+Softmax chuẩn hóa bằng 2+1+7=10. Điểm lớn nhất vẫn cho lớp có xác suất lớn nhất. Với hai lớp, Softmax cho lớp 1 bằng sigmoid của hiệu hai điểm.
 
-### Công thức cập nhật
-
-<div class="mono-formula">
-
-$$\text{Hạ gradient (giảm mất mát): } w \leftarrow w - \alpha \nabla_w L(w)$$
-
-</div>
-
-<div class="mono-formula">
-
-$$\text{Leo gradient (tăng likelihood): } w \leftarrow w + \alpha \nabla_w \ell(w)$$
-
-</div>
-
-Trong đó $\alpha > 0$ là tốc độ học (learning rate), kiểm soát độ dài mỗi bước di chuyển.
-
-</div>
-<div class="mono-panel recessed">
-
-### Cơ sở khai triển Taylor bậc nhất
-
-Với bước dịch chuyển nhỏ $\delta$, giá trị hàm thay đổi xấp xỉ tuyến tính:
-
-<div class="mono-formula">
-
-$$L(w + \delta) \approx L(w) + \nabla L(w) \cdot \delta$$
-
-</div>
-
-Để $L(w + \delta)$ giảm nhanh nhất với độ dài $\|\delta\|$ cố định, hướng tối ưu là ngược chiều vector gradient $-\nabla L(w)$.
-
-</div>
-</div>
+Chuyển lời cho Thức — “Dù có hai hay nhiều lớp, ta đều muốn tăng tổng log xác suất của các nhãn thật. Nhưng biết cách đánh giá một bộ trọng số rồi, làm sao tìm được bộ tốt hơn? Thức sẽ minh họa từng bước với bộ lọc thư rác.”
+-->
 
 ---
-act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
+class: lecture speaker-intro
 ---
 
-# Tốc độ học alpha và Batch / SGD / Mini-Batch
+# Tối ưu hóa và mạng nơ-ron
 
-<div class="mono-panel">
+<div class="intro-course">Phan Ngọc Thức · CS 188 · Bài 22</div>
 
-### Ba biến thể tính toán gradient trên tập $N$ mẫu
+### Ta vừa chọn mục tiêu nào?
 
-| Phương pháp | Cách tính gradient mỗi bước | Đặc điểm |
-| :--- | :--- | :--- |
-| Batch Gradient | Tính tổng đạo hàm trên toàn bộ $N$ mẫu. | Hướng đi chính xác nhưng tốn thời gian khi $N$ lớn. |
-| Stochastic (SGD) | Chọn ngẫu nhiên 1 mẫu $j$ và cập nhật ngay. | Cập nhật tức thì nhưng quỹ đạo dao động mạnh. |
-| Mini-Batch | Chọn tập con ngẫu nhiên $J$ mẫu (32, 64, 256). | Cân bằng ổn định và tận dụng tính toán song song GPU. |
+Mỗi mẫu có một nhãn thật. Gọi $q_i$ là xác suất mô hình gán cho nhãn thật của mẫu thứ $i$. Ta muốn tăng tổng log xác suất $\ell=\sum_i \ln q_i$.
 
-</div>
+### Điều chỉnh trọng số theo hướng nào?
 
-<div class="mono-note">
+Ta sẽ thử trên ba email, bắt đầu với một tham số rồi mở rộng sang nhiều tham số bằng Gradient Ascent.
 
-Kinh nghiệm thực hành khi chọn tốc độ học: thử nhiều giá trị $\alpha$ khác nhau (Learning Rate Finder); một bước cập nhật hợp lý thường làm thay đổi trọng số khoảng 0.1% đến 1%.
+### Nếu chỉnh trọng số vẫn chưa đủ?
 
-</div>
+Ta sẽ dùng bài toán XOR để xem tầng ẩn giúp mạng học đặc trưng mới như thế nào.
 
----
-act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
----
+<!--
+Thức · CS188 L22 · Nhận phần trình bày từ Thiện
 
-# Thực nghiệm Hạ gradient và tốc độ học
+“Thiện vừa cho chúng ta cách đánh giá một bộ trọng số. Giờ mình sẽ thử thay đổi đúng một con số và kiểm tra xem mô hình có tốt lên không. Hãy quay lại bộ lọc thư rác.”
 
-<GradientDescentDemo />
+Nhắc lại rằng với thư rác, q là xác suất spam. Với thư thường, q là một trừ xác suất spam. Chuyển sang ba thư có cùng giá trị đầu vào để chỉ còn một tham số cần tìm.
+-->
 
 ---
-act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
+class: lecture
 ---
 
-# Từ đặc trưng thủ công đến mạng nhiều tầng
+# Tìm trọng số từ một bài toán một biến
 
-<div class="mono-cols-2">
-<div class="mono-panel">
+## Trở lại bộ lọc spam. Trước hết chỉ xét ba thư có người gửi chưa lưu.
 
-### Hồi quy Logistic (Một tầng)
+Vì người gửi chưa có trong danh bạ, đặc trưng $x=0$ nên điểm $z=wx+b=b$. Ta chỉ cần tìm một số $b$. Cả ba thư đều có cùng xác suất spam $p=\sigma(b)$.
 
-Kỹ sư phải thiết kế thủ công vector đặc trưng $f(x)$ (ví dụ đếm từ hoặc bộ lọc cạnh). Mô hình chỉ học trọng số kết hợp tuyến tính ở tầng đầu ra.
+| Dữ liệu huấn luyện | Thư 1 | Thư 2 | Thư 3 |
+|---|---|---|---|
+| Nhãn đã biết | Spam | Spam | Thường |
+| Xác suất của nhãn thật | $p$ | $p$ | $1-p$ |
 
-<div class="mono-formula">
+$$\ell(b)=\ln p+\ln p+\ln(1-p)=2\ln p+\ln(1-p)$$
 
-$$\hat{y} = \text{Softmax}(W \cdot f(x))$$
+### Nếu bắt đầu ở $b=0$, ta nên tăng hay giảm $b$?
 
-</div>
-</div>
-<div class="mono-panel recessed">
+<!--
+Thức · CS188 L22
 
-### Mạng nơ-ron sâu (Tự học đặc trưng)
-
-Thêm các tầng ẩn trung gian để mô hình tự động biến đổi đầu vào thô thành biểu diễn đặc trưng hữu ích cho phân loại:
-
-<div class="mono-formula">
-
-$$h = g(W^{(1)}x + b^{(1)}) \qquad \hat{y} = \text{Softmax}(W^{(2)}h + b^{(2)})$$
-
-</div>
-</div>
-</div>
+Ba mẫu mới là dữ liệu giả lập dùng xuyên suốt phần tối ưu, không phải đo lường từ hai email trước. Bài toán một chiều vì chỉ có b ảnh hưởng đến điểm. Ở b=0 mô hình đoán 50% trong khi hai trên ba thư là spam. Hỏi lớp dự đoán hướng.
+-->
 
 ---
-act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
+class: lecture
 ---
 
-# Giải XOR bằng mạng hai tầng và tính phi tuyến
+# Đạo hàm cho biết hướng đi
 
-<div class="mono-cols-2">
-<div class="mono-panel">
+## Ta muốn tăng $\ell(b)=2\ln p+\ln(1-p)$ với $p=\sigma(b)$.
 
-### Cách hai nơ-ron ẩn tách dữ liệu XOR
+### Khi $b$ thay đổi, xác suất $p$ cũng thay đổi.
 
-Tầng ẩn ánh xạ điểm $(x_1, x_2)$ sang không gian mới $(h_1, h_2)$ sao cho lớp $+1$ và $-1$ trở nên tách tuyến tính được:
+Đạo hàm của sigmoid là $\dfrac{dp}{db}=p(1-p)$. Dùng quy tắc dây chuyền,
 
-| Đầu vào | Ảnh xạ trong không gian ẩn |
-| :--- | :--- |
-| $(0,0)$ và $(1,1)$ | Được ánh xạ về cùng một phía của mặt phẳng $(h_1, h_2)$. |
-| $(0,1)$ và $(1,0)$ | Được ánh xạ sang phía còn lại của mặt phẳng $(h_1, h_2)$. |
-| Tầng đầu ra | Chỉ cần một đường thẳng tuyến tính trên $(h_1, h_2)$. |
+$$\ell'(b)=\left(\frac{2}{p}-\frac{1}{1-p}\right)p(1-p)=2-3p.$$
 
-</div>
-<div class="mono-panel recessed">
+<v-click>
 
-### Hệ quả khi thiếu hàm phi tuyến
+### Tại điểm xuất phát $b=0$
 
-Nếu hàm kích hoạt $g(z) = z$ là tuyến tính, phép hợp hai tầng ma trận thu gọn thành một phép biến đổi tuyến tính duy nhất:
+Ta có $p=0{,}5$ nên $\ell'(0)=2-3\times0{,}5=0{,}5>0$.
 
-<div class="mono-formula">
+**Độ dốc dương** nghĩa là tăng $b$ một chút sẽ làm $\ell$ tăng. Đạo hàm cho hướng đi, còn bước dài bao nhiêu?
 
-$$W^{(2)}(W^{(1)}x) = (W^{(2)}W^{(1)})x = W_{\text{tổng}} \cdot x$$
+</v-click>
 
-</div>
+<!--
+Thức · CS188 L22
 
-Mạng nhiều tầng không có kích hoạt phi tuyến hoàn toàn tương đương một bộ phân loại tuyến tính một tầng và vẫn thất bại trên XOR.
-
-</div>
-</div>
+Đọc dℓ/db là tốc độ thay đổi cục bộ. Đạo hàm ln(1−p) có dấu trừ do đạo hàm bên trong. Có thể đi từ σ(b)=1/(1+exp(−b)) tới σ′=exp(−b)/(1+exp(−b))². Khi p lớn hơn 2/3, hướng sẽ đảo lại.
+-->
 
 ---
-act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
+class: lecture
 ---
 
-# Hàm kích hoạt và Định lý Xấp xỉ Vạn năng
+# Một bước Gradient Ascent
 
-<div class="mono-cols-3">
-<div class="mono-panel">
+## Đi cùng chiều đạo hàm để tăng log-likelihood.
 
-### ReLU
+$$b_{\text{mới}}=b+\alpha\,\ell'(b)$$
 
-<div class="mono-formula">
+$\alpha>0$ là tốc độ học. Với ba thư vừa xét, $\ell'(b)=2-3\sigma(b)$. Chọn $\alpha=1$ và bắt đầu ở $b=0$.
 
-$$g(z) = \max(0, z)$$
+$$b_{\text{mới}}=0+1\times0{,}5=0{,}5$$
 
-</div>
+| | $b$ | Xác suất spam $p$ | Log-likelihood $\ell$ |
+|---|---|---|---|
+| Trước bước đi | 0 | 0,500 | −2,079 |
+| Sau bước đi | 0,5 | 0,622 | −1,922 |
 
-Tính toán gọn, hạn chế suy biến đạo hàm ở miền dương.
+### Giá trị ít âm hơn là lớn hơn. Tăng $\alpha$ có luôn tốt hơn?
 
-</div>
-<div class="mono-panel">
+<!--
+Thức · CS188 L22
 
-### Sigmoid
-
-<div class="mono-formula">
-
-$$g(z) = \frac{1}{1 + e^{-z}}$$
-
-</div>
-
-Nén đầu ra về khoảng $(0, 1)$, thường dùng ở đầu ra nhị phân.
-
-</div>
-<div class="mono-panel">
-
-### Tanh
-
-<div class="mono-formula">
-
-$$g(z) = \tanh(z)$$
-
-</div>
-
-Đầu ra đối xứng quanh gốc $0$ trong khoảng $(-1, 1)$.
-
-</div>
-</div>
-
-<div class="mono-note" style="margin-top:12px;">
-
-Định lý Xấp xỉ Vạn năng (Cybenko 1989, Hornik 1991): Một mạng nơ-ron hai tầng (một tầng ẩn đủ rộng với hàm kích hoạt phi tuyến) có thể xấp xỉ bất kỳ hàm liên tục nào trên miền đóng bị chặn với sai số nhỏ tùy ý.
-
-</div>
+Thay số vào 2 ln p + ln(1−p). Mỗi bước cần tính lại đạo hàm ở điểm mới. Với α=4 bước đầu đến b=2, vượt qua nghiệm ln 2. Bảo lớp chọn dự đoán trước khi chạy.
+-->
 
 ---
-act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
+class: lecture
 ---
 
-# Thực nghiệm mạng hai tầng giải bài toán XOR
+# Thử ba tốc độ học trên cùng ba email
 
-<NeuralXorDemo />
+## Hai spam, một thư thường. Chấm cam bắt đầu tại $b=0$. Hãy thử $\alpha=1$ rồi $\alpha=4$.
 
----
-act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
----
+<AscentLab />
 
-# Đồ thị tính toán, quy tắc dây chuyền và Lan truyền ngược
+### Mỗi bước dùng $b_{\text{mới}}=b+\alpha(2-3p)$ với $p=\sigma(b)$.
 
-<div class="mono-cols-2">
-<div class="mono-panel">
+<!--
+Thức · CS188 L22
 
-### Hai pha trên đồ thị tính toán
-
-| Pha | Hướng tính toán |
-| :--- | :--- |
-| Lan truyền xuôi (Forward) | Tính giá trị từng nút từ đầu vào $x, w, b$ sang hàm mất mát $L$. |
-| Lan truyền ngược (Backward) | Truyền đạo hàm riêng $\frac{\partial L}{\partial \cdot}$ từ $L$ ngược về các trọng số. |
-
-<div class="mono-formula">
-
-$$\frac{\partial L}{\partial w} = \frac{\partial L}{\partial \hat{y}} \cdot \frac{\partial \hat{y}}{\partial z} \cdot \frac{\partial z}{\partial u} \cdot \frac{\partial u}{\partial w}$$
-
-</div>
-</div>
-<div class="mono-panel recessed">
-
-### Quy tắc dây chuyền (Chain Rule)
-
-Mỗi nút chỉ cần biết hai đại lượng: đạo hàm truyền từ nút phía sau về (upstream gradient) và đạo hàm cục bộ của chính phép toán tại nút đó (local gradient).
-
-Nhờ lưu lại các giá trị trung gian ở pha xuôi, thuật toán Lan truyền ngược tính toàn bộ $\nabla_w L$ chỉ trong một lượt duyệt ngược.
-
-</div>
-</div>
+Chọn 1, bấm một bước và đối chiếu −1,922. Bấm thêm vài lần. Chọn 4 để tự đặt lại rồi đi bốn bước, quan sát hai phía đỉnh. Chọn 0,1 để thấy đi chậm. Đỉnh thỏa p=2/3 nên b=ln 2. Đây là log-likelihood thật của ba thư. Khi có cả người gửi quen, ta cần học thêm w.
+-->
 
 ---
-act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
+class: lecture
 ---
 
-# Thực nghiệm đồ thị tính toán và Lan truyền ngược
+# Từ một biến sang hai biến
 
-<BackpropDemo />
+## Thêm ba thư từ người đã lưu. Bây giờ cả $w$ và $b$ đều ảnh hưởng đến dự đoán.
 
----
-act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
----
+| Nhóm thư | Số spam | Số thư thường | Xác suất spam |
+|---|---|---|---|
+| Chưa lưu, $x=0$ | 2 | 1 | $p_0=\sigma(b)$ |
+| Đã lưu, $x=1$ | 1 | 2 | $p_1=\sigma(w+b)$ |
 
-# Đạo hàm tự động, dừng sớm và học sâu hiện đại
+### Cộng log xác suất của sáu nhãn thật
 
-<div class="mono-cols-2">
-<div class="mono-panel">
+$$\ell(w,b)=\underbrace{2\ln p_0+\ln(1-p_0)}_{x=0}
++\underbrace{\ln p_1+2\ln(1-p_1)}_{x=1}$$
 
-### Đạo hàm tự động và kiểm soát quá khớp
+### Chỉnh $w$ chỉ tác động nhóm đã lưu. Chỉnh $b$ tác động cả hai nhóm.
 
-| Kỹ thuật | Vai trò thực tế |
-| :--- | :--- |
-| Automatic Differentiation | Các thư viện như PyTorch hay TensorFlow tự dựng đồ thị từ hàm xuôi và chạy Chain Rule tự động. |
-| Dừng sớm (Early Stopping) | Theo dõi lỗi trên tập kiểm định và dừng huấn luyện khi lỗi kiểm định bắt đầu tăng. |
+<!--
+Thức · CS188 L22
 
-</div>
-<div class="mono-panel recessed">
-
-### Bước chuyển trong Thị giác máy tính
-
-Trước năm 2012, các hệ thống dựa vào đặc trưng thiết kế thủ công như HoG hoặc SIFT kết hợp với bộ phân loại tuyến tính.
-
-Từ cột mốc AlexNet (2012), mạng nơ-ron sâu tự học đặc trưng phân cấp trực tiếp từ điểm ảnh đã tạo ra bước nhảy vọt về độ chính xác trên ImageNet.
-
-</div>
-</div>
+Chỉ số dưới 0 và 1 ở đây chỉ nhóm x, không phải thứ tự mẫu. Đặt mục tiêu p₀=2/3, p₁=1/3. Có thể giải tay b=ln 2, w=−2 ln 2. Thực tế nhiều chiều thường không có công thức đóng tiện như vậy.
+-->
 
 ---
-act: "Tổng kết"
+class: lecture
 ---
 
-# Tổng hợp so sánh bốn mô hình và câu hỏi cuối buổi
+# Gradient chỉ hướng tăng nhanh nhất
 
-<div class="mono-cols-2" style="align-items:start;">
+## Mỗi điểm trên hình là một cặp tham số $(w,b)$.
+
+<div class="lesson-split">
+
+<LectureFigure kind="gradient" />
+
 <div>
 
-| Mô hình | Loại | Cơ chế học | Giới hạn chính |
-| :--- | :--- | :--- | :--- |
-| Naïve Bayes | Sinh | Đếm tần suất và Laplace $k$ | Giả định độc lập có điều kiện |
-| Perceptron | Phân biệt | $w \leftarrow w + y^* f(x)$ | Không hội tụ khi nhiễu, thua XOR |
-| Logistic / Softmax | Phân biệt | Hạ gradient trên Cross-Entropy | Ranh giới quyết định vẫn tuyến tính |
-| Mạng nơ-ron | Học sâu | Hạ gradient và Lan truyền ngược | Cần nhiều dữ liệu và chọn $\alpha$ tốt |
+### Mỗi đường nối các điểm có cùng $\ell$.
+
+Đạo hàm riêng đo độ dốc theo một biến khi giữ các biến khác cố định. Gom các độ dốc thành một vector,
+
+$$\nabla\ell=\begin{pmatrix}\partial\ell/\partial w\\[3pt]\partial\ell/\partial b\end{pmatrix}.$$
+
+Khi gradient khác 0, nó chỉ hướng tăng nhanh nhất tại chỗ nếu cùng xét các bước rất nhỏ có độ dài bằng nhau.
 
 </div>
-<ClassroomQuiz quizId="act3" />
 </div>
 
+Hình minh họa đường đồng mức. Các trục là tham số, không phải đặc trưng của email.
+
+<!--
+Thức · CS188 L22
+
+Hình elip mô tả nguyên lý, không phải đồ thị số của sáu mẫu. Với bước δ nhỏ, thay đổi xấp xỉ ∇ℓᵀδ. Theo Cauchy–Schwarz, tích lớn nhất khi δ cùng chiều gradient với độ dài Euclid cố định. Không suy ra một bước dài luôn tăng.
+-->
+
+---
+class: lecture
+---
+
+# Cập nhật đồng thời hai tham số
+
+## Độ dốc theo điểm của mỗi nhóm bằng số spam thật trừ số spam kỳ vọng.
+
+Với $p_0=\sigma(b)$ và $p_1=\sigma(w+b)$, chỉ nhóm 1 phụ thuộc vào $w$. Cả hai nhóm đều phụ thuộc vào $b$.
+
+$$\frac{\partial\ell}{\partial w}=1-3p_1
+\qquad
+\frac{\partial\ell}{\partial b}=(2-3p_0)+(1-3p_1)$$
+
+<v-click>
+
+### Tính cả hai đạo hàm tại cùng điểm $(w,b)=(0,0)$
+
+Khi đó $p_0=p_1=0{,}5$. Với $\alpha=1$, một bước cho
+
+$$\begin{pmatrix}w\\b\end{pmatrix}_{\text{mới}}
+=\begin{pmatrix}0\\0\end{pmatrix}+1\begin{pmatrix}-0{,}5\\0\end{pmatrix}
+=\begin{pmatrix}-0{,}5\\0\end{pmatrix}.$$
+
+Xác suất spam của nhóm đã lưu giảm từ 0,5 xuống 0,378. Nhóm kia vẫn ở 0,5.
+
+</v-click>
+
+<!--
+Thức · CS188 L22
+
+Đạo hàm theo b ban đầu bằng 0 vì toàn bộ có đúng ba spam và kỳ vọng ba. Sau khi w đổi, đạo hàm b sẽ khác 0. Nhấn mạnh không dùng w mới để tính đạo hàm b trong cùng bước.
+-->
+
+---
+class: lecture
+---
+
+# Khi có hàng triệu email
+
+## Phải đọc hết tập huấn luyện trước mỗi lần cập nhật không?
+
+Với $N$ mẫu và tham số $\theta$, gọi $J$ là nhóm mẫu đang xét, $|J|$ là số mẫu trong nhóm. Mỗi $q_i$ là xác suất của nhãn thật.
+
+$$\theta_{\text{mới}}=\theta+\alpha\frac{1}{|J|}\sum_{i\in J}\nabla_\theta\ln q_i$$
+
+| Cách chọn $J$ | Một bước dùng | Đánh đổi |
+|---|---|---|
+| Batch | Cả $N$ mẫu | Đúng gradient trung bình, tốn công mỗi bước |
+| SGD | Một mẫu ngẫu nhiên | Bước rẻ, hướng có thể dao động mạnh |
+| Mini-batch | Một nhóm, ví dụ 32 mẫu | Tận dụng tính song song, thường ít nhiễu hơn SGD |
+
+### Ở đây ta lấy trung bình để so sánh các cỡ nhóm.
+
+<!--
+Thức · CS188 L22
+
+Trước đó dùng tổng. Với cùng sáu mẫu, gradient trung bình bằng gradient tổng chia 6, có thể bù bằng đổi α. Nếu lấy mẫu đều, gradient nhóm là ước lượng không chệch của gradient trung bình. Một epoch là một lượt qua tập train khi duyệt từng nhóm.
+-->
+
+---
+class: lecture
+---
+
+# Chọn tốc độ học và kiểm tra kết quả
+
+## Mục tiêu cuối cùng là dự đoán đúng trên thư mới.
+
+### 1. Thử vài tốc độ học từ cùng điểm xuất phát
+
+Theo dõi $-\ell$ trung bình trên tập huấn luyện. Tìm khoảng $\alpha$ mà đại lượng này giảm ổn định trước khi dao động mạnh. Đây là ý tưởng của Learning Rate Finder.
+
+### 2. So sánh các lựa chọn trên tập kiểm định
+
+Dùng thư đã gắn nhãn nhưng không tham gia cập nhật trọng số. Chỉ dùng tập kiểm tra cuối sau khi chốt mô hình.
+
+### 3. Nếu tối ưu tốt mà vẫn phân loại sai?
+
+Hãy xem lại ranh giới mà mô hình có thể tạo ra.
+
+<!--
+Thức · CS188 L22
+
+Đi lên ℓ tương đương đi xuống −ℓ, đổi dấu cả mục tiêu lẫn hướng. Không chọn tốc độ chỉ vì một bước đẹp. Nhắc lại train, validation và test ngay tại đây. Trong sáu thư, cùng x có hai nhãn nên thiếu thông tin. Ví dụ tiếp theo sẽ giữ đủ thông tin nhưng vẫn gặp giới hạn hình học.
+-->
+
+---
+class: lecture
+---
+
+# Giới hạn của một đường thẳng
+
+## Với hai đặc trưng $x_1,x_2$, Logistic vẫn quyết định theo dấu của điểm $z$.
+
+<LectureFigure kind="linear" />
+
+$$z=w_1x_1+w_2x_2+b \qquad p=\sigma(z)\ge 0{,}5 \iff z\ge 0$$
+
+Với ít nhất một trọng số khác 0, tập điểm có $z=0$ là một đường thẳng. Gradient Ascent có thể đổi vị trí và hướng của đường này.
+
+### Có bộ dữ liệu nào mà mọi đường thẳng đều phân loại sai?
+
+<!--
+Thức · CS188 L22
+
+Sigmoid phi tuyến nhưng nó tăng nghiêm ngặt. Ngưỡng cố định trên xác suất vẫn cho ngưỡng trên điểm. Kết luận đang nói về không gian đặc trưng đã chọn. Tách riêng vấn đề thiếu thông tin trong ví dụ email với vấn đề hình dạng đường biên sau đây.
+-->
+
+---
+class: lecture
+---
+
+# XOR cần ranh giới nào?
+
+## Hai công tắc có giá trị 0 hoặc 1. Đèn chỉ sáng khi đúng một công tắc bật.
+
+<div class="lesson-split">
+
+<LectureFigure kind="xor" />
+
+<div>
+
+| $x_1$ | $x_2$ | Đèn $y$ |
+|---|---|---|
+| 0 | 0 | <i class="off">■</i> 0 |
+| 1 | 1 | <i class="off">■</i> 0 |
+| 0 | 1 | <i class="on">●</i> 1 |
+| 1 | 0 | <i class="on">●</i> 1 |
+
+Hai đoạn nối các điểm cùng lớp cắt nhau tại $(0{,}5\,;\,0{,}5)$.
+
+</div>
+</div>
+
+<v-click>
+
+### Nếu hai lớp nằm ở hai phía của một đường thẳng, hai đoạn này không thể giao nhau.
+
+</v-click>
+
+<!--
+Thức · CS188 L22
+
+Quy ước từ đây là hai đầu vào khác nhau thì nhãn 1. Hỏi lớp thử vẽ đường trước khi chỉ ra giao điểm. Mỗi nửa mặt phẳng là tập lồi nên chứa cả đoạn nối hai điểm trong nó. Đổi biểu diễn có thể biến XOR thành bài toán tách được.
+-->
+
+---
+class: lecture
+---
+
+# Cho mạng học cách biểu diễn đầu vào
+
+## Giữ đầu ra Logistic, thêm hai đại lượng trung gian $h_1,h_2$.
+
+<LectureFigure kind="network" />
+
+$$h_j=g(a_{j1}x_1+a_{j2}x_2+c_j)
+\qquad z=v_1h_1+v_2h_2+b \qquad p=\sigma(z)$$
+
+Ở nơ-ron ẩn $j$, $a_{j1},a_{j2}$ là trọng số đầu vào, $c_j$ là độ lệch và $g$ là hàm kích hoạt. Tầng ra dùng trọng số $v_1,v_2$ và độ lệch $b$.
+
+### Vì sao tầng ẩn cần hàm kích hoạt phi tuyến?
+
+<!--
+Thức · CS188 L22
+
+Chỉ vào hai nút mới. Chỉ số j là 1 hoặc 2. Một tầng ẩn và một tầng đầu ra có tham số, đầu vào không tính vào hai tầng đó. Có thể xếp thêm tầng ẩn. Cả a, c, v, b đều được học. Đặc trưng cũ là hai công tắc, đặc trưng mới do từng nơ-ron tạo ra.
+-->
+
+---
+class: lecture
+---
+
+# Thêm tầng có đủ để giải XOR?
+
+## Thử bỏ bước phi tuyến bằng cách đặt $g(t)=t$.
+
+Gom các trọng số tầng ẩn vào ma trận $A$, các độ lệch vào vector $c$. Đặt $x=(x_1,x_2)^\top$, $h=(h_1,h_2)^\top$ và $v=(v_1,v_2)^\top$.
+
+$$h=Ax+c \qquad z=v^\top h+b$$
+
+<v-click>
+
+### Thế $h$ vào công thức tính điểm
+
+$$z=v^\top(Ax+c)+b=\underbrace{(v^\top A)}_{\text{trọng số mới}}x+\underbrace{(v^\top c+b)}_{\text{độ lệch mới}}$$
+
+Vẫn chỉ có một phép biến đổi affine trước sigmoid. Biên $z=0$ vẫn không thể tách XOR.
+
+</v-click>
+
+<!--
+Thức · CS188 L22
+
+Ký hiệu ⊤ là chuyển vị. A có hai hàng và hai cột, mỗi hàng tương ứng một nơ-ron ẩn. Nêu trường hợp trọng số mới bằng 0 thì quyết định là hằng. Không cần chứng minh bằng quy nạp cho nhiều tầng.
+-->
+
+---
+class: lecture
+---
+
+# Hàm kích hoạt thay đổi điều gì?
+
+## Gọi $t$ là tổng có trọng số cộng độ lệch ở một nơ-ron.
+
+| Hàm $g$ | Đầu ra | Tác dụng |
+|---|---|---|
+| ReLU | $\max(0,t)$ | Bỏ phần âm, giữ phần dương |
+| Tanh | $\dfrac{e^t-e^{-t}}{e^t+e^{-t}}$ | Nén về khoảng $(-1,1)$, giữ dấu |
+| Sigmoid | $\dfrac{1}{1+e^{-t}}$ | Nén về $(0,1)$, dùng ở đầu ra nhị phân |
+
+### Với XOR, cần phát hiện hai trường hợp khác nhau.
+
+Một nơ-ron có thể kiểm tra $x_1>x_2$. Nơ-ron kia kiểm tra $x_2>x_1$. Hàm nào ở trên cho đúng 0 khi hiệu không dương?
+
+<!--
+Thức · CS188 L22
+
+Đáp án là ReLU. ReLU tuyến tính từng đoạn nhưng không affine trên toàn miền. Ở 0 nó không khả vi, thư viện có thể quy ước đạo hàm bằng 0. Giữ Tanh để chuẩn bị cho demo huấn luyện, phân biệt sigmoid ở đầu ra với phi tuyến ở tầng ẩn.
+-->
+
+---
+class: lecture
+---
+
+# Một mạng giải được XOR
+
+## Dựng tay hai đặc trưng $h_1=\max(0,x_1-x_2)$ và $h_2=\max(0,x_2-x_1)$.
+
+<div class="lesson-split">
+
+<LectureFigure kind="hidden" />
+
+<div>
+
+| $(x_1,x_2)$ | $(h_1,h_2)$ | $h_1+h_2$ |
+|---|---|---|
+| (0,0) | (0,0) | 0 |
+| (1,1) | (0,0) | 0 |
+| (0,1) | (0,1) | 1 |
+| (1,0) | (1,0) | 1 |
+
+Chọn $z=h_1+h_2-0{,}5$. Khi $z\ge0$, mô hình dự đoán đèn sáng.
+
+</div>
+</div>
+
+### Ta vừa tự chọn trọng số. Mạng có học được chúng từ bốn nhãn không?
+
+<!--
+Thức · CS188 L22
+
+Hỏi trường hợp (1,1) đã đi đâu. Hai mẫu tắt trùng nhau ở gốc nên chỉ thấy ba vị trí. Điểm ±0,5 đủ cho phân loại, xác suất chưa bằng 0 hay 1. Huấn luyện không nhất thiết tìm đúng bộ trọng số dựng tay, chỉ cần tìm một bộ cho kết quả phù hợp.
+-->
+
+---
+class: lecture
+---
+
+# Huấn luyện cả hai tầng
+
+## Mỗi mẫu XOR có nhãn thật $y$ và dự đoán $p=\sigma(z)$.
+
+<LectureFigure kind="network" />
+
+Gọi $\theta$ là toàn bộ trọng số và độ lệch của hai tầng. Với mỗi mẫu, $q_i$ là xác suất của nhãn thật. Ta tối đa hóa log-likelihood trung bình.
+
+$$\bar\ell=\frac14\sum_{i=1}^{4}\ln q_i \qquad
+\theta_{\text{mới}}=\theta+\alpha\nabla_\theta\bar\ell$$
+
+### Điểm $z$ phụ thuộc vào tầng ẩn. Tính đạo hàm cho trọng số ở đầu mạng thế nào?
+
+<!--
+Thức · CS188 L22
+
+Nhắc lại rằng Gradient Ascent đi cùng chiều gradient và α là tốc độ học. Nhắc q bằng p nếu y=1 và 1−p nếu y=0. Mục tiêu vẫn là mục tiêu Logistic, nhưng p phụ thuộc vào nhiều tham số hơn. Tối ưu mạng thường không lồi. Ta sẽ xét một đường truyền trước khi chạy cả mạng.
+-->
+
+---
+class: lecture
+---
+
+# Quy tắc dây chuyền qua một nơ-ron
+
+## Theo dõi một trọng số $a$ từ công tắc $x$ đến điểm đầu ra $z$.
+
+Đặt $t=ax+c$, $h=g(t)$ và $z=vh+b$. Giữ các nhánh khác cố định. Gọi $s=\ln q$ là log xác suất của nhãn thật trên một mẫu.
+
+$$a \ \xrightarrow{\ \times x,\,+c\ }\ t\ \xrightarrow{\ g\ }\ h\ \xrightarrow{\ \times v,\,+b\ }\ z\ \xrightarrow{\ \sigma,\ \ln q\ }\ s$$
+
+<v-click>
+
+### Nhân các độ dốc dọc theo đường truyền
+
+$$\frac{\partial s}{\partial a}
+=\underbrace{(y-p)}_{\partial s/\partial z}\cdot
+\underbrace{v}_{\partial z/\partial h}\cdot
+\underbrace{g'(t)}_{\partial h/\partial t}\cdot
+\underbrace{x}_{\partial t/\partial a}$$
+
+Nếu $y=1$, $p=0{,}5$, $v=2$, $g'(t)=1$ và $x=1$ thì đạo hàm bằng $1$.
+
+</v-click>
+
+<!--
+Thức · CS188 L22
+
+Lấy t=1, ReLU, v=2, b=−2 để mọi số nhất quán. Nếu y=1 thì đạo hàm ln σ(z) là 1−p. Nếu y=0 thì đạo hàm ln(1−σ(z)) là −p. Đây là đạo hàm log xác suất, dấu ngược với đạo hàm loss. Khi một tham số ảnh hưởng theo nhiều đường phải cộng các đóng góp.
+-->
+
+---
+class: lecture
+---
+
+# Lan truyền ngược và đạo hàm tự động
+
+## Làm thế nào tính gradient của cả mạng mà không tính lại từng đường?
+
+### 1. Lan truyền xuôi (forward)
+
+Từ đầu vào, tính các giá trị trung gian, xác suất và mục tiêu $\bar\ell$. Lưu những giá trị cần cho đạo hàm.
+
+### 2. Lan truyền ngược (backpropagation)
+
+Đi ngược từ $\bar\ell$. Nhân với đạo hàm cục bộ và cộng các đóng góp khi nhiều nhánh gặp nhau. Thư viện như PyTorch có thể tự làm bước này bằng đạo hàm tự động.
+
+### 3. Cập nhật bằng Gradient Ascent
+
+Dùng gradient vừa tính để thay đổi tham số. Lặp lại trên dữ liệu huấn luyện.
+
+<!--
+Thức · CS188 L22
+
+Hỏi lớp sau khi chỉ gọi backward thì trọng số đã đổi chưa. Chưa, cần bước tối ưu riêng. Autodiff là cơ chế rộng hơn, backprop ứng dụng đạo hàm tự động chế độ ngược cho mạng. Berkeley L22 tr.33–34 chỉ yêu cầu hiểu nguyên lý.
+-->
+
+---
+class: lecture
+---
+
+# Thí nghiệm XOR kiểm tra điều gì?
+
+## Giữ nguyên bốn mẫu và thay đúng một yếu tố ở tầng ẩn.
+
+| Điều kiện | Hai lần chạy |
+|---|---|
+| Nhãn đúng | 00 và 11 tắt, 01 và 10 sáng |
+| Kiến trúc | Hai đầu vào, hai nơ-ron ẩn, một đầu ra sigmoid |
+| Khởi tạo | Cùng bộ trọng số và độ lệch cố định |
+| Một vòng | Một bước Gradient Ascent trên trung bình bốn mẫu, $\alpha=1$ |
+| Yếu tố thay đổi | $g(t)=t$ hoặc $g(t)=\tanh(t)$ |
+
+### Dự đoán trước khi chạy
+
+Sau 50 vòng, mạng nào có thể phân loại đúng cả bốn điểm với ngưỡng $p=0{,}5$?
+
+<!--
+Thức · CS188 L22
+
+ReLU vừa dùng để dựng một nghiệm bằng tay. Chuyển qua Tanh để xem mạng tự điều chỉnh từ một trạng thái chưa giải được bài. Hai mạng đều có sigmoid cuối. Không tuyên bố mọi khởi tạo hoặc mọi tốc độ học sẽ thành công.
+-->
+
+---
+class: lecture
+---
+
+# Thử nghiệm trên bốn điểm XOR
+
+## Chọn Tuyến tính, luyện 50 vòng. Sau đó chọn Tanh và lặp lại.
+
+<XorLab />
+
+Mỗi lần chọn hàm sẽ đặt lại trọng số. Ký hiệu là nhãn thật, nền là dự đoán. <i class="off">■ Tắt</i>　<i class="on">● Sáng</i>
+
+<!--
+Thức · CS188 L22
+
+Đọc ký hiệu trước khi bấm. So sánh cột xác suất, số nhãn đúng và log xác suất trung bình. Nếu làm tròn thành 0,500, dấu so sánh cho biết phía của ngưỡng. Nhãn 1 ứng với p ≥ 0,5. Số điểm đúng có thể thay đổi mạnh khi xác suất ở sát ngưỡng. Với khởi tạo này Tanh đạt 4/4 sau 50 vòng. Một lần chạy thất bại không chứng minh bất khả thi, hai đường chéo đã chứng minh điều đó.
+-->
+
+---
+class: lecture
+---
+
+# Đúng bốn điểm có nghĩa là học tốt?
+
+## Bốn điểm đã bao phủ toàn bộ đầu vào nhị phân của XOR. Với email, ta còn vô số thư chưa thấy.
+
+### Khả năng biểu diễn
+
+Định lý xấp xỉ vạn năng cho biết mạng một tầng ẩn đủ rộng, chẳng hạn dùng sigmoid và đầu ra tuyến tính, có thể xấp xỉ một hàm liên tục trên miền đóng và bị chặn trong không gian hữu hạn chiều với sai số nhỏ tùy ý.
+
+### Khả năng học từ dữ liệu
+
+Định lý chỉ nói rằng có bộ trọng số phù hợp. Quá trình tối ưu có thể không tìm thấy bộ đó. Mạng cũng có thể ghi nhớ tập huấn luyện và dự đoán kém trên thư mới.
+
+### Ta cần một tín hiệu để biết lúc nào nên dừng.
+
+<!--
+Thức · CS188 L22
+
+Không dùng định lý để chứng minh XOR, vì ta đã dựng được nghiệm cụ thể. Tách khả năng biểu diễn, khả năng tối ưu và khả năng tổng quát hóa. Dẫn lại train và validation trước khi đọc bảng.
+-->
+
+---
+class: lecture
+---
+
+# Dừng sớm để hạn chế quá khớp
+
+## Trở lại email. Sau mỗi vòng, đo mất mát trung bình $-\bar\ell$ trên hai tập riêng.
+
+| Vòng huấn luyện | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Huấn luyện | 0,65 | 0,48 | 0,35 | 0,26 | 0,18 |
+| Kiểm định | 0,67 | 0,53 | **0,44** | 0,47 | 0,52 |
+
+Số liệu minh họa. Mất mát càng thấp càng tốt. Chỉ tập huấn luyện được dùng để tính bước cập nhật.
+
+### Nếu cho phép hai vòng liên tiếp không cải thiện, chọn trọng số ở vòng nào?
+
+<v-click>
+
+Dừng sau vòng 5 và khôi phục trọng số ở vòng 3. Khi đã chốt mọi lựa chọn, đánh giá trên tập kiểm tra cuối.
+
+</v-click>
+
+<!--
+Thức · CS188 L22
+
+Để lớp chọn vòng trước khi bấm hiện đáp án. Dữ liệu minh họa không lấy từ thí nghiệm XOR. Giải thích patience bằng 2 là lựa chọn ví dụ, không phải hằng số. Theo dõi validation chứ không dùng test để dừng.
+-->
+
+---
+class: lecture
+---
+
+# Từ điểm số đến đặc trưng được học
+
+## Nếu hai email cùng được đoán là spam, ta còn muốn biết gì?
+
+### Mô hình gán bao nhiêu xác suất cho từng thư?
+
+Logistic biến điểm thành xác suất. Ta chọn trọng số để tăng tổng log xác suất của các nhãn thật.
+
+### Nếu chỉnh trọng số vẫn không tách được hai lớp?
+
+Với XOR, tầng ẩn phi tuyến tạo đặc trưng mới. Tầng cuối vẫn tính điểm và chuyển thành xác suất như Logistic.
+
+### Mạng học và được kiểm tra như thế nào?
+
+Backpropagation tính gradient. Gradient Ascent cập nhật trọng số. Tập kiểm định giúp chọn lúc dừng. Cuối cùng, đo kết quả trên tập kiểm tra.
+
+<!--
+Thức · CS188 L22
+
+Quay lại hai điểm 3 và 0,1 tương ứng 95,3% và 52,5% trong ví dụ mở đầu. Câu hỏi chốt cho lớp — nếu bỏ mọi phi tuyến ở tầng ẩn nhưng giữ sigmoid cuối, giải XOR được không? Không, vì biên p=0,5 vẫn là z=0. Nguồn CS188 Spring 2025 L21 tr.20–30 và L22 tr.9–35. Dữ liệu số và demo do nhóm minh họa.
+-->
