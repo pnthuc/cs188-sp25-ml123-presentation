@@ -12,14 +12,21 @@ fonts:
   serif: Newsreader
   mono: IBM Plex Mono
   provider: google
-title: "Học máy: Naïve Bayes, Perceptron và Mạng nơ-ron"
-act: "Mở đầu"
+title: "Naïve Bayes, Perceptron và Mạng nơ-ron"
+act: "Naïve Bayes"
 layout: cover
 ---
 
-# Học máy: Naïve Bayes, Perceptron và Mạng nơ-ron
+<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;">
+<div>
 
-<div class="mono-cols-2" style="margin-top:28px;max-width:560px;">
+# Naïve Bayes
+
+<p style="font-size:17px;color:#161D3F;margin-top:8px;">
+Phân loại dựa trên xác suất, ước lượng tham số và làm trơn Laplace.
+</p>
+
+<div class="mono-cols-2" style="margin-top:24px;max-width:460px;gap:12px;">
 <div class="mono-panel">
 
 ### Tống Phúc Thiện
@@ -36,395 +43,1048 @@ MSSV: `24120228`
 </div>
 </div>
 
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 00:00–01:30 | 73p 00:00–02:00
-
-Xin chào thầy, cô và các bạn. Nhóm gồm Tống Phúc Thiện và Phan Ngọc Thức. Hôm nay nhóm trình bày ba mô hình phân loại trong Học máy: Naïve Bayes, Perceptron và Mạng nơ-ron. Thiện phụ trách phần đầu từ Trang 1 đến Trang 16, sau đó Thức trình bày phần cuối từ Trang 17 đến Trang 30.
--->
+</div>
+<div>
+  <img src="/images/robot-cover-testing.png" alt="Các robot làm bài kiểm tra Agent Testing Today" class="pdf-img" style="max-height:360px;" />
+</div>
+</div>
 
 ---
 act: "Mở đầu"
 ---
 
-# Từ mô hình cho sẵn sang học trực tiếp từ dữ liệu
+# Từ mô hình cho sẵn sang Học máy (Machine Learning)
 
 <div class="mono-cols-2">
 <div class="mono-panel">
 
-### Khi quy luật môi trường đã biết trước
+### Trước đây: Dùng mô hình có sẵn
 
-| Chủ đề | Mô hình cho trước |
-| :--- | :--- |
-| Tìm kiếm và thỏa mãn ràng buộc | Đồ thị trạng thái, hàm chi phí và ràng buộc đã được cho trước. |
-| Quyết định theo chuỗi (MDP) | Hàm phần thưởng $R$ và xác suất chuyển trạng thái $T$ có sẵn. |
-| Mạng Bayes cổ điển | Bảng xác suất có điều kiện CPT do chuyên gia cung cấp. |
+Chúng ta giả sử đã biết sẵn quy luật môi trường để ra quyết định tối ưu:
+
+- **Tìm kiếm / CSP:** biết đồ thị trạng thái, chi phí, ràng buộc.
+- **MDP:** biết trước $T(s,a,s')$ và phần thưởng $R$.
+- **Mạng Bayes cổ điển:** chuyên gia cho sẵn bảng xác suất CPT.
 
 </div>
 <div class="mono-panel recessed">
 
-### Khi tham số được ước lượng từ dữ liệu
+### Học máy: Tự rút ra mô hình từ dữ liệu
 
-| Thành phần | Vai trò trong Học máy |
-| :--- | :--- |
-| Dữ liệu đầu vào | Tập mẫu gán nhãn $(x, y^*)$ thu thập từ quan sát thực tế. |
-| Mục tiêu học máy | Ước lượng tham số mô hình sao cho dự đoán đúng trên dữ liệu mới. |
-| Lý do cần thiết | Không thể viết tay hàng triệu quy tắc cho văn bản và hình ảnh. |
+Thay vì viết tay luật lệ, máy tự học từ **dữ liệu / kinh nghiệm**:
+
+- **Học tham số:** ví dụ ước lượng bảng xác suất.
+- **Học cấu trúc:** ví dụ học đồ thị mạng Bayes.
+- **Học khái niệm ẩn:** ví dụ phân cụm, mạng nơ-ron.
 
 </div>
 </div>
 
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 01:30–03:00 | 73p 02:00–05:00
+<div class="mono-note" style="margin-top:16px;">
 
-Trước đây ta luôn giả định đã biết trước mô hình môi trường. Học máy đặt câu hỏi: làm sao máy tự rút ra xác suất và trọng số từ dữ liệu kinh nghiệm. (Nếu chạy gói 73p, tổ chức Hoạt động 1: thử viết luật If-Else phân loại thư rác).
--->
+**Hôm nay:** Tập trung vào **phân loại dựa trên mô hình** (model-based classification) với **Naïve Bayes** — nhanh, đơn giản và rất hiệu quả trong thực tế.
+
+</div>
+
+<div class="mono-cols-3" style="margin-top:14px;">
+<div class="mono-panel" style="padding:10px 12px;">
+  <div class="font-mono" style="font-size:11px;color:#1F2BE0;">PHẦN A</div>
+  <div style="font-size:13.5px;margin-top:2px;">Phân loại &amp; Mô hình Naïve Bayes</div>
+</div>
+<div class="mono-panel" style="padding:10px 12px;">
+  <div class="font-mono" style="font-size:11px;color:#1F2BE0;">PHẦN B</div>
+  <div style="font-size:13.5px;margin-top:2px;">Huấn luyện, Đánh giá &amp; Quá khớp</div>
+</div>
+<div class="mono-panel" style="padding:10px 12px;">
+  <div class="font-mono" style="font-size:11px;color:#1F2BE0;">PHẦN C</div>
+  <div style="font-size:13.5px;margin-top:2px;">MLE, Làm trơn, Tinh chỉnh &amp; Demo</div>
+</div>
+</div>
 
 ---
-act: "Mở đầu"
+act: "Phân loại"
+---
+
+# Bài toán Phân loại (Classification)
+
+Cho đầu vào $x$, dự đoán **nhãn (lớp) $y$** trong một tập hữu hạn. Đây là một trong những công nghệ thương mại phổ biến nhất của AI.
+
+<div class="mono-cols-2" style="align-items:center;">
+<div class="mono-panel">
+
+### Các ứng dụng thực tế
+
+- **Chẩn đoán y tế:** triệu chứng → tên bệnh.
+- **Phát hiện gian lận:** giao dịch → gian lận / bình thường.
+- **Chấm bài tự động:** văn bản → điểm số.
+- **Phân loại thư:** email → spam / ham (hoặc phòng ban CSKH).
+- **Phân tích cảm xúc:** đánh giá → khen / chê.
+- **Nhận diện ngôn ngữ:** đoạn văn → tiếng Việt / Anh / Nhật…
+
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;">
+  <div>
+    <img src="/images/robot-spam-inbox.png" alt="Robot lọc thư INBOX và SPAM" class="pdf-img" style="max-height:220px;" />
+  </div>
+  <div>
+    <img src="/images/robot-car-quiz.png" alt="Robot làm trắc nghiệm nhận diện xe hơi" class="pdf-img" style="max-height:220px;" />
+  </div>
+</div>
+</div>
+
+---
+act: "Phân loại"
+---
+
+# Ví dụ 1: Bộ lọc thư rác (Spam Filter)
+
+<div class="mono-cols-2" style="align-items:start;">
+<div class="mono-panel">
+
+### Thiết lập bài toán
+
+- **Đầu vào:** một email.
+- **Đầu ra:** `spam` (rác) hoặc `ham` (thư bình thường).
+- **Cách chuẩn bị:** gom lượng lớn email mẫu và **gán nhãn thủ công** `spam` / `ham` để máy học quy luật dự đoán email mới.
+
+### Đặc trưng (Features) là gì?
+
+Là những dấu hiệu giúp máy phân biệt `spam` và `ham`:
+
+- **Từ vựng:** `FREE!`, `money`, `ORDER`…
+- **Mẫu văn bản:** giá tiền (`$99`), viết `IN HOA`.
+- **Phi văn bản:** người gửi có trong danh bạ không? Có gửi hàng loạt cho nhiều người không?
+
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+  <div class="email-box">
+    <span class="badge-spam">✗ SPAM</span>
+    <div><em>“Dear Sir. First, I must solicit your confidence in this transaction, utterly confidential and top secret…”</em></div>
+  </div>
+  <div class="email-box">
+    <span class="badge-spam">✗ SPAM</span>
+    <div><em>“TO BE REMOVED FROM FUTURE MAILINGS… 99 MILLION EMAIL ADDRESSES FOR ONLY &#36;99”</em></div>
+  </div>
+  <div class="email-box">
+    <span class="badge-ham">✓ HAM</span>
+    <div><em>“Ok, I know this is OT… Had an old Dell Dimension XPS sitting in the corner, plugged it in, nothing happened.”</em></div>
+  </div>
+</div>
+</div>
+
+---
+act: "Phân loại"
+---
+
+# Ví dụ 2: Nhận diện chữ số viết tay
+
+<div class="mono-cols-2" style="align-items:center;">
+<div class="mono-panel">
+
+### Thiết lập bài toán
+
+- **Đầu vào:** ảnh / lưới điểm ảnh (pixel grid).
+- **Đầu ra:** chữ số từ `0` đến `9`.
+- **Cách chuẩn bị:** tập lớn ảnh mẫu đã được con người gán nhãn từng chữ số, sau đó học cách đoán ảnh mới.
+
+### Đặc trưng có thể dùng
+
+- **Pixel thô:** ô `(6, 8)` đang bật (đậm) hay tắt (trắng).
+- **Đặc trưng hình dáng:** số thành phần liên thông, tỷ lệ dài/rộng, số vòng khép kín (`NumLoops`).
+- Ngày nay, đặc trưng thường được **mô hình tự học** thay vì thiết kế thủ công.
+
+</div>
+<div class="mono-panel recessed">
+
+### Ví dụ dữ liệu chữ số viết tay
+
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:center;text-align:center;margin:14px 0 10px;">
+  <div>
+    <img src="/images/digit-0.png" alt="Chữ số 0" class="pdf-img" style="height:64px;" />
+  </div>
+  <div>
+    <img src="/images/digit-1.png" alt="Chữ số 1" class="pdf-img" style="height:64px;" />
+  </div>
+  <div>
+    <img src="/images/digit-2.png" alt="Chữ số 2" class="pdf-img" style="height:64px;" />
+  </div>
+  <div>
+    <img src="/images/digit-3.png" alt="Chữ số 1 nghiêng" class="pdf-img" style="height:64px;" />
+  </div>
+  <div>
+    <img src="/images/digit-4.png" alt="Chữ số chưa biết" class="pdf-img" style="height:64px;" />
+    <div class="font-mono" style="margin-top:6px;color:#C23B22;">??</div>
+  </div>
+</div>
+
+<p style="font-size:12.5px;color:#5B627D;text-align:center;">
+Ảnh cuối cùng viết khá ngoằn ngoèo — máy phải tính xác suất xem giống số <code>2</code> hay số <code>3</code> hay <code>0</code> hơn.
+</p>
+
+</div>
+</div>
+
+---
+act: "Mô hình Naïve Bayes"
+---
+
+# Phân loại dựa trên mô hình (Model-Based)
+
+<div class="mono-cols-2" style="align-items:center;">
+<div>
+<div class="mono-panel">
+
+### Ý tưởng 3 bước
+
+1. **Xây mô hình xác suất** (ví dụ Mạng Bayes) coi cả **nhãn $Y$** và **các đặc trưng $F_i$** là biến ngẫu nhiên.
+2. **Gán bằng chứng** cho các đặc trưng quan sát được ($F_i = f_i$).
+3. **Truy vấn xác suất hậu nghiệm** $P(Y \mid F_1, \dots, F_n)$ để chọn nhãn có xác suất cao nhất.
+
+</div>
+
+<div class="mono-panel recessed" style="margin-top:12px;">
+
+### Hai thách thức lớn cần giải quyết
+
+- **Cấu trúc:** Mạng Bayes nên nối mũi tên như thế nào cho gọn?
+- **Tham số:** Làm sao học được các bảng xác suất từ dữ liệu?
+
+</div>
+</div>
+<div>
+  <img src="/images/robot-spam-cans.png" alt="Robot phân loại hộp SPAM" class="pdf-img" style="max-height:330px;" />
+</div>
+</div>
+
+---
+act: "Mô hình Naïve Bayes"
+---
+
+# Naïve Bayes cho nhận diện chữ số
+
+<div class="mono-cols-2" style="align-items:center;">
+<div>
+<div class="mono-panel">
+
+### Giả định “Ngây thơ” (Naïve)
+
+Giả sử **mọi đặc trưng độc lập có điều kiện** với nhau khi đã biết nhãn $Y$.
+
+### Phiên bản đơn giản cho ảnh chữ số
+
+- Mỗi ô lưới $\langle i, j \rangle$ là một biến nhị phân $F_{i,j}$ (`1` nếu độ đậm $> 0.5$, ngược lại `0`).
+- Mỗi ảnh đầu vào trở thành một vector nhị phân:
+
+<div style="display:flex;align-items:center;gap:10px;background:#EBE6D6;padding:8px 10px;margin:8px 0;">
+  <img src="/images/digit-1.png" alt="Chữ số 1" class="pdf-img" style="height:40px;margin:0;" />
+  <span class="font-mono" style="font-size:12px;">→ ⟨F<sub>0,0</sub>=0, F<sub>0,1</sub>=0, F<sub>0,2</sub>=1, F<sub>0,3</sub>=1, …, F<sub>15,15</sub>=0⟩</span>
+</div>
+
+<div class="mono-formula">
+
+$$P(Y \mid F_{0,0} \dots F_{15,15}) \propto P(Y) \prod_{i,j} P(F_{i,j} \mid Y)$$
+
+</div>
+
+</div>
+</div>
+<div class="mono-panel recessed">
+
+### Đồ thị Mạng Bayes hình sao
+
+<svg viewBox="0 0 320 190" style="width:290px;height:175px;display:block;margin:8px auto 4px;">
+  <defs>
+    <marker id="nb-star-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1F2BE0" />
+    </marker>
+  </defs>
+  <line x1="145" y1="54" x2="66" y2="124" stroke="#1F2BE0" stroke-width="1.6" marker-end="url(#nb-star-1)" />
+  <line x1="158" y1="58" x2="128" y2="122" stroke="#1F2BE0" stroke-width="1.6" marker-end="url(#nb-star-1)" />
+  <line x1="175" y1="54" x2="254" y2="124" stroke="#1F2BE0" stroke-width="1.6" marker-end="url(#nb-star-1)" />
+  <circle cx="160" cy="34" r="24" fill="#F5F2E8" stroke="#1F2BE0" stroke-width="2" />
+  <text x="160" y="34" text-anchor="middle" dominant-baseline="central" fill="#1F2BE0" style="font-size:15px;">Y</text>
+  <circle cx="54" cy="146" r="22" fill="#F5F2E8" stroke="#161D3F" stroke-width="1.5" />
+  <text x="54" y="146" text-anchor="middle" dominant-baseline="central" fill="#161D3F" style="font-size:13px;">F₁</text>
+  <circle cx="122" cy="146" r="22" fill="#F5F2E8" stroke="#161D3F" stroke-width="1.5" />
+  <text x="122" y="146" text-anchor="middle" dominant-baseline="central" fill="#161D3F" style="font-size:13px;">F₂</text>
+  <text x="190" y="146" text-anchor="middle" dominant-baseline="central" fill="#5B627D" style="font-size:18px;">…</text>
+  <circle cx="262" cy="146" r="22" fill="#F5F2E8" stroke="#161D3F" stroke-width="1.5" />
+  <text x="262" y="146" text-anchor="middle" dominant-baseline="central" fill="#161D3F" style="font-size:13px;">Fₙ</text>
+</svg>
+
+<div class="mono-note" style="margin-top:8px;">
+
+**Ghi nhớ:** Nhãn $Y$ là “nguyên nhân” chung; các điểm ảnh $F_1 \dots F_n$ không nối với nhau.
+
+**Ta cần học gì?** Chỉ cần học $P(Y)$ và từng bảng nhỏ $P(F_{i,j} \mid Y)$!
+
+</div>
+
+</div>
+</div>
+
+---
+act: "Mô hình Naïve Bayes"
+---
+
+# Mô hình Naïve Bayes tổng quát
+
+<div class="mono-cols-2" style="align-items:center;">
+<div>
+<div class="mono-panel">
+
+### Phân rã xác suất đồng thời
+
+<div class="mono-formula" style="font-size:16px;">
+
+$$P(Y, F_1, \dots, F_n) = P(Y) \prod_{i=1}^{n} P(F_i \mid Y)$$
+
+</div>
+
+| Thành phần | Số lượng tham số cần lưu |
+| :--- | :--- |
+| Bảng đầy đủ (không giả định) | $\lvert Y \rvert \times \lvert F \rvert^n$ *(tăng hàm mũ!)* |
+| Tiên nghiệm $P(Y)$ | $\lvert Y \rvert$ tham số |
+| Các bảng điều kiện $P(F_i \mid Y)$ | $n \times \lvert F \rvert \times \lvert Y \rvert$ tham số |
+
+</div>
+
+<div class="mono-note" style="margin-top:12px;">
+
+- Chỉ cần mô tả **từng đặc trưng phụ thuộc vào nhãn ra sao**.
+- Tổng số tham số tăng **tuyến tính theo $n$** thay vì hàm mũ.
+- Ví dụ với ảnh $16 \times 16$ ($n = 256$), 10 chữ số: giảm từ $10 \times 2^{256}$ xuống chỉ còn $10 + 256 \times 2 \times 10 = 5{,}130$!
+- Mô hình tuy rất đơn giản nhưng **thực tế chạy rất tốt**.
+
+</div>
+</div>
+<div class="mono-panel recessed">
+
+### Cấu trúc tổng quát
+
+<svg viewBox="0 0 320 190" style="width:290px;height:175px;display:block;margin:8px auto;">
+  <defs>
+    <marker id="nb-star-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1F2BE0" />
+    </marker>
+  </defs>
+  <line x1="145" y1="54" x2="66" y2="124" stroke="#1F2BE0" stroke-width="1.6" marker-end="url(#nb-star-2)" />
+  <line x1="158" y1="58" x2="128" y2="122" stroke="#1F2BE0" stroke-width="1.6" marker-end="url(#nb-star-2)" />
+  <line x1="175" y1="54" x2="254" y2="124" stroke="#1F2BE0" stroke-width="1.6" marker-end="url(#nb-star-2)" />
+  <circle cx="160" cy="34" r="24" fill="#F5F2E8" stroke="#1F2BE0" stroke-width="2" />
+  <text x="160" y="34" text-anchor="middle" dominant-baseline="central" fill="#1F2BE0" style="font-size:15px;">Y</text>
+  <circle cx="54" cy="146" r="22" fill="#F5F2E8" stroke="#161D3F" stroke-width="1.5" />
+  <text x="54" y="146" text-anchor="middle" dominant-baseline="central" fill="#161D3F" style="font-size:13px;">F₁</text>
+  <circle cx="122" cy="146" r="22" fill="#F5F2E8" stroke="#161D3F" stroke-width="1.5" />
+  <text x="122" y="146" text-anchor="middle" dominant-baseline="central" fill="#161D3F" style="font-size:13px;">F₂</text>
+  <text x="190" y="146" text-anchor="middle" dominant-baseline="central" fill="#5B627D" style="font-size:18px;">…</text>
+  <circle cx="262" cy="146" r="22" fill="#F5F2E8" stroke="#161D3F" stroke-width="1.5" />
+  <text x="262" y="146" text-anchor="middle" dominant-baseline="central" fill="#161D3F" style="font-size:13px;">Fₙ</text>
+</svg>
+
+Tham số $\theta$ = tập hợp tất cả các xác suất $P(Y)$ và $P(F_i \mid Y)$.
+
+</div>
+</div>
+
+---
+act: "Mô hình Naïve Bayes"
+---
+
+# Suy luận hậu nghiệm: 3 bước đơn giản
+
+**Mục tiêu:** Khi đã có bằng chứng $f_1, \dots, f_n$, tính phân phối xác suất hậu nghiệm $P(Y \mid f_1, \dots, f_n)$ cho mọi nhãn $Y$.
+
+<div class="mono-cols-3">
+<div class="mono-panel">
+
+### Bước 1: Tính xác suất đồng thời
+
+Với từng nhãn $y_j$, nhân tiên nghiệm với xác suất các đặc trưng:
+
+<div class="mono-formula">
+
+$$P(y_j, f_{1..n}) = P(y_j) \prod_{i} P(f_i \mid y_j)$$
+
+</div>
+
+Thu được một vector gồm $k$ điểm số chưa chuẩn hóa cho $y_1, y_2, \dots, y_k$.
+
+</div>
+<div class="mono-panel">
+
+### Bước 2: Cộng tổng làm mẫu số
+
+Cộng tất cả các phần tử vừa tính ở Bước 1:
+
+<div class="mono-formula">
+
+$$P(f_{1..n}) = \sum_{j=1}^{k} P(y_j, f_{1..n})$$
+
+</div>
+
+<p style="font-size:12px;color:#5B627D;margin-top:6px;">
+Đây chính là xác suất của bằng chứng quan sát được.
+</p>
+
+</div>
+<div class="mono-panel">
+
+### Bước 3: Chuẩn hóa (Normalize)
+
+Chia từng phần tử ở Bước 1 cho tổng ở Bước 2:
+
+<div class="mono-formula">
+
+$$P(Y \mid f_{1..n}) = \frac{P(Y, f_{1..n})}{P(f_{1..n})}$$
+
+</div>
+
+Giờ tổng các xác suất bằng $1$. Chọn nhãn có giá trị lớn nhất!
+
+</div>
+</div>
+
+<div class="mono-note" style="margin-top:12px;">
+
+**Để dùng được Naïve Bayes, ta chỉ cần 2 thứ:**
+(1) **Quy trình suy luận 3 bước** ở trên (hoàn toàn là quy tắc Bayes quen thuộc), và
+(2) **Bảng tham số $\theta$** gồm $P(Y)$ và các bảng $P(F_i \mid Y)$ — lấy từ **đếm dữ liệu huấn luyện** (không phải từ “phép màu”!).
+
+</div>
+
+---
+act: "Mô hình Naïve Bayes"
+---
+
+# Ví dụ bảng xác suất điều kiện (Chữ số)
+
+<div style="text-align:center;margin:4px 0 8px;">
+  <img src="/images/graph-digit-cpts.png" alt="Bảng xác suất tiên nghiệm P(Y) và xác suất điều kiện của pixel F(3,1) và F(5,5)" class="pdf-img" style="max-height:330px;" />
+</div>
+
+<div class="mono-cols-3" style="gap:12px;">
+<div class="mono-panel" style="padding:8px 12px;">
+  <div class="font-mono" style="font-size:11.5px;color:#1F2BE0;">P(Y) — Tiên nghiệm</div>
+  <div style="font-size:12.5px;margin-top:2px;">Giả sử 10 chữ số xuất hiện đều nhau, mỗi số xác suất <code>0.1</code>.</div>
+</div>
+<div class="mono-panel" style="padding:8px 12px;">
+  <div class="font-mono" style="font-size:11.5px;color:#1F2BE0;">Ô F(3,1) bên trái</div>
+  <div style="font-size:12.5px;margin-top:2px;">Thường sáng ở số <code>6</code> (0.90), <code>5</code> (0.80), <code>0</code> (0.80); hiếm ở số <code>1</code> (0.01).</div>
+</div>
+<div class="mono-panel" style="padding:8px 12px;">
+  <div class="font-mono" style="font-size:11.5px;color:#1F2BE0;">Ô F(5,5) góc dưới phải</div>
+  <div style="font-size:12.5px;margin-top:2px;">Thường sáng ở số <code>3, 5, 6</code> (0.90); cực hiếm ở số <code>2</code> (0.01).</div>
+</div>
+</div>
+
+---
+act: "Naïve Bayes cho văn bản"
+---
+
+# Naïve Bayes cho văn bản: Túi từ (Bag-of-Words)
+
+<div class="mono-cols-2">
+<div class="mono-panel">
+
+### Biểu diễn email bằng các vị trí từ
+
+- Đặt $W_i$ là **từ nằm ở vị trí thứ $i$** trong thư *(không phải từ thứ $i$ trong từ điển!)*.
+- Vẫn giả định các $W_i$ độc lập có điều kiện khi biết nhãn $Y$ (`spam` / `ham`).
+- **Giả định mới (Tied distribution):** mọi vị trí $i$ đều **dùng chung một bảng phân phối** $P(W \mid Y)$.
+
+<div class="mono-formula">
+
+$$P(Y, W_1 \dots W_n) = P(Y) \prod_{i=1}^{n} P(W_i \mid Y)$$
+
+</div>
+
+</div>
+<div class="mono-panel recessed">
+
+### Tại sao gọi là “Túi từ” (Bag-of-Words)?
+
+Vì mọi vị trí dùng chung $P(W \mid Y)$, mô hình **không quan tâm thứ tự từ** — giống như bỏ tất cả từ vào một cái túi rồi lắc đều!
+
+- Ví dụ: `“free money now”` và `“now free money”` có xác suất **giống hệt nhau**.
+- **Vì sao cần giả định này?**
+  - Không phải học bảng riêng cho vị trí 1, vị trí 2, …, vị trí 500.
+  - Giảm mạnh số tham số và dùng được cho email có **độ dài bất kỳ**.
+
+</div>
+</div>
+
+---
+act: "Naïve Bayes cho văn bản"
+---
+
+# Ví dụ tham số lọc thư rác
+
+<div class="mono-formula" style="text-align:center;margin-bottom:14px;">
+
+$$P(Y, W_1 \dots W_n) = P(Y) \prod_{i} P(W_i \mid Y)$$
+
+</div>
+
+<div class="mono-cols-3">
+<div class="mono-panel">
+
+### Tiên nghiệm $P(Y)$
+
+| Nhãn | Xác suất |
+| :--- | :--- |
+| `ham` | `0.66` |
+| `spam` | `0.33` |
+
+<p style="font-size:12px;color:#5B627D;margin-top:8px;">
+Khoảng 2/3 hộp thư là thư thường, 1/3 là thư rác.
+</p>
+
+</div>
+<div class="mono-panel">
+
+### $P(W \mid \text{spam})$
+
+<table class="compact-table">
+<tr><th>Từ</th><th>P</th></tr>
+<tr><td><code>the</code></td><td>0.0156</td></tr>
+<tr><td><code>to</code></td><td>0.0153</td></tr>
+<tr><td><code>and</code></td><td>0.0115</td></tr>
+<tr><td><code>of</code></td><td>0.0095</td></tr>
+<tr><td><code>you</code></td><td>0.0093</td></tr>
+<tr><td><code>a</code></td><td>0.0086</td></tr>
+<tr><td><code>with</code></td><td>0.0080</td></tr>
+<tr><td><code>from</code></td><td>0.0075</td></tr>
+</table>
+
+</div>
+<div class="mono-panel">
+
+### $P(W \mid \text{ham})$
+
+<table class="compact-table">
+<tr><th>Từ</th><th>P</th></tr>
+<tr><td><code>the</code></td><td>0.0210</td></tr>
+<tr><td><code>to</code></td><td>0.0133</td></tr>
+<tr><td><code>of</code></td><td>0.0119</td></tr>
+<tr><td><code>2002</code></td><td>0.0110</td></tr>
+<tr><td><code>with</code></td><td>0.0108</td></tr>
+<tr><td><code>from</code></td><td>0.0107</td></tr>
+<tr><td><code>and</code></td><td>0.0105</td></tr>
+<tr><td><code>a</code></td><td>0.0100</td></tr>
+</table>
+
+</div>
+</div>
+
+<div class="mono-note" style="margin-top:10px;">
+Những từ thông dụng như <code>the, to, of</code> chiếm đầu bảng ở cả hai phía. Nhưng lát nữa ta sẽ xem tỷ lệ <strong>Spam/Ham</strong> mới là thứ quyết định!
+</div>
+
+---
+act: "Naïve Bayes cho văn bản"
+---
+
+# Ví dụ tính toán từng bước (dùng Logarit)
+
+Thư kiểm tra: ***“Gary would you like to lose weight while you sleep”***. Nhân nhiều số nhỏ dễ bị tràn số dưới (*underflow*), nên ta **cộng logarit tự nhiên** ($\ln$).
+
+<div class="mono-cols-2" style="grid-template-columns:1.45fr 1fr;align-items:start;gap:16px;">
+<div class="mono-panel" style="padding:8px 10px;">
+<table class="compact-table font-mono">
+<thead>
+  <tr><th>Từ</th><th>P(w|spam)</th><th>P(w|ham)</th><th>Tổng ln Spam</th><th>Tổng ln Ham</th></tr>
+</thead>
+<tbody>
+  <tr><td style="color:#1F2BE0;">(prior)</td><td>0.33333</td><td>0.66666</td><td>-1.1</td><td>-0.4</td></tr>
+  <tr><td>Gary</td><td>0.00002</td><td>0.00021</td><td>-11.8</td><td>-8.9</td></tr>
+  <tr><td>would</td><td>0.00069</td><td>0.00084</td><td>-19.1</td><td>-16.0</td></tr>
+  <tr><td>you</td><td>0.00881</td><td>0.00304</td><td>-23.8</td><td>-21.8</td></tr>
+  <tr><td>like</td><td>0.00086</td><td>0.00083</td><td>-30.9</td><td>-28.9</td></tr>
+  <tr><td>to</td><td>0.01517</td><td>0.01339</td><td>-35.1</td><td>-33.2</td></tr>
+  <tr><td>lose</td><td>0.00008</td><td>0.00002</td><td>-44.5</td><td>-44.0</td></tr>
+  <tr><td>weight</td><td>0.00016</td><td>0.00002</td><td>-53.3</td><td>-55.0</td></tr>
+  <tr><td>while</td><td>0.00027</td><td>0.00027</td><td>-61.5</td><td>-63.2</td></tr>
+  <tr><td>you</td><td>0.00881</td><td>0.00304</td><td>-66.2</td><td>-69.0</td></tr>
+  <tr><td>sleep</td><td>0.00006</td><td>0.00001</td><td style="color:#C23B22;"><strong>-76.0</strong></td><td><strong>-80.5</strong></td></tr>
+</tbody>
+</table>
+</div>
+<div class="mono-panel recessed">
+
+### Diễn biến quyết định
+
+- **Mở đầu (`Gary`):** tên riêng làm thư nghiêng mạnh về `ham` (`-8.9` > `-11.8`).
+- **Giữa câu (`lose`, `weight`):** `weight` kéo điểm `spam` vượt lên (`-53.3` > `-55.0`).
+- **Cuối câu (`you`, `sleep`):** chênh lệch nới rộng thành `4.5` đơn vị log!
+
+<div class="mono-formula" style="margin-top:10px;text-align:center;">
+
+$$P(\text{spam} \mid w) = \frac{e^{-76.0}}{e^{-76.0} + e^{-80.5}} = \mathbf{98.9\%}$$
+
+</div>
+
+</div>
+</div>
+
+---
+act: "Huấn luyện & Đánh giá"
+---
+
+# Huấn luyện và Kiểm tra (Training & Testing)
+
+<div class="mono-cols-2" style="grid-template-columns:1.15fr 1fr;align-items:center;">
+<div class="mono-panel">
+
+### Ba tập dữ liệu tách biệt hoàn toàn
+
+- **Tập huấn luyện (Training set):** dùng để học tham số (bảng xác suất).
+- **Tập kiểm định (Held-out set):** dùng để tinh chỉnh siêu tham số (ví dụ $k$).
+- **Tập kiểm tra (Test set):** chỉ mở **đúng 1 lần cuối** để đo khả năng tổng quát hóa!
+
+<div class="mono-note" style="margin-top:10px;border-left-color:#C23B22;">
+<strong>Quy tắc vàng:</strong> Không bao giờ được “nhìn trộm” (<em>peek</em>) vào tập Test trong lúc học hay chỉnh tham số!
+</div>
+
+### Các khái niệm đi kèm
+
+- **Đặc trưng (Features):** cặp thuộc tính–giá trị mô tả từng mẫu $x$.
+- **Tổng quát hóa (Generalization):** làm tốt trên dữ liệu *mới chưa từng thấy*.
+- **Quá khớp (Overfitting):** học thuộc lòng tập Train nhưng làm kém trên tập Test.
+
+</div>
+<div style="display:grid;grid-template-columns:115px 1fr;gap:10px;align-items:center;">
+  <div class="data-stack">
+    <div class="data-block" style="background:#cbe7e8;height:132px;display:flex;align-items:center;justify-content:center;"><strong>Training<br/>Data</strong></div>
+    <div class="data-block" style="background:#f5caca;height:96px;display:flex;align-items:center;justify-content:center;"><strong>Held-Out<br/>Data</strong></div>
+    <div class="data-block" style="background:#c4e8bf;height:96px;display:flex;align-items:center;justify-content:center;"><strong>Test<br/>Data</strong></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+    <img src="/images/robot-train-teacher.png" alt="Robot học với thầy giáo Apple Car" class="pdf-img" style="height:126px;" />
+    <img src="/images/robot-practice-exam.png" alt="Robot làm đề thi thử Practice Exam" class="pdf-img" style="height:98px;" />
+    <img src="/images/robot-final-exam.png" alt="Robot làm bài thi cuối kỳ Final Exam" class="pdf-img" style="height:102px;" />
+  </div>
+</div>
+</div>
+
+---
+act: "Huấn luyện & Đánh giá"
+---
+
+# Tối thiểu hóa Rủi ro Thực nghiệm (ERM)
+
+<div class="mono-cols-2">
+<div class="mono-panel">
+
+### Nguyên lý cơ bản của Học máy
+
+- Ta muốn tìm mô hình làm tốt nhất trên **phân phối dữ liệu thật ngoài đời** (*true test distribution*).
+- Nhưng ta **không biết** phân phối thật đó → nên đành chọn mô hình làm tốt nhất trên **tập huấn luyện hiện có**.
+- Bài toán “tìm mô hình tốt nhất trên tập Train” được viết thành một bài toán **tối ưu hóa**.
+
+</div>
+<div class="mono-panel recessed">
+
+### Nỗi lo lớn nhất: Quá khớp (Overfitting)
+
+Mô hình tối ưu trên tập Train có thể chỉ “học vẹt” đặc điểm riêng của mẫu huấn luyện.
+
+### Hai cách giảm quá khớp
+
+1. **Thu thập thêm dữ liệu huấn luyện:** giảm sai lệch lấy mẫu, giúp tập Train gần giống thực tế hơn.
+2. **Giới hạn độ phức tạp của giả thuyết:** dùng điều chuẩn (*regularization*) hoặc chọn không gian mô hình đơn giản hơn.
+
+</div>
+</div>
+
+<div class="mono-note" style="margin-top:16px;">
+Nói ngắn gọn: <strong>Tốt trên đề luyện tập ≠ Chắc chắn tốt trên đề thi thật.</strong> Đó là lý do ta cần chỉ số đánh giá chuẩn và làm trơn xác suất.
+</div>
+
+---
+act: "Tổng quát hóa & Quá khớp"
+---
+
+# Tổng quát hóa và Quá khớp (Overfitting)
+
+<div class="mono-cols-2" style="grid-template-columns:1.15fr 1fr;align-items:center;">
+<div>
+  <img src="/images/graph-overfit-poly15.png" alt="Đồ thị đa thức bậc 15 quá khớp các điểm dữ liệu" class="pdf-img" style="max-height:330px;" />
+</div>
+<div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;text-align:center;">
+    <div>
+      <img src="/images/robot-hat-overfit.png" alt="Robot mũ quá chật - Overfitting" class="pdf-img" style="height:175px;" />
+      <div class="font-mono" style="font-size:11px;color:#C23B22;">Overfitting</div>
+      <div style="font-size:11px;color:#5B627D;">Quá khít dữ liệu cũ</div>
+    </div>
+    <div>
+      <img src="/images/robot-hat-just-right.png" alt="Robot mũ vừa vặn - Generalizes well" class="pdf-img" style="height:175px;" />
+      <div class="font-mono" style="font-size:11px;color:#1F2BE0;">Vừa vặn</div>
+      <div style="font-size:11px;color:#5B627D;">Tổng quát hóa tốt</div>
+    </div>
+    <div>
+      <img src="/images/robot-hat-underfit.png" alt="Robot mũ quá rộng - Underfitting" class="pdf-img" style="height:175px;" />
+      <div class="font-mono" style="font-size:11px;color:#5B627D;">Underfitting</div>
+      <div style="font-size:11px;color:#5B627D;">Quá đơn giản</div>
+    </div>
+  </div>
+</div>
+</div>
+
+---
+act: "Tổng quát hóa & Quá khớp"
+---
+
+# Ví dụ quá khớp: Nhận diện số 2 và số 3
+
+<div class="mono-cols-2" style="grid-template-columns:1.55fr 0.65fr;align-items:center;">
+<div>
+  <img src="/images/graph-digit-overfit-2v3.png" alt="Quá khớp khi phân loại số 2 và số 3 do xác suất 0.0" class="pdf-img" style="max-height:335px;" />
+</div>
+<div style="text-align:center;">
+  <img src="/images/robot-hat-overfit.png" alt="Robot quá khớp" class="pdf-img" style="max-height:260px;" />
+</div>
+</div>
+
+---
+act: "Ước lượng & Làm trơn"
+---
+
+# Ước lượng tham số (Parameter Estimation)
+
+<div class="mono-cols-2" style="grid-template-columns:1.1fr 1fr;align-items:center;">
+<div class="mono-panel">
+
+### Làm sao tìm phân phối của biến ngẫu nhiên?
+
+- **Hỏi chuyên gia (Elicitation):** khó vì con người ước lượng xác suất rất chủ quan, và có hàng nghìn từ/pixel.
+- **Đếm từ dữ liệu (Empirical / Learning):** dùng tần suất thực nghiệm trên tập huấn luyện:
+
+<div class="mono-formula">
+
+$$P_{\text{ML}}(x) = \frac{\text{count}(x)}{\text{tổng số mẫu}}$$
+
+</div>
+
+<div class="ball-row">
+  <span class="ball-r">r</span>
+  <span class="ball-r">r</span>
+  <span class="ball-b">b</span>
+  <span class="font-mono" style="margin-left:10px;">→ P<sub>ML</sub>(r) = 2/3</span>
+</div>
+
+Đây là ước lượng tối đa hóa **likelihood của dữ liệu**: $L(x, \theta) = \prod_i P_\theta(x_i)$.
+
+</div>
+<div>
+  <img src="/images/robot-jellybeans-chart.png" alt="Robot rút kẹo đỏ xanh và vẽ biểu đồ cột" class="pdf-img" style="max-height:300px;" />
+</div>
+</div>
+
+---
+act: "Ước lượng & Làm trơn"
+---
+
+# MLE hay MAP? Hai góc nhìn ước lượng
+
+<div class="mono-cols-2">
+<div class="mono-panel">
+
+### Maximum Likelihood (MLE)
+
+Chọn tham số $\theta$ làm **dữ liệu quan sát dễ xảy ra nhất**:
+
+<div class="mono-formula">
+
+$$\theta_{\text{ML}} = \arg\max_\theta P(\mathbf{X} \mid \theta) = \arg\max_\theta \prod_i P_\theta(X_i)$$
+
+</div>
+
+→ Với đếm rời rạc, nghiệm đúng chính là tần suất tương đối:
+
+$$P_{\text{ML}}(x) = \frac{\text{count}(x)}{\text{tổng số mẫu}}$$
+
+<p style="font-size:12.5px;color:#5B627D;margin-top:6px;">
+Dễ tính, nhưng rất dễ <strong>quá khớp</strong> khi mẫu ít (ra xác suất <code>0</code>!).
+</p>
+
+</div>
+<div class="mono-panel recessed">
+
+### Maximum A Posteriori (MAP)
+
+Chọn tham số $\theta$ **có khả năng đúng nhất khi đã biết dữ liệu**:
+
+<div class="mono-formula">
+
+$$\theta_{\text{MAP}} = \arg\max_\theta P(\theta \mid \mathbf{X}) = \arg\max_\theta \frac{P(\mathbf{X} \mid \theta) P(\theta)}{P(\mathbf{X})}$$
+
+</div>
+
+Vì mẫu số $P(\mathbf{X})$ không phụ thuộc $\theta$:
+
+$$\theta_{\text{MAP}} = \arg\max_\theta P(\mathbf{X} \mid \theta)\, P(\theta)$$
+
+Ý tưởng thêm **tiên nghiệm $P(\theta)$** chính là cầu nối dẫn tới **làm trơn (smoothing)**!
+
+</div>
+</div>
+
+---
+act: "Ước lượng & Làm trơn"
+---
+
+# Sự kiện chưa từng thấy & Làm trơn (Smoothing)
+
+<div class="mono-cols-2" style="align-items:center;">
+<div style="text-align:center;">
+  <div style="display:flex;gap:10px;justify-content:center;align-items:end;">
+    <img src="/images/robot-sun-expected.png" alt="Robot vẽ mặt trời mọc bình thường" class="pdf-img" style="height:175px;" />
+    <img src="/images/robot-sun-surprise.png" alt="Robot hoảng hốt khi thấy mặt trời lạ" class="pdf-img" style="height:175px;" />
+  </div>
+</div>
+<div style="text-align:center;">
+  <img src="/images/robot-smoothing-monsters.png" alt="Robot đeo kính râm tự tin giữa ma xanh và quái vật đỏ" class="pdf-img" style="height:225px;" />
+</div>
+</div>
+
+<div class="mono-note" style="margin-top:16px;">
+<strong>Nguyên tắc đơn giản:</strong> Đừng bao giờ kết luận một việc <em>“không bao giờ xảy ra”</em> chỉ vì ta chưa gặp nó trong tập huấn luyện. Hãy chừa lại một phần xác suất nhỏ cho các trường hợp chưa thấy!
+</div>
+
+---
+act: "Ước lượng & Làm trơn"
+---
+
+# Làm trơn Laplace (Laplace Smoothing)
+
+<div class="mono-cols-2">
+<div class="mono-panel">
+
+### Ý tưởng: “Giả vờ thấy thêm $k$ lần”
+
+**Phiên bản cơ bản ($k = 1$):** cộng thêm `1` vào bộ đếm của mỗi kết quả có thể có:
+
+<div class="mono-formula">
+
+$$P_{\text{LAP}}(x) = \frac{c(x) + 1}{N + \lvert X \rvert}$$
+
+</div>
+
+**Phiên bản mở rộng (tham số $k$):** cộng thêm $k$ lần giả tưởng ($k$ là **độ mạnh của tiên nghiệm**):
+
+<div class="mono-formula">
+
+$$P_{\text{LAP}, k}(x) = \frac{c(x) + k}{N + k \lvert X \rvert}$$
+
+</div>
+
+<p style="font-size:12px;color:#5B627D;margin-top:6px;">
+Gợi ý: có thể suy ra công thức này từ tiên nghiệm <em>Dirichlet</em>.
+</p>
+
+</div>
+<div class="mono-panel recessed">
+
+### Ví dụ nhanh: `r, r, b` ($N = 3, \lvert X \rvert = 2$)
+
+<div class="ball-row">
+  <span class="ball-r">r</span>
+  <span class="ball-r">r</span>
+  <span class="ball-b">b</span>
+</div>
+
+| Giá trị $k$ | $P(r)$ | $P(b)$ | Ý nghĩa |
+| :--- | :--- | :--- | :--- |
+| $k = 0$ | $\frac{2}{3} = 0.667$ | $\frac{1}{3} = 0.333$ | Trùng với **MLE** (không làm trơn) |
+| $k = 1$ | $\frac{3}{5} = 0.600$ | $\frac{2}{5} = 0.400$ | Kéo nhẹ về gần đều |
+| $k = 100$ | $\frac{102}{203} \approx 0.502$ | $\frac{101}{203} \approx 0.498$ | Quá mạnh → ép phẳng về $0.5$ |
+
+<div class="mono-note" style="margin-top:10px;">
+
+Với phân phối điều kiện từ vựng: $P_{\text{LAP}, k}(w \mid y) = \dfrac{c(w, y) + k}{N_y + k\lvert V \rvert}$.
+
+</div>
+
+</div>
+</div>
+
+---
+act: "Ước lượng & Làm trơn"
+---
+
+# Hiệu quả thực tế của Làm trơn
+
+<div class="mono-cols-2" style="grid-template-columns:1.4fr 0.7fr;align-items:center;">
+<div>
+<div class="mono-cols-2" style="gap:12px;">
+<div class="mono-panel">
+
+### $\dfrac{P(W \mid \text{ham})}{P(W \mid \text{spam})}$ *(sau smoothing)*
+
+<table class="compact-table font-mono">
+<tr><td>helvetica</td><td style="color:#1F2BE0;">11.4</td></tr>
+<tr><td>seems</td><td style="color:#1F2BE0;">10.8</td></tr>
+<tr><td>group</td><td style="color:#1F2BE0;">10.2</td></tr>
+<tr><td>ago</td><td style="color:#1F2BE0;">8.4</td></tr>
+<tr><td>areas</td><td style="color:#1F2BE0;">8.3</td></tr>
+</table>
+
+</div>
+<div class="mono-panel">
+
+### $\dfrac{P(W \mid \text{spam})}{P(W \mid \text{ham})}$ *(sau smoothing)*
+
+<table class="compact-table font-mono">
+<tr><td>verdana</td><td style="color:#C23B22;">28.8</td></tr>
+<tr><td>Credit</td><td style="color:#C23B22;">28.4</td></tr>
+<tr><td>ORDER</td><td style="color:#C23B22;">27.2</td></tr>
+<tr><td>&lt;FONT&gt;</td><td style="color:#C23B22;">26.9</td></tr>
+<tr><td>money</td><td style="color:#C23B22;">26.5</td></tr>
+</table>
+
+</div>
+</div>
+
+<div class="mono-note" style="margin-top:12px;">
+
+**Hợp lý hơn hẳn!** Thay vì toàn `inf` ở những từ hiếm ngẫu nhiên như `minute`, nay top từ spam hiện rõ: `Credit`, `ORDER`, `money`, thẻ HTML `<FONT>`…
+
+</div>
+</div>
+<div style="text-align:center;">
+  <img src="/images/robot-hat-just-right.png" alt="Robot đội mũ vừa vặn" class="pdf-img" style="max-height:245px;" />
+</div>
+</div>
+
+---
+act: "Tinh chỉnh & Đặc trưng"
+---
+
+# Tinh chỉnh siêu tham số $k$ trên tập Held-Out
+
+<div class="mono-cols-2" style="grid-template-columns:1.05fr 1fr;align-items:center;">
+<div>
+<div class="mono-panel">
+
+### Hai loại “ẩn số” khác nhau
+
+- **Tham số (Parameters):** xác suất $P(X \mid Y)$, $P(Y)$ → học trên **tập Train**.
+- **Siêu tham số (Hyperparameters):** hệ số làm trơn $k, \alpha$ → chọn trên **tập Held-Out**.
+
+### Quy trình tinh chỉnh đúng
+
+1. Thử nhiều giá trị $k$ khác nhau.
+2. Với mỗi $k$, huấn luyện trên **Train** rồi chấm điểm trên **Held-Out**.
+3. Chọn $k$ tốt nhất → chạy đánh giá cuối **1 lần** trên **Test**.
+
+</div>
+<div style="text-align:center;margin-top:8px;">
+  <img src="/images/robot-tweak-o-matic.png" alt="Cánh tay robot Tweak-O-Matic 9000 tinh chỉnh robot lọc thư" class="pdf-img" style="max-height:145px;" />
+</div>
+</div>
+<div style="text-align:center;">
+  <img src="/images/graph-tuning-k.png" alt="Đồ thị accuracy theo k cho training, held-out, test" class="pdf-img" style="max-height:235px;" />
+  <div style="display:flex;justify-content:center;gap:14px;align-items:end;margin-top:4px;">
+    <div style="text-align:center;">
+      <img src="/images/robot-hat-overfit.png" alt="k nhỏ quá khớp" class="pdf-img" style="height:82px;" />
+      <div class="font-mono" style="font-size:10px;color:#C23B22;">k nhỏ</div>
+    </div>
+    <div style="text-align:center;">
+      <img src="/images/robot-hat-just-right.png" alt="k vừa vặn" class="pdf-img" style="height:82px;" />
+      <div class="font-mono" style="font-size:10px;color:#1F2BE0;">k tối ưu</div>
+    </div>
+    <div style="text-align:center;">
+      <img src="/images/robot-hat-underfit.png" alt="k lớn quá mượt" class="pdf-img" style="height:82px;" />
+      <div class="font-mono" style="font-size:10px;color:#5B627D;">k quá lớn</div>
+    </div>
+  </div>
+</div>
+</div>
+
+---
+act: "Tinh chỉnh & Đặc trưng"
+---
+
+# Phân tích lỗi và thiết kế thêm đặc trưng
+
+<div class="mono-cols-2" style="grid-template-columns:1.1fr 1fr;align-items:start;">
+<div>
+<div class="mono-panel">
+
+### Chỉ nhìn từ vựng thôi là chưa đủ!
+
+Nhiều email quảng cáo hợp lệ (hoặc lừa đảo tinh vi) viết rất lịch sự. Ta có thể thêm các biến đặc trưng mới vào Naïve Bayes:
+
+- Bạn đã từng gửi mail cho người này chưa?
+- Có 1,000 người khác vừa nhận cùng một bức thư?
+- Thông tin máy chủ gửi có nhất quán không?
+- Nội dung có viết `TOÀN CHỮ HOA` không?
+- Đường link bên trong có trỏ đúng nơi ghi không?
+- Thư có gọi đúng tên bạn không?
+
+</div>
+<div style="margin-top:8px;">
+  <div class="email-box" style="margin-bottom:6px;font-size:11.5px;">
+    <span class="badge-spam">LỖI</span>
+    <div><em>“Dear GlobalSCAPE Customer… OmniPage Pro, for just &#36;99.99* — regular list price is &#36;499!”</em></div>
+  </div>
+  <div class="email-box" style="font-size:11.5px;">
+    <span class="badge-spam">LỖI</span>
+    <div><em>“To receive your &#36;30 Amazon.com promotional certificate, click through to amazon.com/apparel…”</em></div>
+  </div>
+</div>
+</div>
+<div style="text-align:center;">
+  <img src="/images/robot-features-car.png" alt="Hộp xe hơi đồ chơi với danh sách FEATURES" class="pdf-img" style="max-height:275px;margin-top:20px;" />
+</div>
+</div>
+
+---
+act: "Thực nghiệm"
+---
+
+# Thực nghiệm tương tác: Naïve Bayes & Laplace
+
+<NaiveBayesDemo />
+
+---
+act: "Tổng kết"
+---
+
+# Tóm tắt & Câu hỏi thảo luận
+
+<div class="mono-cols-2" style="align-items:start;">
+<div>
+<div class="mono-panel">
+
+### 4 điểm cốt lõi cần nhớ
+
+1. **Quy tắc Bayes** giúp ta truy vấn ngược nhãn $Y$ từ các xác suất nhân quả $P(F_i \mid Y)$.
+2. **Giả định Naïve Bayes** coi mọi đặc trưng độc lập có điều kiện khi đã biết nhãn → giảm tham số từ hàm mũ xuống tuyến tính.
+3. **Huấn luyện từ dữ liệu:** đếm tần suất (MLE) trên tập Train, chọn siêu tham số $k$ trên tập Held-Out, chấm điểm cuối 1 lần trên Test.
+4. **Làm trơn (Laplace Smoothing)** là bắt buộc trong hệ thống thực tế để tránh bẫy xác suất `0`.
+
+</div>
+<div class="mono-note" style="margin-top:12px;">
+<strong>Tiếp theo:</strong> <em>Discriminative Learning</em> — học trực tiếp ranh giới quyết định (Perceptron, Logistic Regression) và Mạng nơ-ron.
+</div>
+</div>
+<ClassroomQuiz quizId="act1" />
+</div>
+
+---
+act: "Tổng quan tiếp theo"
 ---
 
 # Ba bước phát triển của các mô hình phân loại
 
 | Giai đoạn | Mô hình đại diện | Ý tưởng cốt lõi | Giới hạn thúc đẩy bước tiếp theo |
 | :--- | :--- | :--- | :--- |
-| Phần 1 | Naïve Bayes | Học phân phối sinh $P(Y, F)$ bằng đếm tần suất và làm trơn Laplace. | Giả định độc lập có điều kiện và chi phí học cả phân phối $P(X \mid Y)$. |
-| Phần 2 | Perceptron và Logistic | Học trực tiếp ranh giới quyết định tuyến tính $w \cdot f(x) = 0$. | Không hội tụ khi dữ liệu nhiễu và không giải được bài toán XOR. |
-| Phần 3 | Hạ gradient và Mạng nơ-ron | Tối ưu liên tục bằng đạo hàm và học đặc trưng phi tuyến nhiều tầng. | Yêu cầu chọn tốc độ học hợp lý và lượng dữ liệu đủ lớn. |
-
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 03:00–04:30 | 73p 05:00–07:00
-
-Giới thiệu ba bước phát triển nối tiếp nhau: mỗi mô hình mới ra đời để khắc phục đúng giới hạn của mô hình đứng trước nó.
--->
-
----
-act: "Phần 1: Mô hình Naïve Bayes"
----
-
-# Phân loại có giám sát và mô hình sinh
-
-<div class="mono-cols-2">
-<div class="mono-panel">
-
-### Đặt bài toán phân loại (Classification)
-
-| Thành phần | Mô tả |
-| :--- | :--- |
-| Đầu vào $x$ | Một bức thư điện tử hoặc lưới điểm ảnh chữ số viết tay. |
-| Đầu ra $y$ | Nhãn rời rạc từ tập hữu hạn (spam/ham hoặc chữ số $0$ đến $9$). |
-| Hướng tiếp cận sinh | Xây dựng phân phối đồng thời $P(Y, F_1, \dots, F_n)$ rồi suy ra $P(Y \mid F)$. |
-
-<div class="mono-formula">
-
-$$y^* = \arg\max_y P(Y = y \mid F_1 = f_1, \dots, F_n = f_n)$$
-
-</div>
-</div>
-<div class="mono-panel recessed">
-
-### Minh họa trực giác quy tắc Bayes
-
-Thay vì đoán trực tiếp nhãn $y$ từ hàng nghìn đặc trưng, mô hình sinh đặt câu hỏi: nếu biết trước nhãn là $y$, xác suất sinh ra các đặc trưng $f_1, \dots, f_n$ là bao nhiêu.
-
-<div class="mono-formula">
-
-$$P(Y \mid F_1, \dots, F_n) = \frac{P(Y) \, P(F_1, \dots, F_n \mid Y)}{P(F_1, \dots, F_n)}$$
-
-</div>
-</div>
-</div>
-
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 04:30–06:00 | 73p 07:00–09:30
-
-Mở đầu Phần 1: phân loại có giám sát là bài toán dự đoán nhãn rời rạc. Hướng mô hình sinh sử dụng quy tắc Bayes để suy ngược từ xác suất sinh đặc trưng về xác suất nhãn.
--->
-
----
-act: "Phần 1: Mô hình Naïve Bayes"
----
-
-# Cấu trúc mạng Bayes và độc lập có điều kiện
-
-<div class="mono-cols-2">
-<div class="mono-panel">
-
-### Giả định độc lập có điều kiện
-
-Nếu không có giả định đơn giản hóa, bảng phân phối đồng thời của $n$ đặc trưng nhị phân cần $O(2^n)$ tham số. Naïve Bayes giả định mọi đặc trưng $F_i$ độc lập với nhau khi đã biết nhãn $Y$.
-
-<div class="mono-formula">
-
-$$P(Y, F_1, \dots, F_n) = P(Y) \prod_{i=1}^{n} P(F_i \mid Y)$$
-
-</div>
-
-Số lượng tham số giảm từ hàm mũ $O(2^n)$ xuống tuyến tính $O(n)$.
-
-</div>
-<div class="mono-panel recessed">
-
-### Đồ thị mạng Bayes dạng sao
-
-<svg viewBox="0 0 300 175" style="width:260px;height:155px;display:block;margin:10px auto 0;">
-  <defs>
-    <marker id="nb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1F2BE0" />
-    </marker>
-  </defs>
-  <line x1="135" y1="50" x2="66" y2="114" stroke="#1F2BE0" stroke-width="1.5" marker-end="url(#nb-arrow)" />
-  <line x1="150" y1="56" x2="150" y2="111" stroke="#1F2BE0" stroke-width="1.5" marker-end="url(#nb-arrow)" />
-  <line x1="165" y1="50" x2="234" y2="114" stroke="#1F2BE0" stroke-width="1.5" marker-end="url(#nb-arrow)" />
-  <circle cx="150" cy="34" r="22" fill="#F5F2E8" stroke="#1F2BE0" stroke-width="2" />
-  <text x="150" y="34" text-anchor="middle" dominant-baseline="central" fill="#1F2BE0" style="font-size:14px;font-family:'IBM Plex Mono',monospace;">Y</text>
-  <circle cx="54" cy="134" r="20" fill="#EBE6D6" stroke="#161D3F" stroke-width="1.5" />
-  <text x="54" y="134" text-anchor="middle" dominant-baseline="central" fill="#161D3F" style="font-size:13px;font-family:'IBM Plex Mono',monospace;">F1</text>
-  <circle cx="150" cy="134" r="20" fill="#EBE6D6" stroke="#161D3F" stroke-width="1.5" />
-  <text x="150" y="134" text-anchor="middle" dominant-baseline="central" fill="#161D3F" style="font-size:13px;font-family:'IBM Plex Mono',monospace;">F2</text>
-  <circle cx="246" cy="134" r="20" fill="#EBE6D6" stroke="#161D3F" stroke-width="1.5" />
-  <text x="246" y="134" text-anchor="middle" dominant-baseline="central" fill="#161D3F" style="font-size:13px;font-family:'IBM Plex Mono',monospace;">Fn</text>
-</svg>
-
-</div>
-</div>
-
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 06:00–07:30 | 73p 09:30–12:00
-
-Giải thích chữ ngây thơ: giả định mọi đặc trưng hoàn toàn độc lập có điều kiện với nhau khi đã biết nhãn Y, giúp giảm số tham số từ hàm mũ xuống tuyến tính.
--->
-
----
-act: "Phần 1: Mô hình Naïve Bayes"
----
-
-# Quy trình suy luận hậu nghiệm và miền logarit
-
-<div class="mono-cols-3">
-<div class="mono-panel">
-
-### Bước 1: Xác suất đồng thời
-
-Tính tích tiên nghiệm và khả năng sinh cho từng nhãn $y$:
-
-<div class="mono-formula">
-
-$$P(y, f_{1..n}) = P(y)\prod_{i=1}^n P(f_i \mid y)$$
-
-</div>
-</div>
-<div class="mono-panel">
-
-### Bước 2: Xác suất biên
-
-Cộng gộp qua tất cả các nhãn có thể của biến $Y$:
-
-<div class="mono-formula">
-
-$$P(f_{1..n}) = \sum_y P(y, f_{1..n})$$
-
-</div>
-</div>
-<div class="mono-panel">
-
-### Bước 3: Chuẩn hóa
-
-Chia Bước 1 cho Bước 2 để thu phân phối hậu nghiệm:
-
-<div class="mono-formula">
-
-$$P(y \mid f_{1..n}) = \frac{P(y, f_{1..n})}{P(f_{1..n})}$$
-
-</div>
-</div>
-</div>
-
-<div class="mono-note">
-
-Khi số lượng đặc trưng $n$ lớn, tích nhiều xác suất nhỏ dễ gây tràn số dưới (underflow). Ta chuyển sang tổng logarit để ổn định số học: $\log P(y) + \sum_{i=1}^n \log P(f_i \mid y)$.
-
-</div>
-
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 07:30–09:00 | 73p 12:00–14:30
-
-Trình bày ba bước suy luận hậu nghiệm chuẩn và kỹ thuật chuyển sang tổng logarit để tránh tràn số dưới khi nhân nhiều xác suất nhỏ.
--->
-
----
-act: "Phần 1: Mô hình Naïve Bayes"
----
-
-# Mô hình túi từ và đặc trưng điểm ảnh
-
-<div class="mono-cols-2">
-<div class="mono-panel">
-
-### Mô hình túi từ (Bag-of-Words) cho văn bản
-
-Mỗi vị trí từ thứ $i$ trong thư được mô hình hóa thành biến ngẫu nhiên $W_i$, dùng chung một bảng phân phối điều kiện $P(W \mid Y)$ trên toàn bộ từ điển $|V|$.
-
-<div class="mono-formula">
-
-$$P(\text{spam} \mid w_1 \dots w_n) \propto P(\text{spam}) \prod_{i=1}^n P(w_i \mid \text{spam})$$
-
-</div>
-
-Thứ tự từ bị bỏ qua, chỉ giữ lại tần suất xuất hiện.
-
-</div>
-<div class="mono-panel">
-
-### Tỷ lệ cược đặc trưng (Odds Ratio)
-
-| Từ $w$ | $P(w \mid \text{spam})$ | $P(w \mid \text{ham})$ | Tỷ lệ Spam/Ham |
-| :--- | :--- | :--- | :--- |
-| `free` | 0.080 | 0.005 | 16.0 |
-| `winner` | 0.060 | 0.002 | 30.0 |
-| `deadline` | 0.004 | 0.045 | 0.09 |
-| `lecture` | 0.002 | 0.050 | 0.04 |
-
-</div>
-</div>
-
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 09:00–10:30 | 73p 14:30–17:00
-
-Giải thích mô hình túi từ (Bag-of-Words) cho văn bản có độ dài bất kỳ và bảng tỷ lệ cược đặc trưng giúp nhận diện thư rác.
--->
-
----
-act: "Phần 1: Mô hình Naïve Bayes"
----
-
-# Ước lượng MLE và ba tập dữ liệu
-
-<div class="mono-cols-2">
-<div class="mono-panel">
-
-### Ba tập dữ liệu tách biệt
-
-| Tập dữ liệu | Mục đích sử dụng |
-| :--- | :--- |
-| Tập huấn luyện (Training) | Dùng để học tham số $P(Y)$ và $P(F_i \mid Y)$. |
-| Tập kiểm định (Held-Out) | Dùng để tinh chỉnh siêu tham số như hệ số làm trơn $k$. |
-| Tập kiểm tra (Test) | Chỉ dùng một lần cuối cùng để đo khả năng tổng quát hóa. |
-
-</div>
-<div class="mono-panel recessed">
-
-### Ước lượng hợp lý cực đại (MLE)
-
-Tần suất tương đối trên tập huấn luyện chính là nghiệm MLE của phân phối đa thức:
-
-<div class="mono-formula">
-
-$$P_{\text{MLE}}(x) = \frac{c(x)}{N} \qquad P_{\text{MLE}}(w \mid y) = \frac{c(w, y)}{\sum_{w'} c(w', y)}$$
-
-</div>
-
-Nguyên lý Tối thiểu hóa Rủi ro Thực nghiệm (ERM) tìm mô hình đạt lỗi thấp nhất trên tập mẫu.
-
-</div>
-</div>
-
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 10:30–12:00 | 73p 17:00–19:30
-
-Nhấn mạnh nguyên tắc tách bạch ba tập Huấn luyện, Kiểm định và Kiểm tra, cùng ước lượng hợp lý cực đại MLE bằng tần suất tương đối.
--->
-
----
-act: "Phần 1: Mô hình Naïve Bayes"
----
-
-# Quá khớp và phép làm trơn Laplace
-
-<div class="mono-panel">
-
-### Công thức làm trơn Laplace (Laplace Smoothing)
-
-<div class="mono-formula">
-
-$$P_{\text{LAP}, k}(x) = \frac{c(x) + k}{N + k \cdot |X|} \qquad\qquad P_{\text{LAP}, k}(w \mid y) = \frac{c(w, y) + k}{\sum_{w'} c(w', y) + k \cdot |V|}$$
-
-</div>
-</div>
-
-<div class="mono-cols-2" style="margin-top:10px;">
-<div class="mono-panel">
-
-### Hệ quả khi $k = 0$ (Quá khớp MLE)
-
-Chỉ cần một từ lạ xuất hiện trong thư mới có $c(w, \text{spam}) = 0$, xác suất điều kiện bằng $0$ sẽ kéo toàn bộ tích xác suất về $0.0000$, bất chấp mọi bằng chứng khác.
-
-</div>
-<div class="mono-panel recessed">
-
-### Vai trò của siêu tham số $k > 0$
-
-Giả sử đã quan sát mỗi kết quả thêm $k$ lần. Khi $k$ vừa phải (0.5 đến 1), mô hình tránh được bẫy số 0; khi $k \to \infty$, phân phối bị ép phẳng về đều $1 / |V|$.
-
-</div>
-</div>
-
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 12:00–13:30 | 73p 19:30–22:00
-
-Phân tích hiện tượng quá khớp MLE khi gặp từ chưa từng thấy (gây tích xác suất bằng 0) và công thức làm trơn Laplace với siêu tham số k. (Nếu chạy gói 73p, tổ chức Hoạt động 2: Bẫy Số 0).
--->
-
----
-act: "Phần 1: Mô hình Naïve Bayes"
----
-
-# Thực nghiệm phân loại văn bản với Naïve Bayes
-
-<NaiveBayesDemo />
-
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 13:30–15:30 | 73p 22:00–25:00
-
-Thực nghiệm Demo 1: chọn mẫu thư có từ lạ như hcmus, đặt k = 0 để thấy xác suất sập về 0.0000, rồi tăng k lên 1.0 để khôi phục dự đoán chính xác.
--->
-
----
-act: "Phần 1: Mô hình Naïve Bayes"
----
-
-# Đánh giá Naïve Bayes và câu hỏi kiểm tra
-
-<div class="mono-cols-2" style="align-items:start;">
-<div class="mono-panel">
-
-### Ưu điểm và giới hạn dẫn sang mô hình phân biệt
-
-| Tiêu chí | Nhận xét |
-| :--- | :--- |
-| Độ chính xác | $\text{Accuracy} = \frac{TP + TN}{TP + FP + TN + FN}$. |
-| Ưu điểm | Huấn luyện chỉ cần một lượt đếm qua dữ liệu, ít tham số. |
-| Hạn chế | Phải học phân phối sinh $P(X \mid Y)$ thay vì tập trung vào ranh giới phân tách các lớp. |
-
-</div>
-<ClassroomQuiz quizId="act1" />
-</div>
-
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 15:30–17:00 | 73p 25:00–27:00
-
-Tổng kết ưu nhược điểm của Naïve Bayes và cùng cả lớp trả lời Câu hỏi 1 trên slide trước khi bước sang bộ phân loại tuyến tính.
--->
+| Phần 1 (Trang 1–29) | Naïve Bayes | Học phân phối sinh $P(Y, F)$ bằng đếm tần suất và làm trơn Laplace. | Giả định độc lập có điều kiện và chi phí học cả phân phối $P(X \mid Y)$. |
+| Phần 2 (Trang 31–38) | Perceptron và Logistic | Học trực tiếp ranh giới quyết định tuyến tính $w \cdot f(x) = 0$. | Không hội tụ khi dữ liệu nhiễu và không giải được bài toán XOR. |
+| Phần 3 (Trang 39–49) | Hạ gradient và Mạng nơ-ron | Tối ưu liên tục bằng đạo hàm và học đặc trưng phi tuyến nhiều tầng. | Yêu cầu chọn tốc độ học hợp lý và lượng dữ liệu đủ lớn. |
 
 ---
 act: "Phần 2: Perceptron và Hồi quy Logistic"
@@ -460,13 +1120,6 @@ Siêu phẳng $w \cdot f(x) = 0$ chia không gian đặc trưng thành hai nửa
 
 </div>
 </div>
-
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 17:00–18:30 | 73p 27:00–29:30
-
-Mở đầu Phần 2: chuyển từ mô hình sinh sang mô hình phân biệt, học trực tiếp siêu phẳng tuyến tính w·f(x) = 0 chia không gian thành hai nửa.
--->
 
 ---
 act: "Phần 2: Perceptron và Hồi quy Logistic"
@@ -507,13 +1160,6 @@ Tích vô hướng tăng lên, xoay siêu phẳng về phía phân loại đúng
 </div>
 </div>
 
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 18:30–20:00 | 73p 29:30–32:00
-
-Trình bày thuật toán Binary Perceptron: khởi tạo w = 0, đoán đúng giữ nguyên, đoán sai cập nhật w ← w + y*·f(x) và chứng minh hướng xoay của vector pháp tuyến.
--->
-
 ---
 act: "Phần 2: Perceptron và Hồi quy Logistic"
 ---
@@ -547,13 +1193,6 @@ Ta hạ điểm của lớp đoán nhầm $y$ bằng cách trừ $f(x)$ và nân
 
 </div>
 
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 20:00–21:30 | 73p 32:00–34:30
-
-Mở rộng sang Multiclass Perceptron: mỗi lớp giữ một vector trọng số riêng và cạnh tranh điểm số w_y·f(x); khi sai thì hạ điểm lớp nhầm và tăng điểm lớp đúng.
--->
-
 ---
 act: "Phần 2: Perceptron và Hồi quy Logistic"
 ---
@@ -561,13 +1200,6 @@ act: "Phần 2: Perceptron và Hồi quy Logistic"
 # Thực nghiệm cập nhật siêu phẳng Perceptron 2D
 
 <PerceptronDemo />
-
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 21:30–23:00 | 73p 34:30–36:30
-
-Thực nghiệm Demo 2: chạy Perceptron 2D lần lượt trên dữ liệu tách tuyến tính (hội tụ 100%), dữ liệu nhiễu (dao động không dừng) và dữ liệu XOR.
--->
 
 ---
 act: "Phần 2: Perceptron và Hồi quy Logistic"
@@ -600,15 +1232,6 @@ Ngược lại, khi dữ liệu không tách tuyến tính được (như XOR ho
 
 </div>
 </div>
-
-<!--
-Người trình bày: Phần đầu — Tống Phúc Thiện
-Thời lượng: 45p 23:00–23:30 | 73p 36:30–37:30
-
-Khép lại nửa đầu với Định lý hội tụ và ba hạn chế của Perceptron (nhiễu, XOR, thiếu xác suất). (Nếu chạy gói 73p, tổ chức Hoạt động 3: Dây XOR).
-
-Chuyển giao sang Phần cuối — Phan Ngọc Thức (Trang 17)
--->
 
 ---
 act: "Phần 2: Perceptron và Hồi quy Logistic"
@@ -655,13 +1278,6 @@ $$P(y = +1 \mid x) = \sigma(z) = \frac{1}{1 + e^{-w \cdot f(x)}}$$
 </div>
 </div>
 
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 23:30–25:00 | 73p 37:30–40:30
-
-Tiếp nối từ giới hạn ngưỡng cứng của Perceptron: làm trơn đầu ra bằng hàm Sigmoid để thu xác suất liên tục khả vi trong khoảng (0, 1).
--->
-
 ---
 act: "Phần 2: Perceptron và Hồi quy Logistic"
 ---
@@ -704,13 +1320,6 @@ Hàm mục tiêu trơn, liên tục và lồi đối với Hồi quy Logistic tu
 </div>
 </div>
 
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 25:00–26:30 | 73p 40:30–43:30
-
-Mở rộng Sigmoid sang Softmax cho K lớp và đặt bài toán tối ưu cực đại hóa log-likelihood (tương đương tối thiểu hóa hàm mất mát Cross-Entropy).
--->
-
 ---
 act: "Phần 2: Perceptron và Hồi quy Logistic"
 ---
@@ -731,13 +1340,6 @@ act: "Phần 2: Perceptron và Hồi quy Logistic"
 </div>
 <ClassroomQuiz quizId="act2" />
 </div>
-
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 26:30–28:00 | 73p 43:30–45:30
-
-Tổng kết Phần 2, dẫn dắt Câu hỏi 2 cùng cả lớp và mở ra câu hỏi tối ưu hóa cho Phần 3.
--->
 
 ---
 act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
@@ -782,13 +1384,6 @@ $$L(w + \delta) \approx L(w) + \nabla L(w) \cdot \delta$$
 </div>
 </div>
 
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 28:00–29:30 | 73p 45:30–48:30
-
-Mở đầu Phần 3: giới thiệu thuật toán Hạ gradient (và Leo gradient trên log-likelihood) dựa trên khai triển Taylor bậc nhất.
--->
-
 ---
 act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
@@ -813,13 +1408,6 @@ Kinh nghiệm thực hành khi chọn tốc độ học: thử nhiều giá tr�
 
 </div>
 
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 29:30–31:00 | 73p 48:30–52:00
-
-So sánh Batch, Stochastic (SGD) và Mini-Batch Gradient cùng kinh nghiệm chọn tốc độ học alpha. (Nếu chạy gói 73p, tổ chức Hoạt động 4: Bịt mắt dò alpha).
--->
-
 ---
 act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
@@ -827,13 +1415,6 @@ act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 # Thực nghiệm Hạ gradient và tốc độ học
 
 <GradientDescentDemo />
-
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 31:00–33:00 | 73p 52:00–55:30
-
-Thực nghiệm Demo 3: thử ba mức alpha (0.02 quá chậm, 0.18 hội tụ êm, 1.05 phân kỳ) và chuyển sang địa hình không lồi.
--->
 
 ---
 act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
@@ -867,13 +1448,6 @@ $$h = g(W^{(1)}x + b^{(1)}) \qquad \hat{y} = \text{Softmax}(W^{(2)}h + b^{(2)})$
 </div>
 </div>
 </div>
-
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 33:00–34:30 | 73p 55:30–58:00
-
-Giải thích bước chuyển từ đặc trưng thiết kế thủ công trong Hồi quy Logistic sang tầng ẩn tự học biểu diễn đặc trưng của Mạng nơ-ron.
--->
 
 ---
 act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
@@ -911,13 +1485,6 @@ Mạng nhiều tầng không có kích hoạt phi tuyến hoàn toàn tương đ
 
 </div>
 </div>
-
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 34:30–36:00 | 73p 58:00–60:30
-
-Minh họa cách hai nơ-ron ẩn biến đổi không gian XOR sang mặt phẳng tách tuyến tính được, và chứng minh đại số vì sao thiếu phi tuyến sẽ sụp về tuyến tính.
--->
 
 ---
 act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
@@ -973,13 +1540,6 @@ $$g(z) = \tanh(z)$$
 
 </div>
 
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 36:00–37:30 | 73p 60:30–63:00
-
-Giới thiệu ba hàm kích hoạt phổ biến (ReLU, Sigmoid, Tanh) và Định lý Xấp xỉ Vạn năng của Cybenko và Hornik.
--->
-
 ---
 act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
@@ -987,13 +1547,6 @@ act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 # Thực nghiệm mạng hai tầng giải bài toán XOR
 
 <NeuralXorDemo />
-
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 37:30–39:30 | 73p 63:00–66:00
-
-Thực nghiệm Demo 4: huấn luyện mạng hai tầng giải XOR với Tanh hoặc ReLU, sau đó chuyển sang chế độ Tuyến tính để thấy ranh giới cong sụp thành đường thẳng.
--->
 
 ---
 act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
@@ -1028,13 +1581,6 @@ Nhờ lưu lại các giá trị trung gian ở pha xuôi, thuật toán Lan tru
 </div>
 </div>
 
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 39:30–41:00 | 73p 66:00–68:30
-
-Trình bày cấu trúc đồ thị tính toán với pha lan truyền xuôi, pha lan truyền ngược và quy tắc dây chuyền (Chain Rule).
--->
-
 ---
 act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 ---
@@ -1042,13 +1588,6 @@ act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
 # Thực nghiệm đồ thị tính toán và Lan truyền ngược
 
 <BackpropDemo />
-
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 41:00–43:00 | 73p 68:30–70:30
-
-Thực nghiệm Demo 5: chạy Lan truyền xuôi để tính giá trị màu xanh từ trái sang phải, chạy Lan truyền ngược để truyền gradient màu đỏ từ phải sang trái, rồi cập nhật w.
--->
 
 ---
 act: "Phần 3: Tối ưu hóa và Mạng nơ-ron"
@@ -1078,13 +1617,6 @@ Từ cột mốc AlexNet (2012), mạng nơ-ron sâu tự học đặc trưng ph
 </div>
 </div>
 
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 43:00–44:00 | 73p 70:30–71:45
-
-Kết nối lý thuyết với thực tiễn học sâu hiện đại: Đạo hàm tự động trong PyTorch/TensorFlow, kỹ thuật Dừng sớm và cột mốc AlexNet.
--->
-
 ---
 act: "Tổng kết"
 ---
@@ -1105,9 +1637,3 @@ act: "Tổng kết"
 <ClassroomQuiz quizId="act3" />
 </div>
 
-<!--
-Người trình bày: Phần cuối — Phan Ngọc Thức
-Thời lượng: 45p 44:00–45:00 | 73p 71:45–73:00
-
-Tổng kết bảng so sánh bốn mô hình, dẫn dắt Câu hỏi 3 và mời cả lớp cùng đặt câu hỏi thảo luận chung cho Tống Phúc Thiện và Phan Ngọc Thức.
--->

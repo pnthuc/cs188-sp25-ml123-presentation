@@ -207,6 +207,100 @@ code, pre, .font-mono {
   font-size: 12.5px;
 }
 
+.pdf-img {
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.img-caption {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 4px;
+}
+
+.email-box {
+  background: var(--paper);
+  border: 1px solid var(--rule-faint);
+  padding: 8px 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.badge-spam {
+  color: var(--vermilion);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.badge-ham {
+  color: var(--cobalt);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.ball-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+
+.ball-r,
+.ball-b {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1.5px solid var(--ink);
+}
+
+.ball-r {
+  background: #f4a49c;
+  color: var(--ink);
+}
+
+.ball-b {
+  background: #9ecbff;
+  color: var(--ink);
+}
+
+.compact-table th,
+.compact-table td {
+  padding: 3.5px 6px !important;
+  font-size: 12.5px !important;
+}
+
+.data-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.data-block {
+  padding: 10px 12px;
+  border: 1px solid var(--ink);
+  font-size: 12.5px;
+  text-align: center;
+}
+
 #slidev-goto-dialog.-top-20 {
   display: none !important;
   pointer-events: none !important;
