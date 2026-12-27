@@ -1186,7 +1186,7 @@ class: lecture v5
 
 # Gradient Ascent trên sáu email
 
-## Gradient $\nabla\ell=\left(\frac{\partial\ell}{\partial w},\,\frac{\partial\ell}{\partial b}\right)$ chỉ hướng tăng nhanh nhất cho cả $w$ và $b$.
+## Gradient $\nabla\ell=\left(\frac{\partial\ell}{\partial w},\,\frac{\partial\ell}{\partial b}\right)$ chỉ hướng tăng nhanh nhất. Giả sử $\alpha=1$.
 
 <GradientWalk>
 
