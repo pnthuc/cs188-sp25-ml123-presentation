@@ -1697,7 +1697,7 @@ $$h=Ax+c \qquad z=v^\top h+b$$
 
 $$z=v^\top(Ax+c)+b=\underbrace{(v^\top A)}_{\text{trọng số mới}}x+\underbrace{(v^\top c+b)}_{\text{độ lệch mới}}$$
 
-Vẫn chỉ có một phép biến đổi affine trước sigmoid. Biên $z=0$ vẫn không thể tách XOR.
+Khi $g(t)=t$, ta gộp được hai tầng thành một. Điểm số vẫn có dạng $z=w_1x_1+w_2x_2+b$ như trong hồi quy Logistic. Vì vậy, ranh giới $z=0$ vẫn là đường thẳng, không thể tách nhóm đèn sáng khỏi nhóm đèn tắt.
 
 </v-click>
 
@@ -1728,7 +1728,7 @@ Một nơ-ron có thể kiểm tra $x_1>x_2$. Nơ-ron kia kiểm tra $x_2>x_1$. 
 <!--
 Thức · CS188 L22
 
-Đáp án là ReLU. ReLU tuyến tính từng đoạn nhưng không affine trên toàn miền. Ở 0 nó không khả vi, thư viện có thể quy ước đạo hàm bằng 0. Giữ Tanh để chuẩn bị cho demo huấn luyện, phân biệt sigmoid ở đầu ra với phi tuyến ở tầng ẩn.
+Đáp án là ReLU. Đồ thị ReLU gấp khúc tại 0 nên không thể biểu diễn bằng một đường thẳng duy nhất. Ở 0 nó không khả vi, thư viện có thể quy ước đạo hàm bằng 0. Giữ Tanh để chuẩn bị cho demo huấn luyện, phân biệt sigmoid ở đầu ra với phi tuyến ở tầng ẩn.
 -->
 
 ---
