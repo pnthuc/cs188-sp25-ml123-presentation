@@ -1140,16 +1140,18 @@ class: lecture v5
 
 # Thử ba tốc độ học trên cùng ba email
 
-## Hai spam, một thư thường. Chấm cam bắt đầu tại $b=0$. Hãy thử $\alpha=1$ rồi $\alpha=4$.
+## Hai thư rác, một thư thường. Từ $b=0$, tăng $\alpha$ có giúp ta đến đỉnh nhanh hơn?
 
 <AscentLab />
 
-$\alpha$ quá nhỏ ($0{,}1$): tiến chậm · $\alpha$ vừa ($1$): tiến êm tới đỉnh · $\alpha$ quá lớn ($4$): vượt đỉnh, dao động (có thể phân kỳ).
+**Hàm lõm (concave)** → Đoạn thẳng nối hai điểm bất kỳ trên đồ thị luôn nằm dưới hoặc trùng với đồ thị.
 
 <!--
 Thức · CS188 L22
 
 So sánh bước ngắn và bước vượt đỉnh. Log-likelihood Logistic chuẩn là hàm lõm theo tham số nên cực đại địa phương cũng là toàn cục. Điều đó không bảo đảm hội tụ với mọi α. Dữ liệu tách hẳn có thể không có nghiệm hữu hạn, đặc trưng trùng có thể khiến nghiệm không duy nhất. Với mạng nhiều tầng, mục tiêu thường không lõm.
+
+Nếu thầy hỏi vì sao mạng nơ-ron thường không có log-likelihood lõm, viết lên bảng một mạng với x = y = 1, một nút ReLU, trọng số đầu ra bằng 1 và các bias bằng 0. Chỉ thay đổi trọng số đầu vào w. Khi đó ℓ(w) = ln σ(ReLU(w)). Với w = −1, 0, 1, lần lượt được −0,693, −0,693, −0,313. Tại 0, đồ thị thấp hơn trung điểm dây cung (−0,503), vi phạm tính lõm. Đây là phản ví dụ cho tính lõm nói chung. Nếu giữ cố định tầng ẩn và chỉ học tầng Logistic cuối thì log-likelihood vẫn lõm theo tham số tầng cuối.
 
 Chọn 1, bấm một bước và đối chiếu −1,922. Bấm thêm vài lần. Chọn 4 để tự đặt lại rồi đi bốn bước, quan sát hai phía đỉnh. Chọn 0,1 để thấy đi chậm. Đỉnh thỏa p=2/3 nên b=ln 2. Đây là log-likelihood thật của ba thư. Khi có cả người gửi quen, ta cần học thêm w.
 
@@ -1799,6 +1801,28 @@ Thức · CS188 L22
 Bắt đầu từ mạng ReLU trong ví dụ tính gradient, trước khi cập nhật. Dự đoán sáng khi p ≥ 0,5. Đọc hai hàng (1,1) và (0,1) đang sai. Mỗi epoch lấy trung bình gradient của cả bốn mẫu. Quy ước đạo hàm ReLU tại 0 bằng 0.
 
 Bấm +1 epoch. Đặt lại rồi bấm +10. Số mẫu đúng vẫn là 2/4 nhưng điểm trung bình tăng từ −0,687 lên −0,587. Màu nền càng đậm thì p càng xa 0,5. Đặt lại rồi bấm +50 epoch. Mạng chuyển từ đúng 2/4 sang 4/4. Đặt lại để chạy từng bước. Điểm trung bình có thể tăng trước khi số mẫu đúng tăng. Kết quả phụ thuộc vào khởi tạo và tốc độ học.
+-->
+
+---
+class: lecture v5
+---
+
+# Cùng 8 nơ-ron ẩn, mạng nào học sát hơn?
+
+## Mỗi mạng có 25 tham số. Vẽ một nét hoặc chọn đường mẫu rồi bấm **So sánh**.
+
+<CurveLab duel />
+
+<!--
+Thức · CS188 L22
+
+Từ phân loại XOR, ta chuyển sang hồi quy. Mỗi mạng nhận x, dự đoán độ cao y bằng đầu ra tuyến tính và dùng Adam để giảm sai số bình phương trung bình trên nét vẽ.
+
+Cùng 8 nơ-ron ẩn và 25 tham số, các bạn đoán mạng nào sẽ học sát hơn? Mạng rộng có một tầng ẩn với 8 nơ-ron. Mạng sâu có 4 tầng ẩn, mỗi tầng 2 nơ-ron. Các vòng tròn x và ŷ biểu thị đầu vào và đầu ra. Chạm vào mạng để phóng to và xem 16 trọng số được làm tròn đến hai chữ số thập phân. Độ dày cạnh phản ánh trị tuyệt đối của trọng số. Khi dự đoán thay đổi mạnh, demo tự phát chậm. Khi dao động nhỏ dần, các epoch đi nhanh hơn. Tốc độ phát không thay đổi tốc độ học của Adam. Mỗi mạng có 16 trọng số và 9 độ lệch b. Có 8 độ lệch ở các nơ-ron ẩn và 1 ở đầu ra. Đầu vào x không có độ lệch.
+
+Chọn Chữ V và bấm So sánh. Tạm dừng, kéo x để xem các nơ-ron ReLU nào đang hoạt động ứng với điểm đó. Hai chấm màu trên đồ thị là dự đoán của hai mạng. Kéo x chỉ đổi điểm đang quan sát. Bấm Tiếp tục để trọng số thay đổi. Đổi sang Sóng sin hoặc tự vẽ để thử lại.
+
+Đối chiếu RMSE trên 129 điểm sau 1.200 epoch. Kết quả phụ thuộc vào khởi tạo và quá trình tối ưu. Khả năng biểu diễn một hàm và khả năng học được hàm đó là hai câu hỏi khác nhau.
 -->
 
 ---

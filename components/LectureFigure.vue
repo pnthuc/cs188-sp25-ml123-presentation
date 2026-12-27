@@ -115,9 +115,7 @@ const params=computed(()=>{
   </g>
   <g class="weights">
     <g v-for="([u,v,k,w,at],i) in params" :key="k" :transform="'translate('+u+' '+v+')'">
-      <rect v-if="i===1 || i===2" :x="step?-38:-16" y="-17" :width="step?76:32" height="22" rx="5" fill="white"/>
-      <text
-      :class="{hot:step===at && at>=11,changed:step===14 && i!==1 && i!==3}">{{k}}{{step?' = '+fmt(w):''}}</text>
+      <text :class="{diagonal:i===1 || i===2,hot:step===at && at>=11,changed:step===14 && i!==1 && i!==3}">{{k}}{{step?' = '+fmt(w):''}}</text>
     </g>
     <text v-for="y in [76,194]" :key="y" x="374" :y="y">{{step?'g = ReLU':'g'}}</text>
     <text x="722" y="136">σ</text>
@@ -147,6 +145,7 @@ const params=computed(()=>{
 .net .reverse {fill:#b4490b;stroke:#b4490b}
 .net :is(.focus,.output:not(.updated),.reverse) text {fill:white}
 .net .weights text {font-size:22px;font-weight:500;fill:#314d7b;stroke:none}
+.net .weights .diagonal {paint-order:stroke;stroke:white;stroke-width:10px;stroke-linejoin:round}
 .net .weights .hot {fill:#b4490b;font-weight:700}
 .net .weights .changed {fill:#087244;font-weight:700}
 @media screen and (prefers-reduced-motion:no-preference){
