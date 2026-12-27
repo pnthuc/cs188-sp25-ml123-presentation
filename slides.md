@@ -1814,7 +1814,11 @@ $$\frac{\partial s}{\partial a}
 \underbrace{g'(t)}_{\partial h/\partial t}\cdot
 \underbrace{x}_{\partial t/\partial a}$$
 
-Nếu $y=1$, $p=0{,}5$, $v=2$, $g'(t)=1$ và $x=1$ thì đạo hàm bằng $1$.
+**Ví dụ:** Đèn sáng ($y=1$), mạng dự đoán $p=0{,}5$. Giả sử $x=1$, $v=2$ và $t>0$ nên ReLU có $g'(t)=1$.
+
+$$\frac{\partial s}{\partial a}=(1-0{,}5)\times 2\times 1\times 1=1$$
+
+**Ý nghĩa:** Đạo hàm dương cho biết tăng nhẹ $a$ sẽ làm tăng xác suất dự đoán đèn sáng trên mẫu này.
 
 </v-click>
 
