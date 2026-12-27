@@ -1,17 +1,16 @@
 <script setup lang="ts">
 defineProps<{kind:string}>()
 const curves = [
- ['ReLU', 'max(0, t)', 'Không khả vi tại 0', (x:number)=>Math.max(0,x), 26],
- ['Tanh', '(eᵗ − e⁻ᵗ)/(eᵗ + e⁻ᵗ)', 'Giá trị trong (−1, 1)', Math.tanh, 58],
- ['Sigmoid', '1/(1 + e⁻ᵗ)', 'Giá trị trong (0, 1)', (x:number)=>1/(1+Math.exp(-x)), 95]
+ ['ReLU', 'Không khả vi tại 0', (x:number)=>Math.max(0,x), 26],
+ ['Tanh', 'Giá trị trong (−1, 1)', Math.tanh, 58],
+ ['Sigmoid', 'Giá trị trong (0, 1)', (x:number)=>1/(1+Math.exp(-x)), 95]
 ] as const
 const series=[[.65,.48,.35,.26,.18],[.67,.53,.44,.47,.52]]
 const Y=(loss:number)=>320-360*loss
 </script>
 <template>
-<svg v-if="kind==='activation'" viewBox="0 0 1032 244" role="img" aria-label="Ba hàm kích hoạt trên đoạn từ âm 4 đến 4">
- <g v-for="([name,formula,detail,f,k],j) in curves" :key="name" :transform="'translate('+(172+344*j)+' 0)'">
-  <text y="23" text-anchor="middle" fill="#2226a3">{{name}} · {{formula}}</text>
+<svg v-if="kind==='activation'" viewBox="0 31 1032 213" role="img" aria-label="Ba hàm kích hoạt trên đoạn từ âm 4 đến 4">
+ <g v-for="([name,detail,f,k],j) in curves" :key="name" :transform="'translate('+(172+344*j)+' 0)'">
   <g :transform="'translate(0 '+[150,119,160][j]+')'">
    <path d="M-136 0H136" class="axis"/>
    <path :d="'M0 '+(-k- (j===0?82:13))+'V'+(j===1?70:30)" class="axis"/>

@@ -1402,14 +1402,16 @@ class: lecture v5
 
 ## Tầng ẩn biến hai đầu vào $x_1,x_2$ thành hai đặc trưng mới $h_1,h_2$.
 
+<div class="network-zoom" style="width:100%">
 <LectureFigure kind="network" />
+</div>
 
-$$h_j=g(a_{j1}x_1+a_{j2}x_2+c_j)
+$$t_j=a_{j1}x_1+a_{j2}x_2+c_j\quad h_j=g(t_j)
 \qquad z=v_1h_1+v_2h_2+b \qquad p=\sigma(z)$$
 
-Ở nơ-ron ẩn $j$, $a_{j1},a_{j2}$ là trọng số đầu vào, $c_j$ là độ lệch và $g$ là hàm kích hoạt. Tầng ra dùng trọng số $v_1,v_2$ và độ lệch $b$.
+Mỗi nơ-ron ẩn biến điểm $t_j$ thành đặc trưng $h_j$ qua hàm kích hoạt $g$.
 
-### Nếu chỉ cộng các đầu vào có trọng số với độ lệch (phép affine), mạng có mạnh hơn?
+### Ta có thể chọn những hàm nào cho $g$?
 
 <!--
 Thức · CS188 L22
@@ -1418,7 +1420,41 @@ Thức · CS188 L22
 
 Chỉ vào hai nút mới. Chỉ số j là 1 hoặc 2. Một tầng ẩn và một tầng đầu ra có tham số, đầu vào không tính vào hai tầng đó. Có thể xếp thêm tầng ẩn. Cả a, c, v, b đều được học. Đặc trưng cũ là hai công tắc, đặc trưng mới do từng nơ-ron tạo ra.
 
-Nếu g trả lại nguyên giá trị đầu vào thì sao?
+Chỉ vào g giữa t₁ và h₁. Với cùng một điểm đầu vào, các hàm kích hoạt khác nhau sẽ cho kết quả gì?
+-->
+
+---
+class: lecture v5
+---
+
+# Hàm kích hoạt thay đổi điều gì?
+
+## Cùng nhận điểm $t$ từ tổng có trọng số cộng độ lệch, mỗi hàm biến đổi $t$ ra sao?
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center;color:#2226a3">
+
+$\operatorname{ReLU}(t)=\max(0,t)$
+
+$\operatorname{Tanh}(t)=\dfrac{e^t-e^{-t}}{e^t+e^{-t}}$
+
+$\operatorname{Sigmoid}(t)=\dfrac{1}{1+e^{-t}}$
+
+</div>
+
+<LearningPlots kind="activation" />
+
+Với $t=-1$, ReLU trả về $0$, Tanh cho giá trị âm, còn Sigmoid cho giá trị dương.
+
+### Nếu bỏ qua hàm kích hoạt, tức là lấy $h_j=t_j$, mạng có giải được XOR không?
+
+<!--
+Thức · CS188 L22
+
+Quay lại hⱼ = g(tⱼ). Chọn cùng điểm −1 trên ba trục ngang rồi đọc đầu ra. ReLU giữ phần dương và đưa phần âm về 0. Tanh giữ dấu, còn sigmoid đưa giá trị vào khoảng (0, 1).
+
+Tanh và sigmoid khả vi tại mọi điểm hữu hạn. ReLU gấp khúc ở 0 nên không có đạo hàm thông thường tại đó. Khi huấn luyện, thư viện có thể quy ước dùng 0.
+
+Ta vẫn giữ sigmoid ở đầu ra. Điều gì xảy ra nếu tầng ẩn chuyển thẳng t sang h?
 -->
 
 ---
@@ -1429,7 +1465,7 @@ class: lecture v5
 
 ## Thử bỏ tính phi tuyến ở tầng ẩn bằng cách đặt $g(t)=t$.
 
-Phép affine gồm phần tuyến tính và độ lệch. Ma trận $A$ chứa trọng số của hai nơ-ron ẩn, vector $c$ chứa hai độ lệch. Các vector $x,h,v,c$ đều có hai phần tử.
+Ma trận $A$ chứa trọng số của hai nơ-ron ẩn, vector $c$ chứa hai độ lệch. Các vector $x,h,v,c$ đều có hai phần tử.
 
 $$h=Ax+c \qquad z=v^\top h+b$$
 
@@ -1437,9 +1473,9 @@ $$h=Ax+c \qquad z=v^\top h+b$$
 
 ### Thế đặc trưng ẩn vào công thức tính điểm
 
-$$z=v^\top(Ax+c)+b=\underbrace{(v^\top A)}_{w_{\rm eff}^\top}x+\underbrace{(v^\top c+b)}_{b_{\rm eff}}=w_{\rm eff}^\top x+b_{\rm eff}$$
+$$z=v^\top(Ax+c)+b=\underbrace{(v^\top A)}_{\text{trọng số mới}}x+\underbrace{(v^\top c+b)}_{\text{độ lệch mới}}=\boxed{w^\top x+b'}$$
 
-Nhiều phép affine liên tiếp vẫn gộp được thành một phép affine. Ta chỉ đổi trọng số và độ lệch, nên vẫn chưa tách được XOR.
+Khi $g(t)=t$, ta gộp được hai tầng thành một. Điểm số vẫn có dạng như trong hồi quy Logistic. Một đường thẳng vẫn không thể tách nhóm đèn sáng khỏi nhóm đèn tắt.
 
 ### Để tạo ranh giới phi tuyến, ta cần hàm kích hoạt phi tuyến ở tầng ẩn.
 
@@ -1452,44 +1488,20 @@ Kiểm tra trường hợp vừa nêu. Ma trận A cỡ 2 × 2, v chuyển vị 
 
 Ký hiệu ⊤ là chuyển vị. A có hai hàng và hai cột, mỗi hàng tương ứng một nơ-ron ẩn. Nêu trường hợp trọng số mới bằng 0 thì quyết định là hằng. Không cần chứng minh bằng quy nạp cho nhiều tầng.
 
-Tìm hàm g không thể gộp theo cách này.
+Thử dùng ReLU để mỗi nơ-ron nhận ra một trong hai trường hợp đèn sáng.
 -->
 
 ---
 class: lecture v5
 ---
 
-# Hàm kích hoạt thay đổi điều gì?
+# Tầng ẩn phi tuyến giúp giải XOR như thế nào?
 
-## Cùng nhận điểm $t$ từ tổng có trọng số cộng độ lệch, mỗi hàm biến đổi $t$ ra sao?
+## Không có đường thẳng nào tách được hai lớp trong mặt phẳng $(x_1,x_2)$.
 
-<LearningPlots kind="activation" />
+Chọn $t_1=x_1-x_2$ và $t_2=x_2-x_1$. Mỗi hiệu chỉ dương khi riêng công tắc tương ứng bật.
 
-### Với XOR, ta cần nhận ra hai cách để đèn sáng.
-
-Chỉ công tắc 1 bật thì $x_1-x_2=1$. Chỉ công tắc 2 bật thì $x_2-x_1=1$. Khi hai công tắc cùng trạng thái, cả hai hiệu đều bằng 0.
-
-**Thử dùng ReLU** để chỉ giữ phần dương của từng hiệu. Mỗi nơ-ron sẽ nhận ra một trường hợp đèn sáng.
-
-<!--
-Thức · CS188 L22
-
-So sánh ba đường cong sau khi đã thấy giới hạn của phép affine. Tanh và sigmoid khả vi tại mọi điểm hữu hạn. Trừ hai hiệu thay vì cộng vẫn chỉ cho 2(x₁−x₂), hai mẫu sáng ở hai phía của 0. Một ngưỡng không chọn được cả hai.
-
-Nhắc lại 1 là bật, 0 là tắt. Nếu cả hai cùng bật hoặc cùng tắt thì hai hiệu đều bằng 0. Với (1,0), hai hiệu là 1 và −1. Ta muốn nơ-ron thứ nhất trả về 1 và nơ-ron thứ hai trả về 0 để hai hiệu không triệt tiêu nhau khi cộng. Đáp án là ReLU. Đồ thị ReLU gấp khúc tại 0 nên không thể biểu diễn bằng một đường thẳng duy nhất. Ở 0 nó không khả vi, thư viện có thể quy ước đạo hàm bằng 0. Giữ Tanh để chuẩn bị cho demo huấn luyện, phân biệt sigmoid ở đầu ra với phi tuyến ở tầng ẩn.
-
-Xem tọa độ sau khi lấy phần dương.
--->
-
----
-class: lecture v5
----
-
-# Một mạng có thể giải XOR
-
-## Tự chọn trọng số để tạo hai đặc trưng cho hai trường hợp đèn sáng.
-
-$$h_1=\operatorname{ReLU}(x_1-x_2)\qquad h_2=\operatorname{ReLU}(x_2-x_1)\qquad z=h_1+h_2-0{,}5$$
+$$h_1=\operatorname{ReLU}(t_1)\qquad h_2=\operatorname{ReLU}(t_2)\qquad z=h_1+h_2-0{,}5$$
 
 <div class="xor-map">
 <LectureFigure kind="xor" />
@@ -1507,12 +1519,16 @@ $$h_1=\operatorname{ReLU}(x_1-x_2)\qquad h_2=\operatorname{ReLU}(x_2-x_1)\qquad 
 </div>
 </div>
 
-Hai mẫu **đèn tắt** trùng ở gốc. Hai mẫu **đèn sáng** nằm phía trên đường $h_1+h_2=0{,}5$.
+Sau ReLU, $h_1+h_2$ bằng **0 khi đèn tắt** và **1 khi đèn sáng**. Ngưỡng $0{,}5$ tách được hai lớp.
 
-### Ta đã tự chọn được trọng số. Mạng có thể tự tìm một bộ phù hợp từ dữ liệu không?
+### Nếu chưa biết phải chọn trọng số nào, làm sao để mạng tự học từ bốn mẫu này?
 
 <!--
 Thức · CS188 L22
+
+Ở slide trước, khi bỏ hàm kích hoạt, hai tầng gộp lại vẫn cho cùng dạng điểm số. Bây giờ chỉ vào hai đồ thị. Tầng ra vẫn dùng một đường thẳng, nhưng tầng ẩn đã thay đổi tọa độ của các mẫu. ReLU chỉ là một cách dựng ví dụ với bộ trọng số cụ thể.
+
+Với (1,0), hai hiệu là 1 và −1. ReLU giữ 1 và đưa −1 về 0. Với (0,1), hai nơ-ron đổi vai. Nếu trừ hai hiệu trực tiếp, hai mẫu sáng nằm ở hai phía của 0 nên một ngưỡng duy nhất không chọn được cả hai.
 
 Chứng minh tồn tại một nghiệm bằng hai hiệu vừa dựng. Hai hàng trọng số là (1,−1) và (−1,1), hai độ lệch ẩn bằng 0. Tổng hai ReLU là trị tuyệt đối của hiệu, trừ 0,5 rồi áp sigmoid. Xác suất trên bảng đã làm tròn.
 
@@ -1523,64 +1539,238 @@ Bỏ bộ tham số tự chọn và thử huấn luyện.
 
 ---
 class: lecture v5
+transition: network-grow | network-shrink
 ---
 
-# Làm thế nào để mạng tự học trọng số?
+# Mạng học trọng số và độ lệch như thế nào?
 
-## Khởi tạo mạng 2–2–1 rồi cho mạng dự đoán trên bốn mẫu XOR có nhãn.
+## Stochastic Gradient Ascent — chọn ngẫu nhiên **một mẫu** XOR mỗi lần cập nhật.
 
+<div class="network-zoom">
 <LectureFigure kind="network" />
+</div>
 
-Gọi $\theta$ là 9 tham số gồm 4 trọng số và 2 độ lệch ở tầng ẩn, 2 trọng số và 1 độ lệch ở tầng ra. Với $q_i$ là xác suất của nhãn thật, ta dùng Gradient Ascent để tăng log-likelihood trung bình.
+### Ta muốn tối đa hóa $s=\ln q$, với $q$ là xác suất mạng gán cho nhãn đúng.
 
-$$\bar\ell(\theta)=\frac14\sum_{i=1}^{4}\ln q_i \qquad \theta_{\text{mới}}=\theta+\alpha\nabla_\theta\bar\ell(\theta)$$
+$$\theta=\big(\underbrace{a_{11},a_{12},a_{21},a_{22},c_1,c_2}_{\text{Tầng ẩn}},\quad\underbrace{v_1,v_2,b}_{\text{Tầng ra}}\big)^{\top}$$
 
-### Trọng số tầng ẩn ảnh hưởng gián tiếp đến dự đoán. Ta tính đạo hàm thế nào?
+$$\nabla_\theta s=\left(\frac{\partial s}{\partial a_{11}},\,\frac{\partial s}{\partial a_{12}},\,\frac{\partial s}{\partial a_{21}},\,\frac{\partial s}{\partial a_{22}},\,\frac{\partial s}{\partial c_1},\,\frac{\partial s}{\partial c_2},\,\frac{\partial s}{\partial v_1},\,\frac{\partial s}{\partial v_2},\,\frac{\partial s}{\partial b}\right)^\top$$
+
+$$\theta_{\text{mới}}=\theta+\alpha\,\nabla_\theta s\qquad(\alpha\text{ là tốc độ học})$$
 
 <!--
 Thức · CS188 L22
 
-Chuyển từ dựng tay sang học. Đếm sáu tham số ẩn và ba tham số đầu ra. Khởi tạo từng tham số rồi tính trung bình log xác suất trên bốn mẫu trước khi cập nhật đồng thời.
+Trước đó ta biết đáp án XOR nên có thể tự chọn trọng số. Bây giờ ta khởi tạo mạng rồi học từ bốn mẫu có nhãn. Đọc θ theo thứ tự trên hình. Dấu chuyển vị biến hàng 9 tham số thành một vectơ cột.
 
-Nhắc lại rằng Gradient Ascent đi cùng chiều gradient và α là tốc độ học. Nhắc q bằng p nếu y=1 và 1−p nếu y=0. Mục tiêu vẫn là mục tiêu Logistic, nhưng p phụ thuộc vào nhiều tham số hơn. Tối ưu mạng thường không lồi. Ta sẽ xét một đường truyền trước khi chạy cả mạng.
+Xét một mẫu trước. Nếu đèn sáng thì q = p, nếu đèn tắt thì q = 1 − p. Vì ln là hàm tăng, tăng s cũng làm tăng q. Gradient gồm 9 đạo hàm riêng theo đúng thứ tự trong θ. α là tốc độ học. Ta dùng dấu cộng vì muốn tăng s.
 
-Theo dấu một trọng số từ tầng ẩn đến mục tiêu.
+Slide sau minh họa một bước Gradient Ascent trên một mẫu. Nếu dùng cả bốn mẫu cùng lúc, ta lấy trung bình bốn gradient trước khi cập nhật.
+-->
+
+---
+class: lecture v5
+clicks: 13
+---
+
+# Làm sao tính gradient của trọng số tầng ẩn?
+
+<div class="network-zoom enlarged">
+<LectureFigure kind="network" show-target :step="$clicks" />
+</div>
+
+<div v-if="$clicks===1">
+
+### Giả sử chỉ công tắc thứ nhất bật và mạng có 9 tham số như trên hình.
+
+$$x_1=1,\qquad x_2=0,\qquad y=1\quad\text{(đèn sáng)}$$
+
+</div>
+<div v-else-if="$clicks===2">
+
+### Tính điểm của từng nơ-ron ẩn với các trọng số và độ lệch trên hình.
+
+$$t_1=a_{11}x_1+a_{12}x_2+c_1=1\qquad t_2=a_{21}x_1+a_{22}x_2+c_2=0{,}5$$
+
+</div>
+<div v-else-if="$clicks===3">
+
+### Chọn $g(t)=\operatorname{ReLU}(t)=\max(0,t)$. Cả hai điểm đều dương.
+
+$$h_1=g(t_1)=1\qquad h_2=g(t_2)=0{,}5$$
+
+</div>
+<div v-else-if="$clicks===4">
+
+### Hai nơ-ron ẩn cùng đóng góp vào điểm đầu ra.
+
+$$z=v_1h_1+v_2h_2+b=2\times1+2\times0{,}5-3=0$$
+
+</div>
+<div v-else-if="$clicks===5">
+
+### Sigmoid cho xác suất đèn sáng. Với nhãn thật $y=1$, ta có $q=p$.
+
+$$p=\sigma(0)=0{,}5\qquad s=\ln q=\ln(0{,}5)\approx-0{,}6931$$
+
+</div>
+<div v-else-if="$clicks>=6" :key="$clicks" class="reverse-math">
+<div v-if="$clicks===6">
+
+### 1. Từ $s$ về $p$
+
+$$y=1\quad\Rightarrow\quad q=p\quad\Rightarrow\quad s=\ln p$$
+
+$$\frac{\partial s}{\partial p}=\frac{1}{p}=\frac{1}{0{,}5}=2$$
+
+</div>
+<div v-else-if="$clicks===7">
+
+### 2. Từ $p$ về $z$
+
+$$p=\sigma(z)=\frac{1}{1+e^{-z}}$$
+
+$$\frac{\partial p}{\partial z}=p(1-p)=0{,}25\qquad\Rightarrow\qquad
+\frac{\partial s}{\partial z}=\frac{\partial s}{\partial p}\cdot\frac{\partial p}{\partial z}=2\times0{,}25=0{,}5$$
+
+</div>
+<div v-else-if="$clicks===8">
+
+### 3. Từ $z$ về $h_1$
+
+$$z=v_1h_1+v_2h_2+b$$
+
+$$\frac{\partial z}{\partial h_1}=v_1=2\qquad\Rightarrow\qquad
+\frac{\partial s}{\partial h_1}=\frac{\partial s}{\partial z}\cdot v_1=0{,}5\times 2=1$$
+
+</div>
+<div v-else-if="$clicks===9">
+
+### 4. Từ $h_1$ về $t_1$
+
+$$h_1=\operatorname{ReLU}(t_1)=\max(0,t_1),\qquad t_1=1>0$$
+
+$$\frac{\partial h_1}{\partial t_1}=g'(t_1)=1\qquad\Rightarrow\qquad
+\frac{\partial s}{\partial t_1}=\frac{\partial s}{\partial h_1}\cdot g'(t_1)=1\times1=1$$
+
+</div>
+<div v-else-if="$clicks===10">
+
+### 5. Từ $t_1$ về $a_{11}$
+
+$$t_1=a_{11}x_1+a_{12}x_2+c_1$$
+
+$$\frac{\partial t_1}{\partial a_{11}}=x_1=1\qquad\Rightarrow\qquad
+\frac{\partial s}{\partial a_{11}}=\frac{\partial s}{\partial t_1}\cdot x_1=1\times1=1$$
+
+</div>
+<div v-else-if="$clicks===11">
+
+### Tính tương tự cho nhánh dưới với $a_{21}$
+
+$$t_2=a_{21}x_1+a_{22}x_2+c_2,\qquad h_2=\operatorname{ReLU}(t_2)$$
+
+$$\frac{\partial s}{\partial t_2}=\frac{\partial s}{\partial z}\cdot v_2\cdot g'(t_2)=1\qquad\Rightarrow\qquad\frac{\partial s}{\partial a_{21}}=\frac{\partial s}{\partial t_2}\cdot x_1=1\times1=1$$
+
+</div>
+<div v-else-if="$clicks===12">
+
+### Gradient của 9 tham số
+
+$$\nabla_\theta s=\left(\frac{\partial s}{\partial a_{11}},\,\frac{\partial s}{\partial a_{12}},\,\frac{\partial s}{\partial a_{21}},\,\frac{\partial s}{\partial a_{22}},\,\frac{\partial s}{\partial c_1},\,\frac{\partial s}{\partial c_2},\,\frac{\partial s}{\partial v_1},\,\frac{\partial s}{\partial v_2},\,\frac{\partial s}{\partial b}\right)^\top$$
+
+$$\nabla_\theta s=\left(1,\;0,\;1,\;0,\;1,\;1,\;0{,}5,\;0{,}25,\;0{,}5\right)^\top$$
+
+</div>
+<div v-else>
+
+### Cập nhật đồng thời 9 tham số
+
+$$\theta_{\text{mới}}=\theta+\alpha\nabla_\theta s\qquad(\alpha=0{,}1)$$
+
+$$\theta_{\text{mới}}=(1;-1;0{,}5;1;0;0;2;2;-3)^\top+0{,}1\cdot(1;0;1;0;1;1;0{,}5;0{,}25;0{,}5)^\top$$
+
+$$\theta_{\text{mới}}=(1{,}1;-1;0{,}6;1;0{,}1;0{,}1;2{,}05;2{,}025;-2{,}95)^\top$$
+
+Tính lại trên cùng mẫu, $p$ tăng từ $0{,}5$ lên $0{,}7166$ và $s$ tăng từ $-0{,}6931$ lên $-0{,}3333$.
+
+</div>
+</div>
+
+<style scoped>
+.reverse-math h3 {color:#ac4000}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .reverse-math {animation:show-derivative .22s .5s backwards}
+  @keyframes show-derivative {from {opacity:0} to {opacity:1}}
+}
+</style>
+
+<!--
+Thức · CS188 L22
+
+Giữ nguyên mạng vừa giới thiệu. Chỉ vào a₁₁ trên cạnh ngang phía trên. Cố định đầu vào và các tham số còn lại. Nhánh h₂ vẫn góp vào z nhưng không phụ thuộc vào a₁₁.
+
+Bấm → lần lượt để hiện đầu vào, điểm tầng ẩn, ReLU, điểm đầu ra, xác suất. Sau đó bấm thêm năm lần. Mỗi lần đi ngược một cạnh màu cam và nhân thêm một đạo hàm cục bộ theo quy tắc dây chuyền. Đây là tham số minh họa cho một mẫu. Với y = 1, q = p nên đạo hàm log p theo z là 1 − p. Với y = 0, q = 1 − p nên đạo hàm là −p. Cả hai đều bằng y − p.
+
+Ví dụ x₁ = 1, x₂ = 0, y = 1, hai ReLU cho h₁ = 1 và h₂ = 0,5. Chọn v₁ = v₂ = 2 và b = −3 thì z = 0, p = 0,5. Đạo hàm theo a₁₁ bằng (1 − 0,5) × 2 × 1 × 1 = 1. Tăng nhẹ a₁₁ làm tăng log xác suất của nhãn thật trên mẫu này.
+
+Dừng ở đạo hàm của t₁ theo a₁₁ rồi bấm tiếp để ghép tích. Sau đó chuyển sang a₂₁ của nhánh dưới. Các độ lệch có đạo hàm cục bộ bằng 1. Dùng toàn bộ giá trị cũ để tính gradient trước khi cập nhật. Đây là một bước trên một mẫu, chưa phải kết quả của cả bốn mẫu XOR.
+
+Nếu dùng cả bốn mẫu để cập nhật một lần thì sao?
 -->
 
 ---
 class: lecture v5
 ---
 
-# Làm sao tính gradient của trọng số tầng ẩn?
+# Nếu đưa cả bốn mẫu XOR vào cùng lúc thì sao?
 
-## Tính xuôi trên một mẫu để thấy trọng số $a$ ảnh hưởng đến dự đoán qua đâu.
+## Batch Gradient Ascent — dùng **cả bốn mẫu** XOR cho mỗi lần cập nhật.
 
-$$a\longrightarrow t=ax+c\longrightarrow h=g(t)\longrightarrow z=vh+b\longrightarrow p=\sigma(z)\longrightarrow s=\ln q$$
+Với mẫu thứ $i$, gọi $q_i$ là xác suất mạng gán cho nhãn đúng và đặt $s_i=\ln q_i$.
 
-Giữ các nhánh khác cố định, gộp phần đóng góp của chúng vào $c,b$. Với nhãn thật $y=1$ thì $q=p$, còn $y=0$ thì $q=1-p$.
+$$\bar{s}=\frac{s_1+s_2+s_3+s_4}{4}$$
 
-<v-click>
+### 1. Tính gradient của từng mẫu với cùng một bộ tham số $\theta$.
 
-### Tính ngược từ $s$ về $a$ bằng quy tắc dây chuyền (Chain Rule)
+$$\nabla_\theta s_1,\qquad \nabla_\theta s_2,\qquad \nabla_\theta s_3,\qquad \nabla_\theta s_4$$
 
-$$\frac{\partial s}{\partial a}=\underbrace{\frac{\partial s}{\partial z}}_{y-p}\cdot\underbrace{\frac{\partial z}{\partial h}}_{v}\cdot\underbrace{\frac{\partial h}{\partial t}}_{g'(t)}\cdot\underbrace{\frac{\partial t}{\partial a}}_{x}=(y-p)\,v\,g'(t)\,x$$
+### 2. Lấy trung bình bốn gradient.
 
-Đạo hàm theo $z$ gộp cả sigmoid và log xác suất. Với đèn sáng $(y=1)$, $p=0{,}5$, $v=2$, ReLU tại $t>0$ và $x=1$, ta được $(1-0{,}5)\times2\times1\times1=1$.
+$$\nabla_\theta \bar{s}=\frac{\nabla_\theta s_1+\nabla_\theta s_2+\nabla_\theta s_3+\nabla_\theta s_4}{4}$$
 
-**Đạo hàm dương** nên tăng nhẹ $a$ và giữ nguyên các tham số khác sẽ làm tăng $s$ trên mẫu này.
+### 3. Cập nhật cả 9 tham số một lần với tốc độ học $\alpha$.
 
-### Nếu có cả triệu tham số, ta phải viết riêng từng đạo hàm sao?
+$$\theta_{\text{mới}}=\theta+\alpha\,\nabla_\theta \bar{s}$$
 
-</v-click>
+Ta lấy trung bình để độ lớn của bước cập nhật không phụ thuộc trực tiếp vào số mẫu.
 
 <!--
 Thức · CS188 L22
 
-Tính một thành phần gradient của bước trước. a là trọng số của đầu vào x. Khi y=1, s=ln p nên ds/dz=p′/p=1−p. Khi y=0, s=ln(1−p) nên ds/dz=−p′/(1−p)=−p. Cả hai viết gọn là y−p vì p′=p(1−p). Đọc hàng trên từ trái sang phải, hàng dưới lần ngược từ s. Kết quả 1 là độ dốc trên một mẫu, chưa phải mức tăng của cả tập.
+Ở slide trước, ta tính một vector gồm 9 đạo hàm cho một mẫu. Ở đây ta tính bốn vector như vậy, giữ nguyên trọng số và độ lệch cho đến khi tính xong cả bốn mẫu. Chẳng hạn, lấy trung bình bốn đạo hàm theo a₁₁ để được phần tử đầu tiên của gradient trung bình. Làm tương tự với tám phần tử còn lại. Mục tiêu là tối đa hóa trung bình log xác suất của nhãn đúng trên toàn bộ tập XOR.
+-->
 
-Lấy t=1, ReLU, v=2, b=−2 để mọi số nhất quán.
+---
+class: lecture v5
+---
 
-Làm thế nào dùng chung những phép tính này cho mọi tham số?
+# Minh họa cách mạng ReLU học XOR
+
+## Mỗi epoch dùng cả bốn mẫu XOR để cập nhật 9 tham số với $\alpha=0{,}1$.
+
+<XorLab />
+
+Nhãn thật: <i class="off">■ Tắt</i>　<i class="on">● Sáng</i>　 Nền mỗi ô dựa trên $p$ tại tâm ô: <i class="on">xanh</i> nếu $p\ge 0{,}5$, <i class="off">cam</i> nếu $p<0{,}5$.
+
+Màu càng đậm, $p$ càng xa $0{,}5$ và mạng càng tự tin vào dự đoán của mình.
+
+<!--
+Thức · CS188 L22
+
+Bắt đầu từ mạng ReLU trong ví dụ tính gradient, trước khi cập nhật. Dự đoán sáng khi p ≥ 0,5. Đọc hai hàng (1,1) và (0,1) đang sai. Mỗi epoch lấy trung bình gradient của cả bốn mẫu. Quy ước đạo hàm ReLU tại 0 bằng 0.
+
+Bấm +50 epoch từ trạng thái ban đầu. Mạng chuyển từ đúng 2/4 sang 4/4. Đặt lại để chạy từng bước. Điểm trung bình có thể tăng trước khi số mẫu đúng tăng. Kết quả phụ thuộc vào khởi tạo và tốc độ học.
 -->
 
 ---
@@ -1589,18 +1779,18 @@ class: lecture v5
 
 # Một vòng huấn luyện mạng nơ-ron
 
-## Lan truyền ngược dùng lại các kết quả trung gian để tính gradient cho cả mạng.
+## Mỗi vòng huấn luyện gồm ba bước.
 
 <div class="cycle-v5">
-<div><strong>1. Tính xuôi</strong><br>Tính và lưu đặc trưng ẩn, xác suất dự đoán và giá trị hàm mục tiêu.</div>
-<div><strong>2. Lan truyền ngược</strong><br>Nhân các đạo hàm cục bộ dọc từng đường. Cộng đóng góp từ các nhánh để có gradient.</div>
-<div><strong>3. Cập nhật tham số</strong><br>Gradient Ascent dùng gradient vừa tính để cập nhật đồng thời trọng số và độ lệch.</div>
+<div><strong>1. Tính xuôi</strong><br>Tính xác suất dự đoán và lưu các kết quả trung gian.</div>
+<div><strong>2. Lan truyền ngược</strong><br>Dùng quy tắc dây chuyền để tính gradient từ các kết quả đã lưu.</div>
+<div><strong>3. Cập nhật tham số</strong><br>Dùng gradient để điều chỉnh trọng số và độ lệch.</div>
 </div>
 <svg viewBox="0 0 1032 61" aria-label="Lặp lại từ bước 1 với tham số mới"><path d="M877 3V38H155V5m-9 11 9-11 9 11" fill="none" stroke="#2235af" stroke-width="3"/><rect x="345" y="18" width="342" height="40" fill="white"/><text x="516" y="45" text-anchor="middle" fill="#2235af">Tính lại với tham số mới</text></svg>
 
-**Backpropagation** là thuật toán áp dụng quy tắc dây chuyền ở bước 2. Thư viện như PyTorch có thể tự động tính các đạo hàm này từ chương trình tính xuôi (Automatic Differentiation).
+### Với mạng XOR, ta vừa tính gradient của 9 tham số bằng tay. Nhưng nếu mạng có hàng triệu tham số thì sao?
 
-### Bây giờ chúng ta đã có đầy đủ quy trình để mạng tự học. Hãy quay lại bài toán XOR và kiểm tra xem điều đó có thực sự hoạt động không.
+Trong thực tế, ta chỉ cần xây dựng mạng và hàm mục tiêu. Các thư viện như **PyTorch** sẽ tự động tính gradient cho toàn bộ tham số thông qua **Automatic Differentiation**.
 
 <!--
 Thức · CS188 L22
@@ -1609,74 +1799,7 @@ Từ một đường sang cả mạng. Ví dụ đạo hàm theo điểm đầu 
 
 Nếu chỉ chạy lan truyền ngược, tham số đã đổi chưa? Chưa. Bước này tính gradient, còn thuật toán tối ưu mới dùng gradient để cập nhật. Xem Berkeley L22, trang 33–34.
 
-Đã có vòng lặp, hãy chạy nó trên bốn mẫu XOR.
--->
-
----
-class: lecture v5
----
-
-# Neural Network có thể tự học XOR không?
-
-## Lần này, ta để mạng tự tìm trọng số bằng lan truyền ngược và Gradient Ascent.
-
-Để kiểm tra vai trò của tính phi tuyến, ta chỉ thay hàm kích hoạt ở tầng ẩn.
-
-<div class="pair-v5">
-<div>
-
-### Mạng A · Identity
-
-$$x\longrightarrow \boxed{g(t)=t}\longrightarrow \sigma(z)$$
-
-</div>
-<div>
-
-### Mạng B · Tanh
-
-$$x\longrightarrow \boxed{g(t)=\tanh(t)}\longrightarrow \sigma(z)$$
-
-</div>
-</div>
-
-Cả hai mạng 2–2–1 dùng cùng 9 giá trị khởi tạo và cùng bốn mẫu. Đèn tắt ở $(0,0),(1,1)$ và sáng ở $(0,1),(1,0)$.
-
-Mỗi bước dùng cả bốn mẫu (full batch) để tăng log-likelihood trung bình với $\alpha=1$. Cả hai dự đoán đèn sáng khi $p\ge 0{,}5$.
-
-### Sau 50 bước, bạn dự đoán mạng nào sẽ phân loại đúng cả bốn mẫu?
-
-<!--
-Thức · CS188 L22
-
-Thiết kế phép so sánh có kiểm soát. Khởi tạo hai hàng (1,−1) và (−1,1), cùng độ lệch −0,15. Tầng ra dùng (0,6 và 0,6), độ lệch −0,2. Identity vẫn gộp được thành một phép affine. Tanh phá được giới hạn này nhưng chưa biết 50 bước có đủ không.
-
-ReLU vừa dùng để dựng một nghiệm bằng tay. Chuyển qua Tanh để xem mạng tự điều chỉnh từ một trạng thái chưa giải được bài. Hai mạng đều có sigmoid cuối. Không tuyên bố mọi khởi tạo hoặc mọi tốc độ học sẽ thành công.
-
-Mời lớp dự đoán rồi chạy cùng số bước cho hai mạng.
--->
-
----
-class: lecture v5
----
-
-# Thử nghiệm trên bốn điểm XOR
-
-## Chọn Identity, chạy 50 bước rồi lặp lại với Tanh từ cùng điểm xuất phát.
-
-<XorLab />
-
-Ký hiệu là nhãn thật, màu nền là dự đoán. <i class="off">■ Tắt</i>　<i class="on">● Sáng</i>
-
-**Tanh có thể học đặc trưng để giải XOR.** Có nghiệm phù hợp và tìm được nghiệm đó là hai vấn đề khác nhau.
-
-<!--
-Thức · CS188 L22
-
-Kiểm chứng dự đoán. Chọn Identity, bấm +50, đọc từng hàng. Chọn Tanh để đặt lại cùng tham số và lặp lại. Ở đây mỗi bước là một epoch vì dùng cả bốn mẫu. Không suy ra Tanh tốt hơn ReLU.
-
-Đọc ký hiệu trước khi bấm. So sánh cột xác suất, số nhãn đúng và log xác suất trung bình. Nếu làm tròn thành 0,500, dấu so sánh cho biết phía của ngưỡng. Nhãn 1 ứng với p ≥ 0,5. Số điểm đúng có thể thay đổi mạnh khi xác suất ở sát ngưỡng. Với khởi tạo này, sau 50 bước Identity đúng 1/4 với log-likelihood trung bình −0,693. Tanh đúng 4/4 với −0,121. Một lần chạy thất bại không chứng minh bất khả thi, hai đường chéo đã chứng minh điều đó.
-
-Bốn điểm này có cho biết kết quả trên dữ liệu chưa thấy không?
+Chuyển từ kết quả trên tập huấn luyện sang khả năng khái quát hóa.
 -->
 
 ---
@@ -1715,7 +1838,7 @@ class: lecture v5
 
 # Dừng sớm để hạn chế quá khớp
 
-## Sau mỗi lượt qua tập huấn luyện (epoch), đo loss $-\bar\ell$ trên hai tập thư riêng.
+## Sau mỗi epoch, đo Negative Log-Likelihood trung bình ($-\bar\ell$) trên từng tập thư.
 
 <div class="lesson-split">
 <LearningPlots kind="loss" />

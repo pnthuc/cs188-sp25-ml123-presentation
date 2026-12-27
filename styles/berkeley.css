@@ -174,3 +174,42 @@
 .v5 .cycle-v5 strong {color:var(--cobalt);line-height:1.8}
 .v5 .cycle-v5>div:not(:last-child):after {content:"→";position:absolute;right:-44px;top:40%;color:var(--cobalt);font-size:34px}
 .lecture.v5 .xorlab svg {height:325px}
+
+/* Morph the SVG itself between the two positions on the 1120px canvas. */
+.network-zoom {width:776px;margin:0 auto;transform-origin:50% 0}
+.network-zoom.enlarged {width:1180px;margin-inline:-74px}
+/* Spread the connections while preserving the size of labels and neurons. */
+.network-zoom.enlarged svg {transform:scaleX(1.045)}
+.network-zoom.enlarged svg :is(circle,text) {
+  transform-box:fill-box;
+  transform-origin:center;
+  transform:scaleX(calc(1 / 1.045));
+}
+
+
+.lecture.v5 .network-zoom svg[viewBox="0 0 1000 232"] {height:auto}
+@media (prefers-reduced-motion:no-preference) {
+  :is(.network-grow-enter-active,.network-shrink-enter-active) {
+    z-index:2;
+    animation:network-stage 1.15s both;
+  }
+  :is(.network-grow-enter-active,.network-shrink-enter-active) .network-zoom {
+    animation:network-enlarge 1.15s cubic-bezier(.42,0,.22,1) both;
+  }
+  .network-shrink-enter-active .network-zoom {animation-name:network-reduce}
+  :is(.network-grow-enter-active,.network-shrink-enter-active) .slidev-layout > :not(.network-zoom) {
+    animation:network-copy .45s .65s both;
+  }
+  :is(.network-grow-leave-active,.network-shrink-leave-active) {visibility:hidden}
+}
+@keyframes network-stage {from,to {opacity:1}}
+@keyframes network-copy {from {opacity:0} to {opacity:1}}
+/* Slide 50 has a subtitle above the diagram, adding 54.16px. */
+@keyframes network-enlarge {
+  from {transform:translateY(54.16px) scale(calc(776 / 1180))}
+  to {transform:none}
+}
+@keyframes network-reduce {
+  from {transform:translateY(-54.16px) scale(calc(1180 / 776))}
+  to {transform:none}
+}

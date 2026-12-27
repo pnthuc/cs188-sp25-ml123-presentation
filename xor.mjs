@@ -3,7 +3,7 @@ export const init = () => [1,-1,-.15,-1,1,-.15,.6,.6,-.2]
 
 export function forward(weights, nonlinear, x, y) {
   const [a,b,c,d,e,f,u,v,t] = weights
-  const g = nonlinear ? Math.tanh : z => z
+  const g = nonlinear === 'relu' ? z => Math.max(0,z) : nonlinear ? Math.tanh : z => z
   const h = g(a*x+b*y+c), k = g(d*x+e*y+f)
   const z = u*h+v*k+t
   const exp = Math.exp(-Math.abs(z))
@@ -20,8 +20,8 @@ export function gradient(weights, nonlinear) {
   for (const [x,y] of data) {
     const {h,k,p} = forward(weights, nonlinear, x, y)
     const r = (x^y)-p
-    const dh = r*weights[6]*(nonlinear ? 1-h*h : 1)
-    const dk = r*weights[7]*(nonlinear ? 1-k*k : 1)
+    const dh = r*weights[6]*(nonlinear === 'relu' ? Number(h>0) : nonlinear ? 1-h*h : 1)
+    const dk = r*weights[7]*(nonlinear === 'relu' ? Number(k>0) : nonlinear ? 1-k*k : 1)
     const partials = [dh*x,dh*y,dh,dk*x,dk*y,dk,r*h,r*k,r]
     partials.forEach((value,j) => sum[j]+=value)
   }

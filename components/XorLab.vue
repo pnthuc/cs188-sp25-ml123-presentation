@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed,ref } from 'vue'
-import { data, init, forward as predict, step, logProb } from '../xor.mjs'
-const nonlinear=ref(true)
+import { data, forward as predict, step, logProb } from '../xor.mjs'
+// Each hidden unit stores its two weights followed by its bias.
+const init=()=>[1,-1,0,.5,1,0,2,2,-3]
 const weights=ref(init())
 const epoch=ref(0)
-function reset(mode:boolean){nonlinear.value=mode;weights.value=init();epoch.value=0}
-const forward=(x:number,y:number)=>predict(weights.value,nonlinear.value,x,y)
+function reset(){weights.value=init();epoch.value=0}
+const forward=(x:number,y:number)=>predict(weights.value,'relu',x,y)
 function train(n:number){
  for(let i=0;i<n;i++){
-  weights.value=step(weights.value, nonlinear.value)
+  weights.value=step(weights.value, 'relu', 0.1)
   epoch.value++
  }
 }
@@ -40,11 +41,10 @@ const cells=computed(()=>Array.from({length:36*36},(_,i)=>{
 <text x="-28" y="62">1</text><text x="-28" y="278">0</text><text x="-36" y="17">x₂</text>
 </g></svg>
 <div>
-<div class="actions"><button :aria-pressed="nonlinear" @click.stop="reset(true)">Tanh</button><button :aria-pressed="!nonlinear" @click.stop="reset(false)">Identity</button><button @click.stop="reset(nonlinear)">Đặt lại</button></div>
-<table><thead><tr><th>(x₁, x₂)</th><th>Nhãn thật</th><th>p(lớp 1)</th><th>Dự đoán</th></tr></thead>
+<table><thead><tr><th>(x₁, x₂)</th><th>Nhãn thật</th><th>p (sáng)</th><th>Dự đoán</th></tr></thead>
 <tbody><tr v-for="q in rows" :key="q.x+2*q.y"><td>({{q.x}}, {{q.y}})</td><td>{{q.label}}</td><td>{{showProbability(q.p)}}</td><td :style="{color:Number(q.p>=.5)===q.label?'#1542a4':'#b4490b'}">{{Number(q.p>=.5)}}</td></tr></tbody></table>
-<p aria-live="polite">Bước {{epoch}}　 Đúng {{correct}}/4　 ℓ trung bình {{fmt(mean)}}</p>
-<div class="actions"><button v-for="n in [1,10,50]" :key="n" class="go" @click.stop="train(n)">+{{n}} bước</button></div>
+<p aria-live="polite">Epoch {{epoch}}　 Đúng {{correct}}/4　 s̄ = {{fmt(mean)}}</p>
+<div class="actions"><button v-for="n in [1,10,50]" :key="n" class="go" @click.stop="train(n)">+{{n}} epoch</button><button @click.stop="reset()">Đặt lại</button></div>
 </div>
 </div>
 </template>
