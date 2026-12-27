@@ -32,7 +32,7 @@ const formulas = computed(()=>{
     at: math('(w,b)='+pair([w,b]),false),
     w: math(String.raw`\frac{\partial\ell}{\partial w}=1-3p_1\approx `+num(dw)),
     b: math(String.raw`\frac{\partial\ell}{\partial b}=(2-3p_0)+(1-3p_1)\approx `+num(db)),
-    update: math(pair([w,b])+'+'+pair([dw,db])+String.raw`\approx `+pair([w+dw,b+db]))
+    update: math(pair([w,b])+'+'+alpha+'\\cdot '+pair([dw,db])+String.raw`\approx `+pair([w+alpha*dw,b+alpha*db]))
   }
 })
 function advance(){
@@ -58,7 +58,7 @@ function advance(){
         <p>Độ lớn gradient đã xuống dưới ngưỡng {{fmt(tolerance)}}.</p>
       </template>
       <template v-else>
-      <h3>Bước tiếp theo {{ slope[1]>0 ? 'chếch lên' : 'chếch xuống' }} {{ slope[0]<0 ? 'sang trái' : 'sang phải' }}</h3>
+      <h3>Với α = {{alpha}}, đi {{ slope[1]>0 ? 'chếch lên' : 'chếch xuống' }} {{ slope[0]<0 ? 'sang trái' : 'sang phải' }}</h3>
       <div class="update" v-html="formulas.update" />
       </template>
     </div>

@@ -1196,9 +1196,9 @@ $$\frac{\partial\ell}{\partial w}=1-3p_1=-0{,}500$$
 
 $$\frac{\partial\ell}{\partial b}=(2-3p_0)+(1-3p_1)=0{,}000$$
 
-### Bước đầu đi ngang sang trái
+### Bước đầu đi ngang sang trái với $\alpha=1$
 
-$$(0{,}000;0{,}000)+(-0{,}500;0{,}000)=(-0{,}500;0{,}000)$$
+$$(0{,}000;0{,}000)+1\cdot(-0{,}500;0{,}000)=(-0{,}500;0{,}000)$$
 
 </GradientWalk>
 
