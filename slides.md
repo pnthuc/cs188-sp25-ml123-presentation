@@ -1011,26 +1011,18 @@ class: lecture v5
 
 <div class="intro-course">Phan Ngọc Thức · CS 188 · Bài 22</div>
 
-### Lọc thư rác bằng hồi quy Logistic
+## Máy tìm bộ trọng số tốt hơn bằng cách nào?
 
-Với mỗi email, mô hình tính điểm $z=wx+b$, rồi đổi điểm thành xác suất spam. Biến $x$ cho biết người gửi có trong danh bạ hay không, $w$ là trọng số và $b$ là độ lệch cộng vào điểm số.
+→ Dùng **Gradient Ascent** để điều chỉnh từng bước các tham số của hồi quy Logistic.
 
-### Làm sao biết nên tăng hay giảm $b$?
+## Nếu bộ trọng số tốt nhất vẫn phân loại sai thì sao?
 
-Trong ba thư từ người gửi chưa lưu, có hai thư rác. Mô hình lại gán xác suất spam 50% cho mỗi thư.
-
-→ Ta sẽ dùng **Gradient Ascent** để điều chỉnh $b$, rồi học đồng thời cả $w$ và $b$.
-
-### Nếu chỉnh trọng số mãi mà vẫn phân loại sai thì sao?
-
-→ Với bài toán **XOR**, ta sẽ xem tầng ẩn giúp mạng nơ-ron tạo đặc trưng mới như thế nào.
+→ Qua bài toán **XOR**, ta sẽ xem mạng nơ-ron tạo đặc trưng mới và học bằng cách nào.
 
 <!--
 Thức · CS188 L22
 
-Cảm ơn Thiện. Vừa rồi, mô hình chỉ dành 20% cho nhãn đúng. Nếu muốn tăng xác suất ấy, mình nên chỉnh trọng số nào và chỉnh theo hướng nào?
-
-Mình dùng hồi quy Logistic để lọc thư rác. Hai trong ba thư là spam, nhưng mô hình đang gán xác suất spam 50% cho mỗi thư. Độ lệch b là số cộng vào điểm của mỗi thư trước khi đổi điểm thành xác suất. Theo các bạn, mình cần tăng hay giảm b? Sang bài toán XOR, hai công tắc khác trạng thái thì đèn sáng. Liệu cứ chỉnh trọng số là sẽ phân loại đúng cả bốn trường hợp? Mình xin giữ câu hỏi này đến phần XOR.
+Cảm ơn Thiện. Mình là Thức. Vừa rồi, Thiện đã trình bày cách đánh giá một bộ trọng số. Phần của mình sẽ trả lời hai câu hỏi. Máy tìm bộ trọng số tốt hơn bằng cách nào? Và nếu đã tìm được bộ tốt nhất mà mô hình vẫn phân loại sai thì sao?
 -->
 
 ---
@@ -1039,9 +1031,9 @@ class: lecture v5
 
 # Tìm độ lệch cho ba email
 
-## Trở lại bộ lọc spam. Trước hết chỉ xét ba thư có người gửi chưa lưu.
+## Dùng hồi quy Logistic để lọc thư rác. Ta có hai thư rác và một thư thường.
 
-Cả ba thư có $x=0$ nên $z=wx+b=b$. Xác suất spam của mỗi thư là $p=\sigma(b)$.
+Cả ba người gửi đều chưa có trong danh bạ ($x=0$). Vì vậy, điểm $z=wx+b=b$ chỉ phụ thuộc vào độ lệch $b$. Xác suất spam là $p=\sigma(b)$.
 
 | Dữ liệu huấn luyện | Thư 1 | Thư 2 | Thư 3 |
 |---|---|---|---|
@@ -1054,7 +1046,7 @@ $$\ell(b)=\sum_{i=1}^{3}\ell_i(b)=\sum_{i=1}^{3}\ln q_i=\ln p+\ln p+\ln(1-p)=2\l
 
 ### Mục tiêu là tìm $b$ để tối đa hóa log-likelihood $\ell(b)$.
 
-Khi $b=0$, mô hình dự đoán xác suất spam là 50%, trong khi $\frac{2}{3}$ số thư là spam. Để tăng $\ell(b)$, ta nên tăng hay giảm $b$?
+Khi $b=0$, mô hình dự đoán 50% cho mỗi thư. Để tăng $\ell(b)$, ta nên tăng hay giảm $b$?
 
 <!--
 Thức · CS188 L22
