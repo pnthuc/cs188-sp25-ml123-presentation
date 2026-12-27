@@ -1614,38 +1614,46 @@ Sigmoid phi tuyến nhưng nó tăng nghiêm ngặt. Ngưỡng cố định trê
 class: lecture
 ---
 
-# XOR cần ranh giới nào?
+# Vì sao hồi quy Logistic không tách được XOR?
 
-## Hai công tắc có giá trị 0 hoặc 1. Đèn chỉ sáng khi đúng một công tắc bật.
+Dựa vào hai công tắc $x_1$ và $x_2$, hãy dự đoán đèn sáng hay tắt. Quy ước 0 là tắt, 1 là bật.
 
-<div class="lesson-split">
+### Hai công tắc khác trạng thái thì đèn sáng. Cùng trạng thái thì đèn tắt.
+
+<div class="lesson-split" style="grid-template-columns:40% 1fr;gap:20px">
 
 <LectureFigure kind="xor" />
 
 <div>
 
-| $x_1$ | $x_2$ | Đèn $y$ |
+| Công tắc $x_1$ | Công tắc $x_2$ | Đèn $y$ |
 |---|---|---|
-| 0 | 0 | <i class="off">■</i> 0 |
-| 1 | 1 | <i class="off">■</i> 0 |
-| 0 | 1 | <i class="on">●</i> 1 |
-| 1 | 0 | <i class="on">●</i> 1 |
+| Tắt (0) | Tắt (0) | <i class="off">■ Tắt (0)</i> |
+| Tắt (0) | Bật (1) | <i class="on">● Sáng (1)</i> |
+| Bật (1) | Tắt (0) | <i class="on">● Sáng (1)</i> |
+| Bật (1) | Bật (1) | <i class="off">■ Tắt (0)</i> |
 
-Hai đoạn nối các điểm cùng lớp cắt nhau tại $(0{,}5\,;\,0{,}5)$.
+Có thể dùng **một đường thẳng** để tách hai chấm tròn khỏi hai hình vuông không?
 
 </div>
 </div>
 
 <v-click>
 
-### Nếu hai lớp nằm ở hai phía của một đường thẳng, hai đoạn này không thể giao nhau.
+**Không.** Hai đoạn nối các điểm cùng lớp cắt nhau ở tâm. Nếu một đường thẳng tách được hai lớp, mỗi đoạn sẽ nằm trọn ở một phía và chúng không thể cắt nhau.
 
 </v-click>
 
 <!--
 Thức · CS188 L22
 
-Quy ước từ đây là hai đầu vào khác nhau thì nhãn 1. Hỏi lớp thử vẽ đường trước khi chỉ ra giao điểm. Mỗi nửa mặt phẳng là tập lồi nên chứa cả đoạn nối hai điểm trong nó. Đổi biểu diễn có thể biến XOR thành bài toán tách được.
+Trang trước cho thấy với hai đặc trưng ban đầu và ngưỡng 0,5, biên quyết định của hồi quy Logistic là một đường thẳng. Ta thử xem đường thẳng có đủ cho luật XOR, tức “hoặc loại trừ”, hay không.
+
+Chỉ vào dòng thứ hai. Công tắc thứ nhất tắt, công tắc thứ hai bật nên đèn sáng. Trục ngang biểu diễn x₁, trục dọc biểu diễn x₂. Dòng này tương ứng với chấm tròn góc trên bên trái. Nếu bật thêm công tắc thứ nhất thì cả hai cùng bật, đèn tắt. Chỉ vào hình vuông góc trên bên phải.
+
+Mời lớp thử kẻ đường phân cách. Hai đường nét đứt nối các điểm cùng nhãn, không phải đường phân cách. Bấm → để giải thích vì sao không thể tách. Tâm (0,5 ; 0,5) là giao điểm hình học, không phải trạng thái công tắc thứ năm.
+
+Kết luận chỉ áp dụng khi dùng trực tiếp x₁ và x₂. Nếu thay hai đầu vào bằng các đặc trưng mới, ta có thể giữ tầng Logistic ở cuối không?
 -->
 
 ---
