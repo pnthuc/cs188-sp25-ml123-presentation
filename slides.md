@@ -1524,7 +1524,9 @@ $$\begin{pmatrix}w\\b\end{pmatrix}_{\text{mới}}
 =\begin{pmatrix}0\\0\end{pmatrix}+1\begin{pmatrix}-0{,}5\\0\end{pmatrix}
 =\begin{pmatrix}-0{,}5\\0\end{pmatrix}.$$
 
-Xác suất spam của nhóm đã lưu giảm từ 0,5 xuống 0,378. Nhóm kia vẫn ở 0,5.
+**Nhóm đã lưu** $(x=1)$ có xác suất spam giảm từ $0{,}5$ xuống $\sigma(-0{,}5)\approx 0{,}378$.
+
+**Nhóm chưa lưu** $(x=0)$ vẫn có xác suất spam $0{,}5$ vì $wx=0$ và $b$ vẫn bằng $0$, nên $\sigma(wx+b)=\sigma(0)=0{,}5$.
 
 </v-click>
 
