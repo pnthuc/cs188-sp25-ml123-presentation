@@ -175,19 +175,14 @@
 .v5 .cycle-v5>div:not(:last-child):after {content:"→";position:absolute;right:-44px;top:40%;color:var(--cobalt);font-size:34px}
 .lecture.v5 .xorlab svg {height:325px}
 
+.lecture.v5.gradient-intro p {margin:3px 0}
+.lecture.v5.gradient-intro h2 {margin-bottom:8px}
+.lecture.v5.gradient-intro .katex-display {margin:5px 0!important;font-size:1.04em}
+.lecture.v5.gradient-intro h3 {margin:6px 0 2px;font-size:23px}
 /* Morph the SVG itself between the two positions on the 1120px canvas. */
 .network-zoom {width:776px;margin:0 auto;transform-origin:50% 0}
-.network-zoom.enlarged {width:1180px;margin-inline:-74px}
-/* Spread the connections while preserving the size of labels and neurons. */
-.network-zoom.enlarged svg {transform:scaleX(1.045)}
-.network-zoom.enlarged svg :is(circle,text) {
-  transform-box:fill-box;
-  transform-origin:center;
-  transform:scaleX(calc(1 / 1.045));
-}
-
-
-.lecture.v5 .network-zoom svg[viewBox="0 0 1000 232"] {height:auto}
+.network-zoom.enlarged {width:100%}
+.lecture.v5 .network-zoom svg {height:auto}
 @media (prefers-reduced-motion:no-preference) {
   :is(.network-grow-enter-active,.network-shrink-enter-active) {
     z-index:2;
@@ -196,6 +191,20 @@
   :is(.network-grow-enter-active,.network-shrink-enter-active) .network-zoom {
     animation:network-enlarge 1.15s cubic-bezier(.42,0,.22,1) both;
   }
+  /* Keep the entrance active through the launch from p to s. */
+  .network-grow-enter-active {animation-duration:2.35s}
+  .network-grow-enter-active .preview .net :is(.output,.score-node) {
+    transform-box:fill-box;
+    transform-origin:center;
+  }
+  .network-grow-enter-active .preview .output {
+    animation:probability-pulse .7s 1.14s ease-in-out backwards;
+  }
+  .network-grow-enter-active .preview .score-node {
+    animation:score-launch .85s 1.47s cubic-bezier(.22,.7,.36,1) backwards;
+  }
+  .network-grow-enter-active .preview .score-link {animation:network-copy .23s 1.57s backwards}
+  .network-grow-enter-active .preview .score-title {animation:network-copy .32s 1.78s backwards}
   .network-shrink-enter-active .network-zoom {animation-name:network-reduce}
   :is(.network-grow-enter-active,.network-shrink-enter-active) .slidev-layout > :not(.network-zoom) {
     animation:network-copy .45s .65s both;
@@ -204,12 +213,27 @@
 }
 @keyframes network-stage {from,to {opacity:1}}
 @keyframes network-copy {from {opacity:0} to {opacity:1}}
-/* Slide 50 has a subtitle above the diagram, adding 54.16px. */
+/* Slide 41 is 776px wide with viewBox -42..898. Slide 42 adds
+   the target on the right (center 428 -> 516) and starts 110px lower
+   than its title. The subtitle on slide 41 takes 42.16px. */
 @keyframes network-enlarge {
-  from {transform:translateY(54.16px) scale(calc(776 / 1180))}
+  from {transform:translate(calc(88px * 776 / 940), -67.84px) scale(calc(776 / 940))}
   to {transform:none}
 }
 @keyframes network-reduce {
-  from {transform:translateY(-54.16px) scale(calc(1180 / 776))}
+  from {transform:translate(-88px, 67.84px) scale(calc(940 / 776))}
   to {transform:none}
+}
+
+@keyframes probability-pulse {
+  0%,100% {scale:1}
+  45% {scale:.86 1.06}
+  70% {scale:1.07 .95}
+}
+/* Individual transforms preserve the SVG node's translate(974 151). */
+@keyframes score-launch {
+  0% {translate:-174px 0;scale:.08;opacity:0}
+  52% {translate:4px -5px;scale:1.08;opacity:1}
+  74% {translate:-1px 2px;scale:.97 1.03}
+  100% {translate:0 0;scale:1;opacity:1}
 }

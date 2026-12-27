@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed,ref } from 'vue'
+import katex from 'katex'
 import { data, forward as predict, step, logProb } from '../xor.mjs'
 // Each hidden unit stores its two weights followed by its bias.
 const init=()=>[1,-1,0,.5,1,0,2,2,-3]
@@ -16,6 +17,8 @@ function train(n:number){
 const rows=computed(()=>data.map(([x,y])=>({x,y,label:x^y,...forward(x,y)})))
 const correct=computed(()=>rows.value.filter(q=>Number(q.p>=.5)===q.label).length)
 const fmt=(v:number)=>v.toFixed(3).replace('.',',')
+const num=(v:number)=>v.toFixed(3).replace(/^-0\.000$/,'0.000').replace('.','{,}')
+const math=(tex:string)=>katex.renderToString(tex,{displayMode:false})
 function showProbability(p:number){
  if(p!==0.5 && fmt(p)==='0,500') return p<0.5 ? '< 0,500' : '> 0,500'
  return fmt(p)
@@ -41,9 +44,9 @@ const cells=computed(()=>Array.from({length:36*36},(_,i)=>{
 <text x="-28" y="62">1</text><text x="-28" y="278">0</text><text x="-36" y="17">x₂</text>
 </g></svg>
 <div>
-<table><thead><tr><th>(x₁, x₂)</th><th>Nhãn thật</th><th>p (sáng)</th><th>Dự đoán</th></tr></thead>
+<table><thead><tr><th><span v-html="math('(x_1, x_2)')" /></th><th>Nhãn thật <span v-html="math('y')" /></th><th><span v-html="math('p')" /> (sáng)</th><th>Dự đoán</th></tr></thead>
 <tbody><tr v-for="q in rows" :key="q.x+2*q.y"><td>({{q.x}}, {{q.y}})</td><td>{{q.label}}</td><td>{{showProbability(q.p)}}</td><td :style="{color:Number(q.p>=.5)===q.label?'#1542a4':'#b4490b'}">{{Number(q.p>=.5)}}</td></tr></tbody></table>
-<p aria-live="polite">Epoch {{epoch}}　 Đúng {{correct}}/4　 s̄ = {{fmt(mean)}}</p>
+<p aria-live="polite">Epoch {{epoch}}　 Đúng {{correct}}/4　 <span v-html="math('\\bar{s} = ' + num(mean))" /></p>
 <div class="actions"><button v-for="n in [1,10,50]" :key="n" class="go" @click.stop="train(n)">+{{n}} epoch</button><button @click.stop="reset()">Đặt lại</button></div>
 </div>
 </div>
