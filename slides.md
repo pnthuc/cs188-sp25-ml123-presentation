@@ -1726,7 +1726,8 @@ class: lecture
 - Chỉ công tắc 1 bật $(1,0)$. Đây là lúc duy nhất $x_1>x_2$, tức là $x_1-x_2>0$.
 - Chỉ công tắc 2 bật $(0,1)$. Đây là lúc duy nhất $x_2>x_1$, tức là $x_2-x_1>0$.
 
-Cho mỗi nơ-ron tính một hiệu. Hàm nào giữ nguyên hiệu dương và trả về 0 trong các trường hợp còn lại?
+Nếu cộng hai hiệu trên, chúng luôn triệt tiêu nhau. Làm thế nào để chỉ giữ lại giá trị dương?<br>
+Ta áp dụng **ReLU** cho từng hiệu trước khi cộng, với $g(t)=\max(0,t)$.
 
 <!--
 Thức · CS188 L22
