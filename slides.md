@@ -1069,7 +1069,7 @@ class: lecture v5
 $$\frac{dp}{db}=\frac{-(-e^{-b})}{(1+e^{-b})^2}
 =\underbrace{\frac{1}{1+e^{-b}}}_{p}\cdot\underbrace{\frac{e^{-b}}{1+e^{-b}}}_{1-p}=p(1-p)$$
 
-### Áp dụng quy tắc dây chuyền cho $\ell=2\ln p+\ln(1-p)$
+### Áp dụng quy tắc móc xích cho $\ell=2\ln p+\ln(1-p)$
 
 $$\frac{d\ell}{db}=\frac{d\ell}{dp}\frac{dp}{db}=\left(\frac{2}{p}-\frac{1}{1-p}\right)p(1-p)=2(1-p)-p=2-3p$$
 
@@ -1135,8 +1135,6 @@ class: lecture v5
 ## Hai thư rác, một thư thường. Từ $b=0$, tăng $\alpha$ có giúp ta đến đỉnh nhanh hơn?
 
 <AscentLab />
-
-**Hàm lõm (concave)** → Đoạn thẳng nối hai điểm bất kỳ trên đồ thị luôn nằm dưới hoặc trùng với đồ thị.
 
 <!--
 Thức · CS188 L22
@@ -1732,7 +1730,7 @@ Thức · CS188 L22
 
 Giữ nguyên mạng vừa giới thiệu. Chỉ vào a₁₁ trên cạnh ngang phía trên. Cố định đầu vào và các tham số còn lại. Nhánh h₂ vẫn góp vào z nhưng không phụ thuộc vào a₁₁.
 
-Bấm → lần lượt để hiện đầu vào, điểm tầng ẩn, ReLU, điểm đầu ra, xác suất. Bấm lần 6 để hiện s. Từ lần 7 đến 11, mỗi lần đi ngược một cạnh màu cam và nhân thêm một đạo hàm cục bộ theo quy tắc dây chuyền. Đây là tham số minh họa cho một mẫu. Với y = 1, q = p nên đạo hàm log p theo z là 1 − p. Với y = 0, q = 1 − p nên đạo hàm là −p. Cả hai đều bằng y − p.
+Bấm → lần lượt để hiện đầu vào, điểm tầng ẩn, ReLU, điểm đầu ra, xác suất. Bấm lần 6 để hiện s. Từ lần 7 đến 11, mỗi lần đi ngược một cạnh màu cam và nhân thêm một đạo hàm cục bộ theo quy tắc móc xích. Đây là tham số minh họa cho một mẫu. Với y = 1, q = p nên đạo hàm log p theo z là 1 − p. Với y = 0, q = 1 − p nên đạo hàm là −p. Cả hai đều bằng y − p.
 
 Ví dụ x₁ = 1, x₂ = 0, y = 1, hai ReLU cho h₁ = 1 và h₂ = 0,5. Chọn v₁ = v₂ = 2 và b = −3 thì z = 0, p = 0,5. Đạo hàm theo a₁₁ bằng (1 − 0,5) × 2 × 1 × 1 = 1. Tăng nhẹ a₁₁ làm tăng log xác suất của nhãn thật trên mẫu này.
 
@@ -1827,7 +1825,7 @@ class: lecture v5
 
 <div class="cycle-v5">
 <div><strong>1. Tính xuôi</strong><br>Tính xác suất dự đoán và lưu các kết quả trung gian.</div>
-<div><strong>2. Lan truyền ngược</strong><br>Dùng quy tắc dây chuyền để tính gradient từ các kết quả đã lưu.</div>
+<div><strong>2. Lan truyền ngược</strong><br>Dùng quy tắc móc xích để tính gradient từ các kết quả đã lưu.</div>
 <div><strong>3. Cập nhật tham số</strong><br>Dùng gradient để điều chỉnh trọng số và độ lệch.</div>
 </div>
 <svg viewBox="0 0 1032 61" aria-label="Lặp lại từ bước 1 với tham số mới"><path d="M877 3V38H155V5m-9 11 9-11 9 11" fill="none" stroke="#2235af" stroke-width="3"/><rect x="345" y="18" width="342" height="40" fill="white"/><text x="516" y="45" text-anchor="middle" fill="#2235af">Tính lại với tham số mới</text></svg>
