@@ -1721,14 +1721,17 @@ class: lecture
 | Tanh | $\dfrac{e^t-e^{-t}}{e^t+e^{-t}}$ | Nén về khoảng $(-1,1)$, giữ dấu |
 | Sigmoid | $\dfrac{1}{1+e^{-t}}$ | Nén về $(0,1)$, dùng ở đầu ra nhị phân |
 
-### Với XOR, cần phát hiện hai trường hợp khác nhau.
+### Đèn chỉ sáng khi đúng một công tắc bật. Làm sao nhận ra từng trường hợp?
 
-Một nơ-ron có thể kiểm tra $x_1>x_2$. Nơ-ron kia kiểm tra $x_2>x_1$. Hàm nào ở trên cho đúng 0 khi hiệu không dương?
+- Chỉ công tắc 1 bật $(1,0)$. Đây là lúc duy nhất $x_1>x_2$, tức là $x_1-x_2>0$.
+- Chỉ công tắc 2 bật $(0,1)$. Đây là lúc duy nhất $x_2>x_1$, tức là $x_2-x_1>0$.
+
+Cho mỗi nơ-ron tính một hiệu. Hàm nào giữ nguyên hiệu dương và trả về 0 trong các trường hợp còn lại?
 
 <!--
 Thức · CS188 L22
 
-Đáp án là ReLU. Đồ thị ReLU gấp khúc tại 0 nên không thể biểu diễn bằng một đường thẳng duy nhất. Ở 0 nó không khả vi, thư viện có thể quy ước đạo hàm bằng 0. Giữ Tanh để chuẩn bị cho demo huấn luyện, phân biệt sigmoid ở đầu ra với phi tuyến ở tầng ẩn.
+Nhắc lại 1 là bật, 0 là tắt. Nếu cả hai cùng bật hoặc cùng tắt thì hai hiệu đều bằng 0. Với (1,0), hai hiệu là 1 và −1. Ta muốn nơ-ron thứ nhất trả về 1 và nơ-ron thứ hai trả về 0 để hai hiệu không triệt tiêu nhau khi cộng. Đáp án là ReLU. Đồ thị ReLU gấp khúc tại 0 nên không thể biểu diễn bằng một đường thẳng duy nhất. Ở 0 nó không khả vi, thư viện có thể quy ước đạo hàm bằng 0. Giữ Tanh để chuẩn bị cho demo huấn luyện, phân biệt sigmoid ở đầu ra với phi tuyến ở tầng ẩn.
 -->
 
 ---
