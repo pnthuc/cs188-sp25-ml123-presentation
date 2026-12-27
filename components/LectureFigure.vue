@@ -35,7 +35,12 @@ const stages=['Đầu vào','Tầng ẩn','Điểm','Xác suất']
 <circle cx="98" :cy="i*100-14" r="33" fill="white" stroke="#1945b5" stroke-width="3"/>
 <text x="98" :y="i*100-6" text-anchor="middle">{{i===1?'x₁':'x₂'}}</text>
 <g v-if="kind==='network'"><circle cx="407" :cy="i*100-14" r="33" fill="#fff2eb" stroke="#b4490b" stroke-width="3"/><text x="407" :y="i*100-6" text-anchor="middle">{{i===1?'h₁':'h₂'}}</text></g></g>
-<circle cx="693" cy="135" r="33" fill="white" stroke="#1945b5" stroke-width="3"/>
+<g v-if="kind==='network'" fill="#183b99" text-anchor="middle">
+<text x="238" y="67">a₁₁, a₁₂</text><text x="238" y="213">a₂₁, a₂₂</text>
+<text v-for="i in 2" :key="i" x="476" :y="i===1?69:212">{{i===1?'c₁, g':'c₂, g'}}</text>
+<text x="565" y="92">v₁</text><text x="565" y="193">v₂</text><text x="693" y="85">+ b</text>
+</g>
+<circle cx="693"  cy="135" r="33" fill="white" stroke="#1945b5" stroke-width="3"/>
 <text x="693" y="142" text-anchor="middle">z</text><text x="795" y="118" text-anchor="middle">σ</text>
 <circle cx="905" cy="135" r="33" fill="#1945b5"/><text x="905" y="142" text-anchor="middle" fill="white">p</text>
 </svg>
