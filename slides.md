@@ -1321,31 +1321,35 @@ class: lecture speaker-intro
 
 <div class="intro-course">Phan Ngọc Thức · CS 188 · Bài 22</div>
 
-### Ta vừa chọn mục tiêu nào?
+### Hồi quy Logistic và MLE cho ta tiêu chí chọn trọng số
 
 Mỗi mẫu có một nhãn thật. Gọi $q_i$ là xác suất mô hình gán cho nhãn thật của mẫu thứ $i$. Ta muốn tăng tổng log xác suất $\ell=\sum_i \ln q_i$.
 
-### Điều chỉnh trọng số theo hướng nào?
+### Biết cách chấm điểm rồi, làm sao tìm được bộ trọng số tốt?
 
 Ta sẽ thử trên ba email, bắt đầu với một tham số rồi mở rộng sang nhiều tham số bằng Gradient Ascent.
 
-### Nếu chỉnh trọng số vẫn chưa đủ?
+### Nếu mô hình chưa đủ khả năng biểu diễn quy luật?
 
 Ta sẽ dùng bài toán XOR để xem tầng ẩn giúp mạng học đặc trưng mới như thế nào.
 
 <!--
-Thức · CS188 L22 · Nhận phần trình bày từ Thiện
+Thức · CS188 L22
+
+Nối tiêu chí MLE của Thiện với hai việc cần làm. Mô hình Logistic đã cho xác suất, giờ ta phải tìm tham số và kiểm tra xem họ mô hình này có đủ mạnh không.
+
+Nhận phần trình bày từ Thiện.
 
 “Thiện vừa cho chúng ta cách đánh giá một bộ trọng số. Giờ mình sẽ thử thay đổi đúng một con số và kiểm tra xem mô hình có tốt lên không. Hãy quay lại bộ lọc thư rác.”
 
-Nhắc lại rằng với thư rác, q là xác suất spam. Với thư thường, q là một trừ xác suất spam. Chuyển sang ba thư có cùng giá trị đầu vào để chỉ còn một tham số cần tìm.
+Bắt đầu bằng trường hợp chỉ cần chỉnh độ lệch.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
-# Tìm trọng số từ một bài toán một biến
+# Tìm độ lệch cho ba email
 
 ## Trở lại bộ lọc spam. Trước hết chỉ xét ba thư có người gửi chưa lưu.
 
@@ -1363,11 +1367,15 @@ $$\ell(b)=\ln p+\ln p+\ln(1-p)=2\ln p+\ln(1-p)$$
 <!--
 Thức · CS188 L22
 
+Thu bài toán về một biến. Độ lệch b chính là hệ số tự do ở phần trước. Vì x bằng 0 nên mọi lựa chọn w đều cho cùng điểm.
+
 Ba mẫu mới là dữ liệu giả lập dùng xuyên suốt phần tối ưu, không phải đo lường từ hai email trước. Bài toán một chiều vì chỉ có b ảnh hưởng đến điểm. Ở b=0 mô hình đoán 50% trong khi hai trên ba thư là spam. Hỏi lớp dự đoán hướng.
+
+Dùng đạo hàm để kiểm tra dự đoán của lớp.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Đạo hàm cho biết hướng đi
@@ -1386,18 +1394,22 @@ $$\ell'(b)=\left(\frac{2}{p}-\frac{1}{1-p}\right)p(1-p)=2-3p.$$
 
 Ta có $p=0{,}5$ nên $\ell'(0)=2-3\times0{,}5=0{,}5>0$.
 
-**Độ dốc dương** nghĩa là tăng $b$ một chút sẽ làm $\ell$ tăng. Đạo hàm cho hướng đi, còn bước dài bao nhiêu?
+Độ dốc dương thì tăng nhẹ $b$, âm thì giảm nhẹ $b$ để tăng $\ell$. Nếu độ dốc bằng 0, ta có điểm dừng, chưa chắc là cực đại.
 
 </v-click>
 
 <!--
 Thức · CS188 L22
 
+Tìm chiều thay đổi của b từ ba thư. Khi đạo hàm bằng 0 thì sao? Hàm b³ tại 0 là phản ví dụ cho kết luận cứ dừng là đạt cực đại. Riêng ở đây độ dốc đổi từ dương sang âm.
+
 Đọc dℓ/db là tốc độ thay đổi cục bộ. Đạo hàm ln(1−p) có dấu trừ do đạo hàm bên trong. Có thể đi từ σ(b)=1/(1+exp(−b)) tới σ′=exp(−b)/(1+exp(−b))². Khi p lớn hơn 2/3, hướng sẽ đảo lại.
+
+Biết chiều rồi, chọn bước dài bao nhiêu?
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Một bước Gradient Ascent
@@ -1406,7 +1418,7 @@ class: lecture
 
 $$b_{\text{mới}}=b+\alpha\,\ell'(b)$$
 
-$\alpha>0$ là tốc độ học. Với ba thư vừa xét, $\ell'(b)=2-3\sigma(b)$. Chọn $\alpha=1$ và bắt đầu ở $b=0$.
+$\alpha>0$ là tốc độ học, một siêu tham số do ta chọn. Với ba thư vừa xét, $\ell'(b)=2-3\sigma(b)$. Chọn $\alpha=1$ và bắt đầu ở $b=0$.
 
 $$b_{\text{mới}}=0+1\times0{,}5=0{,}5$$
 
@@ -1420,11 +1432,15 @@ $$b_{\text{mới}}=0+1\times0{,}5=0{,}5$$
 <!--
 Thức · CS188 L22
 
+Biến dấu dương vừa tìm được thành một bước cụ thể. Chỉ b được học, còn α do người huấn luyện chọn. So sánh hai giá trị âm trên bảng.
+
 Thay số vào 2 ln p + ln(1−p). Mỗi bước cần tính lại đạo hàm ở điểm mới. Với α=4 bước đầu đến b=2, vượt qua nghiệm ln 2. Bảo lớp chọn dự đoán trước khi chạy.
+
+Thử giữ nguyên dữ liệu và chỉ đổi α.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Thử ba tốc độ học trên cùng ba email
@@ -1433,16 +1449,20 @@ class: lecture
 
 <AscentLab />
 
-### Mỗi bước dùng $b_{\text{mới}}=b+\alpha(2-3p)$ với $p=\sigma(b)$.
+Gradient Ascent dùng hướng tăng tại chỗ. Với hàm mục tiêu tổng quát, cách này không bảo đảm tìm được cực đại toàn cục.
 
 <!--
 Thức · CS188 L22
 
+So sánh bước ngắn và bước vượt đỉnh. Log-likelihood Logistic chuẩn là hàm lõm theo tham số nên cực đại địa phương cũng là toàn cục. Điều đó không bảo đảm hội tụ với mọi α. Dữ liệu tách hẳn có thể không có nghiệm hữu hạn, đặc trưng trùng có thể khiến nghiệm không duy nhất. Với mạng nhiều tầng, mục tiêu thường không lõm.
+
 Chọn 1, bấm một bước và đối chiếu −1,922. Bấm thêm vài lần. Chọn 4 để tự đặt lại rồi đi bốn bước, quan sát hai phía đỉnh. Chọn 0,1 để thấy đi chậm. Đỉnh thỏa p=2/3 nên b=ln 2. Đây là log-likelihood thật của ba thư. Khi có cả người gửi quen, ta cần học thêm w.
+
+Thêm ba người gửi đã lưu để w cũng có tác dụng.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Từ một biến sang hai biến
@@ -1459,16 +1479,20 @@ class: lecture
 $$\ell(w,b)=\underbrace{2\ln p_0+\ln(1-p_0)}_{x=0}
 +\underbrace{\ln p_1+2\ln(1-p_1)}_{x=1}$$
 
-### Chỉnh $w$ chỉ tác động nhóm đã lưu. Chỉnh $b$ tác động cả hai nhóm.
+### Cả hai nhóm phụ thuộc vào $b$, chỉ nhóm đã lưu phụ thuộc vào $w$. Nên chỉnh cả hai thế nào?
 
 <!--
 Thức · CS188 L22
 
+Tách đóng góp của hai nhóm. Mời lớp nhìn lại ba thư ban đầu ở hàng đầu. Nhóm sau có một spam nên chỉ có một ln p₁.
+
 Chỉ số dưới 0 và 1 ở đây chỉ nhóm x, không phải thứ tự mẫu. Đặt mục tiêu p₀=2/3, p₁=1/3. Có thể giải tay b=ln 2, w=−2 ln 2. Thực tế nhiều chiều thường không có công thức đóng tiện như vậy.
+
+Dùng hai đạo hàm riêng để theo dõi cả hai biến.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Gradient chỉ hướng tăng nhanh nhất
@@ -1487,26 +1511,30 @@ class: lecture
 
 $$\nabla\ell=\begin{pmatrix}\partial\ell/\partial w\\[3pt]\partial\ell/\partial b\end{pmatrix}.$$
 
-Khi gradient khác 0, nó chỉ hướng tăng nhanh nhất tại chỗ nếu cùng xét các bước rất nhỏ có độ dài bằng nhau.
+Khi gradient khác 0, nó chỉ hướng tăng nhanh nhất tại chỗ với các bước rất nhỏ có cùng độ dài Euclid.
 
 </div>
 </div>
 
-Hình minh họa đường đồng mức. Các trục là tham số, không phải đặc trưng của email.
+Hình minh họa nguyên lý. Ta sẽ tính hướng đi cụ thể cho sáu thư ở bước tiếp theo.
 
 <!--
 Thức · CS188 L22
 
+Đọc bản đồ tham số của bài toán hai biến. Chỉ vào mũi tên cam vuông góc với đường đồng mức, hướng về giá trị cao hơn.
+
 Hình elip mô tả nguyên lý, không phải đồ thị số của sáu mẫu. Với bước δ nhỏ, thay đổi xấp xỉ ∇ℓᵀδ. Theo Cauchy–Schwarz, tích lớn nhất khi δ cùng chiều gradient với độ dài Euclid cố định. Không suy ra một bước dài luôn tăng.
+
+Thay hình minh họa bằng phép tính tại gốc tọa độ.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Cập nhật đồng thời hai tham số
 
-## Độ dốc theo điểm của mỗi nhóm bằng số spam thật trừ số spam kỳ vọng.
+## Đạo hàm theo điểm số của mỗi nhóm bằng số spam thật trừ số spam kỳ vọng.
 
 Với $p_0=\sigma(b)$ và $p_1=\sigma(w+b)$, chỉ nhóm 1 phụ thuộc vào $w$. Cả hai nhóm đều phụ thuộc vào $b$.
 
@@ -1526,18 +1554,22 @@ $$\begin{pmatrix}w\\b\end{pmatrix}_{\text{mới}}
 
 **Nhóm đã lưu** $(x=1)$ có xác suất spam giảm từ $0{,}5$ xuống $\sigma(-0{,}5)\approx 0{,}378$.
 
-**Nhóm chưa lưu** $(x=0)$ vẫn có xác suất spam $0{,}5$ vì $wx=0$ và $b$ vẫn bằng $0$, nên $\sigma(wx+b)=\sigma(0)=0{,}5$.
+**Nhóm chưa lưu** $(x=0)$ vẫn có $p_0=0{,}5$ vì $wx=0$ và $b$ chưa đổi.
 
 </v-click>
 
 <!--
 Thức · CS188 L22
 
+Cập nhật hai biến cùng lúc từ gradient vừa định nghĩa. Mỗi nhóm có ba thư nên số spam kỳ vọng là ba lần xác suất spam của nhóm.
+
 Đạo hàm theo b ban đầu bằng 0 vì toàn bộ có đúng ba spam và kỳ vọng ba. Sau khi w đổi, đạo hàm b sẽ khác 0. Nhấn mạnh không dùng w mới để tính đạo hàm b trong cùng bước.
+
+Bước này dùng cả sáu mẫu. Nếu có hàng triệu mẫu thì chi phí ra sao?
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Khi có hàng triệu email
@@ -1551,19 +1583,23 @@ $$\theta_{\text{mới}}=\theta+\alpha\frac{1}{|J|}\sum_{i\in J}\nabla_\theta\ln 
 | Cách chọn $J$ | Một bước dùng | Đánh đổi |
 |---|---|---|
 | Batch | Cả $N$ mẫu | Đúng gradient trung bình, tốn công mỗi bước |
-| SGD | Một mẫu ngẫu nhiên | Bước rẻ, hướng có thể dao động mạnh |
-| Mini-batch | Một nhóm, ví dụ 32 mẫu | Tận dụng tính song song, thường ít nhiễu hơn SGD |
+| Stochastic | Một mẫu ngẫu nhiên | Bước rẻ, hướng có thể dao động mạnh |
+| Mini-batch | Một nhóm, ví dụ 32 mẫu | Tận dụng tính song song, thường ít nhiễu hơn một mẫu |
 
-### Ở đây ta lấy trung bình để so sánh các cỡ nhóm.
+Lấy trung bình giúp chuẩn hóa độ lớn bước cập nhật theo số mẫu. Trên cùng tập dữ liệu, tổng và trung bình có cùng nghiệm tối ưu nhưng gradient trung bình bằng gradient tổng chia cho $N$.
 
 <!--
 Thức · CS188 L22
 
+Giảm chi phí mỗi bước. Với sáu thư và cùng α, lấy trung bình làm bước ngắn đi sáu lần. SGD thường chỉ stochastic gradient descent trên loss âm. Ta đang dùng stochastic gradient ascent trên log-likelihood, hai hướng cập nhật tương ứng như nhau. Một mẫu rẻ hơn nhưng chưa chắc đạt đích sớm hơn.
+
 Trước đó dùng tổng. Với cùng sáu mẫu, gradient trung bình bằng gradient tổng chia 6, có thể bù bằng đổi α. Nếu lấy mẫu đều, gradient nhóm là ước lượng không chệch của gradient trung bình. Một epoch là một lượt qua tập train khi duyệt từng nhóm.
+
+Vì cỡ nhóm và cách chuẩn hóa ảnh hưởng bước đi, cần thử α.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Chọn tốc độ học và kiểm tra kết quả
@@ -1580,16 +1616,20 @@ Dùng thư đã gắn nhãn nhưng không tham gia cập nhật trọng số. Ch
 
 ### 3. Nếu tối ưu tốt mà vẫn phân loại sai?
 
-Hãy xem lại ranh giới mà mô hình có thể tạo ra.
+Nếu thuật toán đã tìm được tham số tốt mà vẫn phân loại sai, có thể chính mô hình không biểu diễn được quy luật cần học.
 
 <!--
 Thức · CS188 L22
 
+Phân biệt tối ưu chưa tốt và giới hạn của mô hình. Nếu loss dao động, thử giảm α. Nếu mọi bộ tham số đều sai thì đổi α cũng không đủ.
+
 Đi lên ℓ tương đương đi xuống −ℓ, đổi dấu cả mục tiêu lẫn hướng. Không chọn tốc độ chỉ vì một bước đẹp. Nhắc lại train, validation và test ngay tại đây. Trong sáu thư, cùng x có hai nhãn nên thiếu thông tin. Ví dụ tiếp theo sẽ giữ đủ thông tin nhưng vẫn gặp giới hạn hình học.
+
+Xem hình dạng ranh giới khi có hai đặc trưng.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Giới hạn của một đường thẳng
@@ -1600,21 +1640,25 @@ class: lecture
 
 $$z=w_1x_1+w_2x_2+b \qquad p=\sigma(z)\ge 0{,}5 \iff z\ge 0$$
 
-Với ít nhất một trọng số khác 0, tập điểm có $z=0$ là một đường thẳng. Gradient Ascent có thể đổi vị trí và hướng của đường này.
+Sigmoid phi tuyến nhưng tăng nghiêm ngặt và $\sigma(0)=0{,}5$. Khi $w_1,w_2$ không đồng thời bằng 0, biên $z=0$ vẫn là đường thẳng trong mặt phẳng đầu vào.
 
 ### Có bộ dữ liệu nào mà mọi đường thẳng đều phân loại sai?
 
 <!--
 Thức · CS188 L22
 
+Tìm giới hạn của Logistic sau khi tối ưu. Khi cả hai trọng số bằng 0, z cố định nên tất cả đầu vào có cùng dự đoán.
+
 Sigmoid phi tuyến nhưng nó tăng nghiêm ngặt. Ngưỡng cố định trên xác suất vẫn cho ngưỡng trên điểm. Kết luận đang nói về không gian đặc trưng đã chọn. Tách riêng vấn đề thiếu thông tin trong ví dụ email với vấn đề hình dạng đường biên sau đây.
+
+Đưa ra bốn trạng thái công tắc để thử giới hạn này.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
-# Vì sao hồi quy Logistic không tách được XOR?
+# Tại sao Logistic Regression không giải được XOR?
 
 Dựa vào hai công tắc $x_1$ và $x_2$, hãy dự đoán đèn sáng hay tắt. Quy ước 0 là tắt, 1 là bật.
 
@@ -1640,12 +1684,14 @@ Có thể dùng **một đường thẳng** để tách hai chấm tròn khỏi 
 
 <v-click>
 
-**Không.** Hai đoạn nối các điểm cùng lớp cắt nhau ở tâm. Nếu một đường thẳng tách được hai lớp, mỗi đoạn sẽ nằm trọn ở một phía và chúng không thể cắt nhau.
+Hai đoạn nối các điểm cùng lớp cắt nhau tại $(0{,}5; 0{,}5)$. Nếu tách được, hai đoạn phải nằm ở hai phía và không thể cắt nhau. **Đổi đặc trưng có giúp tách được hai lớp không?**
 
 </v-click>
 
 <!--
 Thức · CS188 L22
+
+Chứng minh giới hạn bằng hình học. Nếu tách được, một đoạn phải hoàn toàn trong nửa mặt phẳng z âm, đoạn kia trong nửa mặt phẳng z không âm. Giao điểm không thể thuộc cả hai.
 
 Trang trước cho thấy với hai đặc trưng ban đầu và ngưỡng 0,5, biên quyết định của hồi quy Logistic là một đường thẳng. Ta thử xem đường thẳng có đủ cho luật XOR, tức “hoặc loại trừ”, hay không.
 
@@ -1654,15 +1700,17 @@ Chỉ vào dòng thứ hai. Công tắc thứ nhất tắt, công tắc thứ ha
 Mời lớp thử kẻ đường phân cách. Hai đường nét đứt nối các điểm cùng nhãn, không phải đường phân cách. Bấm → để giải thích vì sao không thể tách. Tâm (0,5 ; 0,5) là giao điểm hình học, không phải trạng thái công tắc thứ năm.
 
 Kết luận chỉ áp dụng khi dùng trực tiếp x₁ và x₂. Nếu thay hai đầu vào bằng các đặc trưng mới, ta có thể giữ tầng Logistic ở cuối không?
+
+Thử thay tọa độ trước khi đưa vào Logistic.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Cho mạng học cách biểu diễn đầu vào
 
-## Giữ đầu ra Logistic, thêm hai đại lượng trung gian $h_1,h_2$.
+## Tầng ẩn biến hai đầu vào $x_1,x_2$ thành hai đặc trưng mới $h_1,h_2$.
 
 <LectureFigure kind="network" />
 
@@ -1671,308 +1719,369 @@ $$h_j=g(a_{j1}x_1+a_{j2}x_2+c_j)
 
 Ở nơ-ron ẩn $j$, $a_{j1},a_{j2}$ là trọng số đầu vào, $c_j$ là độ lệch và $g$ là hàm kích hoạt. Tầng ra dùng trọng số $v_1,v_2$ và độ lệch $b$.
 
-### Vì sao tầng ẩn cần hàm kích hoạt phi tuyến?
+### Nếu chỉ cộng các đầu vào có trọng số với độ lệch (phép affine), mạng có mạnh hơn?
 
 <!--
 Thức · CS188 L22
 
+Đưa hai nơ-ron vào giữa đầu vào và bộ phân loại vừa xét. Đọc từng cạnh đi vào h₁, nhân mỗi đầu vào với trọng số riêng rồi cộng c₁ và áp dụng g.
+
 Chỉ vào hai nút mới. Chỉ số j là 1 hoặc 2. Một tầng ẩn và một tầng đầu ra có tham số, đầu vào không tính vào hai tầng đó. Có thể xếp thêm tầng ẩn. Cả a, c, v, b đều được học. Đặc trưng cũ là hai công tắc, đặc trưng mới do từng nơ-ron tạo ra.
+
+Nếu g trả lại nguyên giá trị đầu vào thì sao?
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Thêm tầng có đủ để giải XOR?
 
-## Thử bỏ bước phi tuyến bằng cách đặt $g(t)=t$.
+## Thử bỏ tính phi tuyến ở tầng ẩn bằng cách đặt $g(t)=t$.
 
-Gom các trọng số tầng ẩn vào ma trận $A$, các độ lệch vào vector $c$. Đặt $x=(x_1,x_2)^\top$, $h=(h_1,h_2)^\top$ và $v=(v_1,v_2)^\top$.
+Phép affine gồm phần tuyến tính và độ lệch. Ma trận $A$ chứa trọng số của hai nơ-ron ẩn, vector $c$ chứa hai độ lệch. Các vector $x,h,v,c$ đều có hai phần tử.
 
 $$h=Ax+c \qquad z=v^\top h+b$$
 
 <v-click>
 
-### Thế $h$ vào công thức tính điểm
+### Thế đặc trưng ẩn vào công thức tính điểm
 
-$$z=v^\top(Ax+c)+b=\underbrace{(v^\top A)}_{\text{trọng số mới}}x+\underbrace{(v^\top c+b)}_{\text{độ lệch mới}}$$
+$$z=v^\top(Ax+c)+b=\underbrace{(v^\top A)}_{w_{\rm eff}^\top}x+\underbrace{(v^\top c+b)}_{b_{\rm eff}}=w_{\rm eff}^\top x+b_{\rm eff}$$
 
-Khi $g(t)=t$, ta gộp được hai tầng thành một. Điểm số vẫn có dạng $z=w_1x_1+w_2x_2+b$ như trong hồi quy Logistic. Vì vậy, ranh giới $z=0$ vẫn là đường thẳng, không thể tách nhóm đèn sáng khỏi nhóm đèn tắt.
+Nhiều phép affine liên tiếp vẫn gộp được thành một phép affine. Ta chỉ đổi trọng số và độ lệch, nên vẫn chưa tách được XOR.
+
+### Để tạo ranh giới phi tuyến, ta cần hàm kích hoạt phi tuyến ở tầng ẩn.
 
 </v-click>
 
 <!--
 Thức · CS188 L22
 
+Kiểm tra trường hợp vừa nêu. Ma trận A cỡ 2 × 2, v chuyển vị là hàng 1 × 2 nên tích với A cho hàng hai trọng số. Tích với c là một số. Phép affine có thể không giữ gốc khi độ lệch khác 0.
+
 Ký hiệu ⊤ là chuyển vị. A có hai hàng và hai cột, mỗi hàng tương ứng một nơ-ron ẩn. Nêu trường hợp trọng số mới bằng 0 thì quyết định là hằng. Không cần chứng minh bằng quy nạp cho nhiều tầng.
+
+Tìm hàm g không thể gộp theo cách này.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Hàm kích hoạt thay đổi điều gì?
 
-## Gọi $t$ là tổng có trọng số cộng độ lệch ở một nơ-ron.
+## Cùng nhận điểm $t$ từ tổng có trọng số cộng độ lệch, mỗi hàm biến đổi $t$ ra sao?
 
-| Hàm $g$ | Đầu ra | Tác dụng |
-|---|---|---|
-| ReLU | $\max(0,t)$ | Bỏ phần âm, giữ phần dương |
-| Tanh | $\dfrac{e^t-e^{-t}}{e^t+e^{-t}}$ | Nén về khoảng $(-1,1)$, giữ dấu |
-| Sigmoid | $\dfrac{1}{1+e^{-t}}$ | Nén về $(0,1)$, dùng ở đầu ra nhị phân |
+<LearningPlots kind="activation" />
 
-### Đèn chỉ sáng khi đúng một công tắc bật. Làm sao nhận ra từng trường hợp?
+### Với XOR, ta cần nhận ra hai cách để đèn sáng.
 
-- Chỉ công tắc 1 bật $(1,0)$. Đây là lúc duy nhất $x_1>x_2$, tức là $x_1-x_2>0$.
-- Chỉ công tắc 2 bật $(0,1)$. Đây là lúc duy nhất $x_2>x_1$, tức là $x_2-x_1>0$.
+Chỉ công tắc 1 bật thì $x_1-x_2=1$. Chỉ công tắc 2 bật thì $x_2-x_1=1$. Khi hai công tắc cùng trạng thái, cả hai hiệu đều bằng 0.
 
-Nếu cộng hai hiệu trên, chúng luôn triệt tiêu nhau. Làm thế nào để chỉ giữ lại giá trị dương?<br>
-Ta áp dụng **ReLU** cho từng hiệu trước khi cộng, với $g(t)=\max(0,t)$.
+**Thử dùng ReLU** để chỉ giữ phần dương của từng hiệu. Mỗi nơ-ron sẽ nhận ra một trường hợp đèn sáng.
 
 <!--
 Thức · CS188 L22
+
+So sánh ba đường cong sau khi đã thấy giới hạn của phép affine. Tanh và sigmoid khả vi tại mọi điểm hữu hạn. Trừ hai hiệu thay vì cộng vẫn chỉ cho 2(x₁−x₂), hai mẫu sáng ở hai phía của 0. Một ngưỡng không chọn được cả hai.
 
 Nhắc lại 1 là bật, 0 là tắt. Nếu cả hai cùng bật hoặc cùng tắt thì hai hiệu đều bằng 0. Với (1,0), hai hiệu là 1 và −1. Ta muốn nơ-ron thứ nhất trả về 1 và nơ-ron thứ hai trả về 0 để hai hiệu không triệt tiêu nhau khi cộng. Đáp án là ReLU. Đồ thị ReLU gấp khúc tại 0 nên không thể biểu diễn bằng một đường thẳng duy nhất. Ở 0 nó không khả vi, thư viện có thể quy ước đạo hàm bằng 0. Giữ Tanh để chuẩn bị cho demo huấn luyện, phân biệt sigmoid ở đầu ra với phi tuyến ở tầng ẩn.
+
+Xem tọa độ sau khi lấy phần dương.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
-# Một mạng giải được XOR
+# Một mạng có thể giải XOR
 
-## Dựng tay hai đặc trưng $h_1=\max(0,x_1-x_2)$ và $h_2=\max(0,x_2-x_1)$.
+## Tự chọn trọng số để tạo hai đặc trưng cho hai trường hợp đèn sáng.
 
-<div class="lesson-split">
+$$h_1=\operatorname{ReLU}(x_1-x_2)\qquad h_2=\operatorname{ReLU}(x_2-x_1)\qquad z=h_1+h_2-0{,}5$$
 
+<div class="xor-map">
+<LectureFigure kind="xor" />
+<span>→</span>
 <LectureFigure kind="hidden" />
-
 <div>
 
-| $(x_1,x_2)$ | $(h_1,h_2)$ | $h_1+h_2$ |
-|---|---|---|
-| (0,0) | (0,0) | 0 |
-| (1,1) | (0,0) | 0 |
-| (0,1) | (0,1) | 1 |
-| (1,0) | (1,0) | 1 |
-
-Chọn $z=h_1+h_2-0{,}5$. Khi $z\ge0$, mô hình dự đoán đèn sáng.
+| Đầu vào | $(h_1,h_2)$ | $z$ | $p=\sigma(z)$ |
+|---|---|---|---|
+| (0,0) | (0,0) | −0,5 | 0,3775 |
+| (1,1) | (0,0) | −0,5 | 0,3775 |
+| (0,1) | (0,1) | 0,5 | 0,6225 |
+| (1,0) | (1,0) | 0,5 | 0,6225 |
 
 </div>
 </div>
 
-### Ta vừa tự chọn trọng số. Mạng có học được chúng từ bốn nhãn không?
+Hai mẫu **đèn tắt** trùng ở gốc. Hai mẫu **đèn sáng** nằm phía trên đường $h_1+h_2=0{,}5$.
+
+### Ta đã tự chọn được trọng số. Mạng có thể tự tìm một bộ phù hợp từ dữ liệu không?
 
 <!--
 Thức · CS188 L22
 
+Chứng minh tồn tại một nghiệm bằng hai hiệu vừa dựng. Hai hàng trọng số là (1,−1) và (−1,1), hai độ lệch ẩn bằng 0. Tổng hai ReLU là trị tuyệt đối của hiệu, trừ 0,5 rồi áp sigmoid. Xác suất trên bảng đã làm tròn.
+
 Hỏi trường hợp (1,1) đã đi đâu. Hai mẫu tắt trùng nhau ở gốc nên chỉ thấy ba vị trí. Điểm ±0,5 đủ cho phân loại, xác suất chưa bằng 0 hay 1. Huấn luyện không nhất thiết tìm đúng bộ trọng số dựng tay, chỉ cần tìm một bộ cho kết quả phù hợp.
+
+Bỏ bộ tham số tự chọn và thử huấn luyện.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
-# Huấn luyện cả hai tầng
+# Làm thế nào để mạng tự học trọng số?
 
-## Mỗi mẫu XOR có nhãn thật $y$ và dự đoán $p=\sigma(z)$.
+## Khởi tạo mạng 2–2–1 rồi cho mạng dự đoán trên bốn mẫu XOR có nhãn.
 
 <LectureFigure kind="network" />
 
-Gọi $\theta$ là toàn bộ trọng số và độ lệch của hai tầng. Với mỗi mẫu, $q_i$ là xác suất của nhãn thật. Ta tối đa hóa log-likelihood trung bình.
+Gọi $\theta$ là 9 tham số gồm 4 trọng số và 2 độ lệch ở tầng ẩn, 2 trọng số và 1 độ lệch ở tầng ra. Với $q_i$ là xác suất của nhãn thật, ta dùng Gradient Ascent để tăng log-likelihood trung bình.
 
-$$\bar\ell=\frac14\sum_{i=1}^{4}\ln q_i \qquad
-\theta_{\text{mới}}=\theta+\alpha\nabla_\theta\bar\ell$$
+$$\bar\ell(\theta)=\frac14\sum_{i=1}^{4}\ln q_i \qquad \theta_{\text{mới}}=\theta+\alpha\nabla_\theta\bar\ell(\theta)$$
 
-### Điểm $z$ phụ thuộc vào tầng ẩn. Tính đạo hàm cho trọng số ở đầu mạng thế nào?
+### Trọng số tầng ẩn ảnh hưởng gián tiếp đến dự đoán. Ta tính đạo hàm thế nào?
 
 <!--
 Thức · CS188 L22
 
+Chuyển từ dựng tay sang học. Đếm sáu tham số ẩn và ba tham số đầu ra. Khởi tạo từng tham số rồi tính trung bình log xác suất trên bốn mẫu trước khi cập nhật đồng thời.
+
 Nhắc lại rằng Gradient Ascent đi cùng chiều gradient và α là tốc độ học. Nhắc q bằng p nếu y=1 và 1−p nếu y=0. Mục tiêu vẫn là mục tiêu Logistic, nhưng p phụ thuộc vào nhiều tham số hơn. Tối ưu mạng thường không lồi. Ta sẽ xét một đường truyền trước khi chạy cả mạng.
+
+Theo dấu một trọng số từ tầng ẩn đến mục tiêu.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
-# Quy tắc dây chuyền qua một nơ-ron
+# Làm sao tính gradient của trọng số tầng ẩn?
 
-## Theo dõi một trọng số $a$ từ công tắc $x$ đến điểm đầu ra $z$.
+## Tính xuôi trên một mẫu để thấy trọng số $a$ ảnh hưởng đến dự đoán qua đâu.
 
-Đặt $t=ax+c$, $h=g(t)$ và $z=vh+b$. Giữ các nhánh khác cố định. Gọi $s=\ln q$ là log xác suất của nhãn thật trên một mẫu.
+$$a\longrightarrow t=ax+c\longrightarrow h=g(t)\longrightarrow z=vh+b\longrightarrow p=\sigma(z)\longrightarrow s=\ln q$$
 
-$$a \ \xrightarrow{\ \times x,\,+c\ }\ t\ \xrightarrow{\ g\ }\ h\ \xrightarrow{\ \times v,\,+b\ }\ z\ \xrightarrow{\ \sigma,\ \ln q\ }\ s$$
+Giữ các nhánh khác cố định, gộp phần đóng góp của chúng vào $c,b$. Với nhãn thật $y=1$ thì $q=p$, còn $y=0$ thì $q=1-p$.
 
 <v-click>
 
-### Nhân các độ dốc dọc theo đường truyền
+### Tính ngược từ $s$ về $a$ bằng quy tắc dây chuyền (Chain Rule)
 
-$$\frac{\partial s}{\partial a}
-=\underbrace{(y-p)}_{\partial s/\partial z}\cdot
-\underbrace{v}_{\partial z/\partial h}\cdot
-\underbrace{g'(t)}_{\partial h/\partial t}\cdot
-\underbrace{x}_{\partial t/\partial a}$$
+$$\frac{\partial s}{\partial a}=\underbrace{\frac{\partial s}{\partial z}}_{y-p}\cdot\underbrace{\frac{\partial z}{\partial h}}_{v}\cdot\underbrace{\frac{\partial h}{\partial t}}_{g'(t)}\cdot\underbrace{\frac{\partial t}{\partial a}}_{x}=(y-p)\,v\,g'(t)\,x$$
 
-**Ví dụ:** Đèn sáng ($y=1$), mạng dự đoán $p=0{,}5$. Giả sử $x=1$, $v=2$ và $t>0$ nên ReLU có $g'(t)=1$.
+Đạo hàm theo $z$ gộp cả sigmoid và log xác suất. Với đèn sáng $(y=1)$, $p=0{,}5$, $v=2$, ReLU tại $t>0$ và $x=1$, ta được $(1-0{,}5)\times2\times1\times1=1$.
 
-$$\frac{\partial s}{\partial a}=(1-0{,}5)\times 2\times 1\times 1=1$$
+**Đạo hàm dương** nên tăng nhẹ $a$ và giữ nguyên các tham số khác sẽ làm tăng $s$ trên mẫu này.
 
-**Ý nghĩa:** Đạo hàm dương cho biết tăng nhẹ $a$ sẽ làm tăng xác suất dự đoán đèn sáng trên mẫu này.
+### Nếu có cả triệu tham số, ta phải viết riêng từng đạo hàm sao?
 
 </v-click>
 
 <!--
 Thức · CS188 L22
 
-Lấy t=1, ReLU, v=2, b=−2 để mọi số nhất quán. Nếu y=1 thì đạo hàm ln σ(z) là 1−p. Nếu y=0 thì đạo hàm ln(1−σ(z)) là −p. Đây là đạo hàm log xác suất, dấu ngược với đạo hàm loss. Khi một tham số ảnh hưởng theo nhiều đường phải cộng các đóng góp.
+Tính một thành phần gradient của bước trước. a là trọng số của đầu vào x. Khi y=1, s=ln p nên ds/dz=p′/p=1−p. Khi y=0, s=ln(1−p) nên ds/dz=−p′/(1−p)=−p. Cả hai viết gọn là y−p vì p′=p(1−p). Đọc hàng trên từ trái sang phải, hàng dưới lần ngược từ s. Kết quả 1 là độ dốc trên một mẫu, chưa phải mức tăng của cả tập.
+
+Lấy t=1, ReLU, v=2, b=−2 để mọi số nhất quán.
+
+Làm thế nào dùng chung những phép tính này cho mọi tham số?
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
-# Lan truyền ngược và đạo hàm tự động
+# Một vòng huấn luyện mạng nơ-ron
 
-## Làm thế nào tính gradient của cả mạng mà không tính lại từng đường?
+## Lan truyền ngược dùng lại các kết quả trung gian để tính gradient cho cả mạng.
 
-### 1. Lan truyền xuôi (forward)
+<div class="cycle-v5">
+<div><strong>1. Tính xuôi</strong><br>Tính và lưu đặc trưng ẩn, xác suất dự đoán và giá trị hàm mục tiêu.</div>
+<div><strong>2. Lan truyền ngược</strong><br>Nhân các đạo hàm cục bộ dọc từng đường. Cộng đóng góp từ các nhánh để có gradient.</div>
+<div><strong>3. Cập nhật tham số</strong><br>Gradient Ascent dùng gradient vừa tính để cập nhật đồng thời trọng số và độ lệch.</div>
+</div>
+<svg viewBox="0 0 1032 61" aria-label="Lặp lại từ bước 1 với tham số mới"><path d="M877 3V38H155V5m-9 11 9-11 9 11" fill="none" stroke="#2235af" stroke-width="3"/><rect x="345" y="18" width="342" height="40" fill="white"/><text x="516" y="45" text-anchor="middle" fill="#2235af">Tính lại với tham số mới</text></svg>
 
-Từ đầu vào, tính các giá trị trung gian, xác suất và mục tiêu $\bar\ell$. Lưu những giá trị cần cho đạo hàm.
+**Backpropagation** là thuật toán áp dụng quy tắc dây chuyền ở bước 2. Thư viện như PyTorch có thể tự động tính các đạo hàm này từ chương trình tính xuôi (Automatic Differentiation).
 
-### 2. Lan truyền ngược (backpropagation)
-
-Đi ngược từ $\bar\ell$. Nhân với đạo hàm cục bộ và cộng các đóng góp khi nhiều nhánh gặp nhau. Thư viện như PyTorch có thể tự làm bước này bằng đạo hàm tự động.
-
-### 3. Cập nhật bằng Gradient Ascent
-
-Dùng gradient vừa tính để thay đổi tham số. Lặp lại trên dữ liệu huấn luyện.
+### Bây giờ chúng ta đã có đầy đủ quy trình để mạng tự học. Hãy quay lại bài toán XOR và kiểm tra xem điều đó có thực sự hoạt động không.
 
 <!--
 Thức · CS188 L22
 
-Hỏi lớp sau khi chỉ gọi backward thì trọng số đã đổi chưa. Chưa, cần bước tối ưu riêng. Autodiff là cơ chế rộng hơn, backprop ứng dụng đạo hàm tự động chế độ ngược cho mạng. Berkeley L22 tr.33–34 chỉ yêu cầu hiểu nguyên lý.
+Từ một đường sang cả mạng. Ví dụ đạo hàm theo điểm đầu ra chỉ tính một lần rồi truyền cho cả hai nơ-ron. Nếu một giá trị được dùng ở hai nơi, cộng cả hai đóng góp. Tự động vi phân áp dụng đạo hàm của phép toán, không cần xê dịch tham số để ước lượng.
+
+Nếu chỉ chạy lan truyền ngược, tham số đã đổi chưa? Chưa. Bước này tính gradient, còn thuật toán tối ưu mới dùng gradient để cập nhật. Xem Berkeley L22, trang 33–34.
+
+Đã có vòng lặp, hãy chạy nó trên bốn mẫu XOR.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
-# Thí nghiệm XOR kiểm tra điều gì?
+# Neural Network có thể tự học XOR không?
 
-## Giữ nguyên bốn mẫu và thay đúng một yếu tố ở tầng ẩn.
+## Lần này, ta để mạng tự tìm trọng số bằng lan truyền ngược và Gradient Ascent.
 
-| Điều kiện | Hai lần chạy |
-|---|---|
-| Nhãn đúng | 00 và 11 tắt, 01 và 10 sáng |
-| Kiến trúc | Hai đầu vào, hai nơ-ron ẩn, một đầu ra sigmoid |
-| Khởi tạo | Cùng bộ trọng số và độ lệch cố định |
-| Một vòng | Một bước Gradient Ascent trên trung bình bốn mẫu, $\alpha=1$ |
-| Yếu tố thay đổi | $g(t)=t$ hoặc $g(t)=\tanh(t)$ |
+Để kiểm tra vai trò của tính phi tuyến, ta chỉ thay hàm kích hoạt ở tầng ẩn.
 
-### Dự đoán trước khi chạy
+<div class="pair-v5">
+<div>
 
-Sau 50 vòng, mạng nào có thể phân loại đúng cả bốn điểm với ngưỡng $p=0{,}5$?
+### Mạng A · Identity
+
+$$x\longrightarrow \boxed{g(t)=t}\longrightarrow \sigma(z)$$
+
+</div>
+<div>
+
+### Mạng B · Tanh
+
+$$x\longrightarrow \boxed{g(t)=\tanh(t)}\longrightarrow \sigma(z)$$
+
+</div>
+</div>
+
+Cả hai mạng 2–2–1 dùng cùng 9 giá trị khởi tạo và cùng bốn mẫu. Đèn tắt ở $(0,0),(1,1)$ và sáng ở $(0,1),(1,0)$.
+
+Mỗi bước dùng cả bốn mẫu (full batch) để tăng log-likelihood trung bình với $\alpha=1$. Cả hai dự đoán đèn sáng khi $p\ge 0{,}5$.
+
+### Sau 50 bước, bạn dự đoán mạng nào sẽ phân loại đúng cả bốn mẫu?
 
 <!--
 Thức · CS188 L22
+
+Thiết kế phép so sánh có kiểm soát. Khởi tạo hai hàng (1,−1) và (−1,1), cùng độ lệch −0,15. Tầng ra dùng (0,6 và 0,6), độ lệch −0,2. Identity vẫn gộp được thành một phép affine. Tanh phá được giới hạn này nhưng chưa biết 50 bước có đủ không.
 
 ReLU vừa dùng để dựng một nghiệm bằng tay. Chuyển qua Tanh để xem mạng tự điều chỉnh từ một trạng thái chưa giải được bài. Hai mạng đều có sigmoid cuối. Không tuyên bố mọi khởi tạo hoặc mọi tốc độ học sẽ thành công.
+
+Mời lớp dự đoán rồi chạy cùng số bước cho hai mạng.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Thử nghiệm trên bốn điểm XOR
 
-## Chọn Tuyến tính, luyện 50 vòng. Sau đó chọn Tanh và lặp lại.
+## Chọn Identity, chạy 50 bước rồi lặp lại với Tanh từ cùng điểm xuất phát.
 
 <XorLab />
 
-Mỗi lần chọn hàm sẽ đặt lại trọng số. Ký hiệu là nhãn thật, nền là dự đoán. <i class="off">■ Tắt</i>　<i class="on">● Sáng</i>
+Ký hiệu là nhãn thật, màu nền là dự đoán. <i class="off">■ Tắt</i>　<i class="on">● Sáng</i>
+
+**Tanh có thể học đặc trưng để giải XOR.** Có nghiệm phù hợp và tìm được nghiệm đó là hai vấn đề khác nhau.
 
 <!--
 Thức · CS188 L22
 
-Đọc ký hiệu trước khi bấm. So sánh cột xác suất, số nhãn đúng và log xác suất trung bình. Nếu làm tròn thành 0,500, dấu so sánh cho biết phía của ngưỡng. Nhãn 1 ứng với p ≥ 0,5. Số điểm đúng có thể thay đổi mạnh khi xác suất ở sát ngưỡng. Với khởi tạo này Tanh đạt 4/4 sau 50 vòng. Một lần chạy thất bại không chứng minh bất khả thi, hai đường chéo đã chứng minh điều đó.
+Kiểm chứng dự đoán. Chọn Identity, bấm +50, đọc từng hàng. Chọn Tanh để đặt lại cùng tham số và lặp lại. Ở đây mỗi bước là một epoch vì dùng cả bốn mẫu. Không suy ra Tanh tốt hơn ReLU.
+
+Đọc ký hiệu trước khi bấm. So sánh cột xác suất, số nhãn đúng và log xác suất trung bình. Nếu làm tròn thành 0,500, dấu so sánh cho biết phía của ngưỡng. Nhãn 1 ứng với p ≥ 0,5. Số điểm đúng có thể thay đổi mạnh khi xác suất ở sát ngưỡng. Với khởi tạo này, sau 50 bước Identity đúng 1/4 với log-likelihood trung bình −0,693. Tanh đúng 4/4 với −0,121. Một lần chạy thất bại không chứng minh bất khả thi, hai đường chéo đã chứng minh điều đó.
+
+Bốn điểm này có cho biết kết quả trên dữ liệu chưa thấy không?
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
-# Đúng bốn điểm có nghĩa là học tốt?
+# Mạng nơ-ron mạnh đến mức nào?
 
-## Bốn điểm đã bao phủ toàn bộ đầu vào nhị phân của XOR. Với email, ta còn vô số thư chưa thấy.
+## Ngoài bốn điểm XOR, mạng có thể mô tả những quy luật phức tạp đến đâu?
 
-### Khả năng biểu diễn
+### 1. Biểu diễn được quy luật nào?
 
-Định lý xấp xỉ vạn năng cho biết mạng một tầng ẩn đủ rộng, chẳng hạn dùng sigmoid và đầu ra tuyến tính, có thể xấp xỉ một hàm liên tục trên miền đóng và bị chặn trong không gian hữu hạn chiều với sai số nhỏ tùy ý.
+Theo định lý xấp xỉ vạn năng, với một tầng ẩn đủ rộng dùng sigmoid và đầu ra tuyến tính, mạng có thể xấp xỉ một hàm liên tục bất kỳ trên miền compact trong không gian hữu hạn chiều với sai số nhỏ tùy ý.
 
-### Khả năng học từ dữ liệu
+### 2. Huấn luyện có tìm được tham số phù hợp?
 
-Định lý chỉ nói rằng có bộ trọng số phù hợp. Quá trình tối ưu có thể không tìm thấy bộ đó. Mạng cũng có thể ghi nhớ tập huấn luyện và dự đoán kém trên thư mới.
+Hàm mục tiêu của mạng thường không lõm. Cực đại địa phương hoặc điểm yên ngựa có thể gây khó khăn cho việc tối ưu, dù tồn tại bộ tham số tốt.
 
-### Ta cần một tín hiệu để biết lúc nào nên dừng.
+### 3. Mô hình có dự đoán đúng trên dữ liệu mới?
+
+Bốn mẫu XOR đã bao phủ mọi đầu vào nhị phân. Với email, làm sao biết mô hình đang học quy luật hay chỉ ghi nhớ các thư huấn luyện?
 
 <!--
 Thức · CS188 L22
 
-Không dùng định lý để chứng minh XOR, vì ta đã dựng được nghiệm cụ thể. Tách khả năng biểu diễn, khả năng tối ưu và khả năng tổng quát hóa. Dẫn lại train và validation trước khi đọc bảng.
+Phân biệt tồn tại nghiệm, tìm được nghiệm và dự đoán ngoài tập học. Miền compact trong không gian Euclid là miền đóng và bị chặn. Độ rộng có thể phụ thuộc vào hàm và sai số mong muốn. Điểm yên ngựa có cả hướng tăng và hướng giảm.
+
+Không dùng định lý để chứng minh XOR, vì ta đã dựng được nghiệm cụ thể. Tách khả năng biểu diễn, khả năng tối ưu và khả năng tổng quát hóa. Dẫn lại train và validation trước khi đọc đồ thị.
+
+Quay lại email để kiểm tra trên những thư chưa dùng cập nhật.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
 # Dừng sớm để hạn chế quá khớp
 
-## Trở lại email. Sau mỗi vòng, đo mất mát trung bình $-\bar\ell$ trên hai tập riêng.
+## Sau mỗi lượt qua tập huấn luyện (epoch), đo loss $-\bar\ell$ trên hai tập thư riêng.
 
-| Vòng huấn luyện | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|
-| Huấn luyện | 0,65 | 0,48 | 0,35 | 0,26 | 0,18 |
-| Kiểm định | 0,67 | 0,53 | **0,44** | 0,47 | 0,52 |
+<div class="lesson-split">
+<LearningPlots kind="loss" />
+<div>
 
-Số liệu minh họa. Mất mát càng thấp càng tốt. Chỉ tập huấn luyện được dùng để tính bước cập nhật.
+**Huấn luyện (train)** dùng để cập nhật tham số. Loss tiếp tục giảm qua cả năm epoch.
 
-### Nếu cho phép hai vòng liên tiếp không cải thiện, chọn trọng số ở vòng nào?
+**Kiểm định (validation)** dùng để chọn mô hình, siêu tham số và lúc dừng. Loss thấp nhất là 0,44 ở epoch 3.
+
+**Kiểm tra (test)** chỉ dùng để đánh giá cuối cùng sau khi chốt các lựa chọn.
+
+</div>
+</div>
 
 <v-click>
 
-Dừng sau vòng 5 và khôi phục trọng số ở vòng 3. Khi đã chốt mọi lựa chọn, đánh giá trên tập kiểm tra cuối.
+### Với patience = 2, epoch 4 và 5 đều không cải thiện. Dừng ở epoch 5 và khôi phục trọng số đã lưu ở epoch 3.
 
 </v-click>
 
 <!--
 Thức · CS188 L22
 
-Để lớp chọn vòng trước khi bấm hiện đáp án. Dữ liệu minh họa không lấy từ thí nghiệm XOR. Giải thích patience bằng 2 là lựa chọn ví dụ, không phải hằng số. Theo dõi validation chứ không dùng test để dừng.
+Dùng dữ liệu kiểm định trả lời câu hỏi vừa đặt. Đọc đường cam qua ba epoch cuối, 0,44 rồi 0,47 và 0,52. Lưu tham số mỗi khi loss kiểm định đạt mức thấp mới. Khôi phục bản lưu tốt nhất sau khi dừng.
+
+Để lớp chọn epoch trước khi bấm hiện đáp án. Dữ liệu minh họa không lấy từ thí nghiệm XOR. Giải thích patience bằng 2 là lựa chọn ví dụ, không phải hằng số. Theo dõi validation chứ không dùng test để dừng.
+
+Nhìn lại từ mục tiêu huấn luyện đến lựa chọn mô hình.
 -->
 
 ---
-class: lecture
+class: lecture v5
 ---
 
-# Từ điểm số đến đặc trưng được học
+# Từ bộ lọc thư rác đến mạng học XOR
 
-## Nếu hai email cùng được đoán là spam, ta còn muốn biết gì?
+### Làm sao tìm tham số tốt?
 
-### Mô hình gán bao nhiêu xác suất cho từng thư?
+Ta tăng log-likelihood bằng Gradient Ascent. Tốc độ học quyết định độ dài bước với cùng gradient. Mỗi bước có thể dùng cả tập (batch), một mẫu hoặc một nhóm nhỏ (mini-batch).
 
-Logistic biến điểm thành xác suất. Ta chọn trọng số để tăng tổng log xác suất của các nhãn thật.
+### Khi nào cần mô hình mạnh hơn?
 
-### Nếu chỉnh trọng số vẫn không tách được hai lớp?
+Với hai đầu vào ban đầu, đường thẳng của hồi quy Logistic không tách được XOR. Tầng ẩn phi tuyến tạo ra đặc trưng mới để tầng ra phân loại được bốn điểm.
 
-Với XOR, tầng ẩn phi tuyến tạo đặc trưng mới. Tầng cuối vẫn tính điểm và chuyển thành xác suất như Logistic.
+### Làm sao mạng tự học và dự đoán tốt trên dữ liệu mới?
 
-### Mạng học và được kiểm tra như thế nào?
+Lan truyền ngược dùng quy tắc dây chuyền để tính gradient. Sau mỗi lần cập nhật, ta tiếp tục huấn luyện và theo dõi tập kiểm định để dừng sớm. Cuối cùng, đánh giá trên tập kiểm tra.
 
-Backpropagation tính gradient. Gradient Ascent cập nhật trọng số. Tập kiểm định giúp chọn lúc dừng. Cuối cùng, đo kết quả trên tập kiểm tra.
+## Một mô hình học máy tốt cần có khả năng biểu diễn phù hợp, phương pháp tối ưu hiệu quả và khả năng tổng quát hóa tốt.
 
 <!--
 Thức · CS188 L22
 
-Quay lại hai điểm 3 và 0,1 tương ứng 95,3% và 52,5% trong ví dụ mở đầu. Câu hỏi chốt cho lớp — nếu bỏ mọi phi tuyến ở tầng ẩn nhưng giữ sigmoid cuối, giải XOR được không? Không, vì biên p=0,5 vẫn là z=0. Nguồn CS188 Spring 2025 L21 tr.20–30 và L22 tr.9–35. Dữ liệu số và demo do nhóm minh họa.
+Khép lại bằng ba quyết định. Hỏi lớp đổi tốc độ học có giúp Identity giải XOR không và vì sao cần thư kiểm định dù đã có loss huấn luyện.
+
+Nguồn tham khảo chính là Berkeley CS188 Spring 2025, Lecture 22, trang 9–35. Dữ liệu số và demo do nhóm minh họa.
+
+Mời lớp đặt câu hỏi về một bước cụ thể trong chuỗi từ tham số tới dự đoán.
 -->

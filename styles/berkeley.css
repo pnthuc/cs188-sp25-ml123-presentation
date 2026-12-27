@@ -157,3 +157,20 @@
 .slidev-layout.default.train-split li {line-height:1.15}
 .slidev-layout.default .katex:not(.katex-display .katex) {white-space:nowrap}
 .slidev-layout.default .mono-panel svg text {font-family:Calibri, "Segoe UI", Arial, sans-serif}
+
+/* Lecture 22 */
+.lecture.v5 .katex-display {margin:14px 0;font-size:1.13em}
+.lecture.v5 h3 {margin:15px 0 8px}
+.lecture.v5 p {margin:12px 0}
+.lecture.v5 svg[viewBox="0 0 1000 232"] {height:180px}
+.v5 .xor-map {display:grid;grid-template-columns:27% 3% 27% 43%;align-items:center}
+.v5 .xor-map span:not(.katex *) {color:var(--cobalt)}
+.slidev-layout.v5 .xor-map :is(th,td) {padding:7px;text-align:center}
+.v5 .xor-map svg text {font-size:30px}
+.v5 .pair-v5,.v5 .cycle-v5 {display:grid;grid-template-columns:1fr 1fr;gap:55px;margin:18px 0}
+.v5 .pair-v5>div {border-top:2px solid #2235af}
+.v5 .cycle-v5 {grid-template-columns:repeat(3,1fr);margin-bottom:0}
+.v5 .cycle-v5>div {position:relative;border-top:3px solid #2235af;padding:10px 0}
+.v5 .cycle-v5 strong {color:var(--cobalt);line-height:1.8}
+.v5 .cycle-v5>div:not(:last-child):after {content:"→";position:absolute;right:-44px;top:40%;color:var(--cobalt);font-size:34px}
+.lecture.v5 .xorlab svg {height:325px}

@@ -1,30 +1,14 @@
 <script setup lang="ts">
 import { computed,ref } from 'vue'
-const data = [[0,0],[1,1],[0,1],[1,0]]
+import { data, init, forward as predict, step, logProb } from '../xor.mjs'
 const nonlinear=ref(true)
-const init=()=>[1,-1,-.15,-1,1,-.15,.6,.6,-.2]
 const weights=ref(init())
 const epoch=ref(0)
 function reset(mode:boolean){nonlinear.value=mode;weights.value=init();epoch.value=0}
-function forward(x:number,y:number){
- const [a,b,c,d,e,f,u,v,t]=weights.value
- const g=nonlinear.value?Math.tanh:(z:number)=>z
- const h=g(a*x+b*y+c), k=g(d*x+e*y+f)
- const z=u*h+v*k+t
- return {h,k,z,p:1/(1+Math.exp(-z))}
-}
+const forward=(x:number,y:number)=>predict(weights.value,nonlinear.value,x,y)
 function train(n:number){
  for(let i=0;i<n;i++){
-  const gradient=Array(9).fill(0)
-  for(const [x,y] of data){
-   const {h,k,p}=forward(x,y)
-   const r=(x^y)-p
-   const dh=r*weights.value[6]*(nonlinear.value?1-h*h:1)
-   const dk=r*weights.value[7]*(nonlinear.value?1-k*k:1)
-   const partials=[dh*x,dh*y,dh,dk*x,dk*y,dk,r*h,r*k,r]
-   partials.forEach((val,j)=>gradient[j]+=val)
-  }
-  weights.value=weights.value.map((w,j)=>w+gradient[j]/4)
+  weights.value=step(weights.value, nonlinear.value)
   epoch.value++
  }
 }
@@ -35,7 +19,7 @@ function showProbability(p:number){
  if(p!==0.5 && fmt(p)==='0,500') return p<0.5 ? '< 0,500' : '> 0,500'
  return fmt(p)
 }
-const mean=computed(()=>rows.value.reduce((s,q)=>s-Math.log1p(Math.exp(q.label?-q.z:q.z))/4,0))
+const mean=computed(()=>rows.value.reduce((s,q)=>s+logProb(q.z,q.label)/data.length,0))
 const cells=computed(()=>Array.from({length:36*36},(_,i)=>{
  const x=i%36,y=Math.floor(i/36)
  const {p}=forward((x-5.5)/24,(29.5-y)/24)
@@ -56,11 +40,11 @@ const cells=computed(()=>Array.from({length:36*36},(_,i)=>{
 <text x="-28" y="62">1</text><text x="-28" y="278">0</text><text x="-36" y="17">x₂</text>
 </g></svg>
 <div>
-<div class="actions"><button :aria-pressed="nonlinear" @click.stop="reset(true)">Tanh</button><button :aria-pressed="!nonlinear" @click.stop="reset(false)">Tuyến tính</button><button @click.stop="reset(nonlinear)">Đặt lại</button></div>
+<div class="actions"><button :aria-pressed="nonlinear" @click.stop="reset(true)">Tanh</button><button :aria-pressed="!nonlinear" @click.stop="reset(false)">Identity</button><button @click.stop="reset(nonlinear)">Đặt lại</button></div>
 <table><thead><tr><th>(x₁, x₂)</th><th>Nhãn thật</th><th>p(lớp 1)</th><th>Dự đoán</th></tr></thead>
 <tbody><tr v-for="q in rows" :key="q.x+2*q.y"><td>({{q.x}}, {{q.y}})</td><td>{{q.label}}</td><td>{{showProbability(q.p)}}</td><td :style="{color:Number(q.p>=.5)===q.label?'#1542a4':'#b4490b'}">{{Number(q.p>=.5)}}</td></tr></tbody></table>
-<p aria-live="polite">Vòng {{epoch}}　 Đúng {{correct}}/4　 ℓ trung bình {{fmt(mean)}}</p>
-<div class="actions"><button v-for="n in [1,10,50]" :key="n" class="go" @click.stop="train(n)">+{{n}} vòng</button></div>
+<p aria-live="polite">Bước {{epoch}}　 Đúng {{correct}}/4　 ℓ trung bình {{fmt(mean)}}</p>
+<div class="actions"><button v-for="n in [1,10,50]" :key="n" class="go" @click.stop="train(n)">+{{n}} bước</button></div>
 </div>
 </div>
 </template>
