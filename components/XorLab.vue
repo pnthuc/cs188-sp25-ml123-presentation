@@ -46,7 +46,7 @@ const cells=computed(()=>Array.from({length:36*36},(_,i)=>{
 <div>
 <table><thead><tr><th><span v-html="math('(x_1, x_2)')" /></th><th>Nhãn thật <span v-html="math('y')" /></th><th><span v-html="math('p')" /> (sáng)</th><th>Dự đoán</th></tr></thead>
 <tbody><tr v-for="q in rows" :key="q.x+2*q.y"><td>({{q.x}}, {{q.y}})</td><td>{{q.label}}</td><td>{{showProbability(q.p)}}</td><td :style="{color:Number(q.p>=.5)===q.label?'#1542a4':'#b4490b'}">{{Number(q.p>=.5)}}</td></tr></tbody></table>
-<p aria-live="polite">Epoch {{epoch}}　 Đúng {{correct}}/4　 <span v-html="math('\\bar{s} = ' + num(mean))" /></p>
+<p aria-live="polite">Epoch {{epoch}}　 Đúng {{correct}}/4　 <span v-html="math('\\bar{\\ell} = ' + num(mean))" /></p>
 <div class="actions"><button v-for="n in [1,10,50]" :key="n" class="go" @click.stop="train(n)">+{{n}} epoch</button><button @click.stop="reset()">Đặt lại</button></div>
 </div>
 </div>

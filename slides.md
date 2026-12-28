@@ -1498,13 +1498,13 @@ transition: network-grow | network-shrink
 <LectureFigure kind="network" />
 </div>
 
-### Tối đa hóa $s=\ln q$ (ký hiệu gọn thay cho $\ell_i$ của một mẫu có nhãn đúng).
+### Tối đa hóa $\ell_i=\ln q_i$, với $q_i$ là xác suất của nhãn thật ở mẫu thứ $i$.
 
 $$\theta=\big(\underbrace{a_{11},a_{12},a_{21},a_{22},c_1,c_2}_{\text{Tầng ẩn}},\quad\underbrace{v_1,v_2,b}_{\text{Tầng ra}}\big)$$
 
-$$\nabla_\theta s=\left(\frac{\partial s}{\partial a_{11}},\,\frac{\partial s}{\partial a_{12}},\,\frac{\partial s}{\partial a_{21}},\,\frac{\partial s}{\partial a_{22}},\,\frac{\partial s}{\partial c_1},\,\frac{\partial s}{\partial c_2},\,\frac{\partial s}{\partial v_1},\,\frac{\partial s}{\partial v_2},\,\frac{\partial s}{\partial b}\right)$$
+$$\nabla_\theta \ell_i=\left(\frac{\partial \ell_i}{\partial a_{11}},\,\frac{\partial \ell_i}{\partial a_{12}},\,\frac{\partial \ell_i}{\partial a_{21}},\,\frac{\partial \ell_i}{\partial a_{22}},\,\frac{\partial \ell_i}{\partial c_1},\,\frac{\partial \ell_i}{\partial c_2},\,\frac{\partial \ell_i}{\partial v_1},\,\frac{\partial \ell_i}{\partial v_2},\,\frac{\partial \ell_i}{\partial b}\right)$$
 
-$$\theta_{\text{mới}}=\theta+\alpha\,\nabla_\theta s\qquad(\alpha\text{ là tốc độ học})$$
+$$\theta_{\text{mới}}=\theta+\alpha\,\nabla_\theta \ell_i\qquad(\alpha\text{ là tốc độ học})$$
 
 ### Tầng ra tính như Logistic — còn trọng số tầng ẩn như $a_{11}$ tính đạo hàm sao?
 
@@ -1518,7 +1518,7 @@ Thức · CS188 L22
 
 Trước đó ta biết đáp án XOR nên có thể tự chọn trọng số. Bây giờ ta khởi tạo mạng rồi học từ bốn mẫu có nhãn. Đọc θ theo thứ tự trên hình.
 
-Xét một mẫu trước. Nếu đèn sáng thì q = p, nếu đèn tắt thì q = 1 − p. Vì ln là hàm tăng, tăng s cũng làm tăng q. Gradient gồm 9 đạo hàm riêng theo đúng thứ tự trong θ. α là tốc độ học. Ta dùng dấu cộng vì muốn tăng s.
+Xét một mẫu trước. Nếu đèn sáng thì qᵢ = p, nếu đèn tắt thì qᵢ = 1 − p. Vì ln là hàm tăng, tăng ℓᵢ cũng làm tăng qᵢ. Gradient gồm 9 đạo hàm riêng theo đúng thứ tự trong θ. α là tốc độ học. Ta dùng dấu cộng vì muốn tăng ℓᵢ.
 
 Slide sau minh họa một bước Gradient Ascent trên một mẫu. Nếu dùng cả bốn mẫu cùng lúc, ta lấy trung bình bốn gradient trước khi cập nhật.
 -->
@@ -1578,19 +1578,19 @@ $$p=\sigma(z)=\sigma(0)=\frac{1}{1+e^0}=0{,}5$$
 </div>
 <div v-else-if="$clicks===6">
 
-### So với nhãn thật $y=1$, ta có $q=p$ và tính log xác suất $s$.
+### So với nhãn thật $y=1$, ta có $q_i=p$ và tính log xác suất $\ell_i$.
 
-$$y=1\quad\Rightarrow\quad q=p=0{,}5\qquad\Rightarrow\qquad s=\ln q=\ln(0{,}5)\approx-0{,}6931$$
+$$y=1\quad\Rightarrow\quad q_i=p=0{,}5\qquad\Rightarrow\qquad \ell_i=\ln q_i=\ln(0{,}5)\approx-0{,}6931$$
 
 </div>
 <div v-else-if="$clicks>=7 && $clicks<=14" :key="$clicks" class="reverse-math">
 <div v-if="$clicks===7">
 
-### 1. Từ $s$ về $p$
+### 1. Từ $\ell_i$ về $p$
 
-$$y=1\quad\Rightarrow\quad q=p\quad\Rightarrow\quad s=\ln p$$
+$$y=1\quad\Rightarrow\quad q_i=p\quad\Rightarrow\quad \ell_i=\ln p$$
 
-$$\frac{\partial s}{\partial p}=\frac{1}{p}=\frac{1}{0{,}5}=2$$
+$$\frac{\partial \ell_i}{\partial p}=\frac{1}{p}=\frac{1}{0{,}5}=2$$
 
 </div>
 <div v-else-if="$clicks===8">
@@ -1600,7 +1600,7 @@ $$\frac{\partial s}{\partial p}=\frac{1}{p}=\frac{1}{0{,}5}=2$$
 $$p=\sigma(z)=\frac{1}{1+e^{-z}}$$
 
 $$\frac{\partial p}{\partial z}=p(1-p)=0{,}25\qquad\Rightarrow\qquad
-\frac{\partial s}{\partial z}=\frac{\partial s}{\partial p}\cdot\frac{\partial p}{\partial z}=2\times0{,}25=0{,}5$$
+\frac{\partial \ell_i}{\partial z}=\frac{\partial \ell_i}{\partial p}\cdot\frac{\partial p}{\partial z}=2\times0{,}25=0{,}5$$
 
 </div>
 <div v-else-if="$clicks===9">
@@ -1610,7 +1610,7 @@ $$\frac{\partial p}{\partial z}=p(1-p)=0{,}25\qquad\Rightarrow\qquad
 $$z=v_1h_1+v_2h_2+b$$
 
 $$\frac{\partial z}{\partial h_1}=v_1=2\qquad\Rightarrow\qquad
-\frac{\partial s}{\partial h_1}=\frac{\partial s}{\partial z}\cdot v_1=0{,}5\times 2=1$$
+\frac{\partial \ell_i}{\partial h_1}=\frac{\partial \ell_i}{\partial z}\cdot v_1=0{,}5\times 2=1$$
 
 </div>
 <div v-else-if="$clicks===10">
@@ -1620,7 +1620,7 @@ $$\frac{\partial z}{\partial h_1}=v_1=2\qquad\Rightarrow\qquad
 $$h_1=\operatorname{ReLU}(t_1)=\max(0,t_1),\qquad t_1=1>0$$
 
 $$\frac{\partial h_1}{\partial t_1}=g'(t_1)=1\qquad\Rightarrow\qquad
-\frac{\partial s}{\partial t_1}=\frac{\partial s}{\partial h_1}\cdot g'(t_1)=1\times1=1$$
+\frac{\partial \ell_i}{\partial t_1}=\frac{\partial \ell_i}{\partial h_1}\cdot g'(t_1)=1\times1=1$$
 
 </div>
 <div v-else-if="$clicks===11">
@@ -1630,34 +1630,34 @@ $$\frac{\partial h_1}{\partial t_1}=g'(t_1)=1\qquad\Rightarrow\qquad
 $$t_1=a_{11}x_1+a_{12}x_2+c_1$$
 
 $$\frac{\partial t_1}{\partial a_{11}}=x_1=1\qquad\Rightarrow\qquad
-\frac{\partial s}{\partial a_{11}}=\frac{\partial s}{\partial t_1}\cdot x_1=1\times1=1$$
+\frac{\partial \ell_i}{\partial a_{11}}=\frac{\partial \ell_i}{\partial t_1}\cdot x_1=1\times1=1$$
 
 </div>
 <div v-else-if="$clicks===12">
 
-### Tái sử dụng $\frac{\partial s}{\partial z}=0{,}5$ cho nhánh dưới ($a_{21}$)
+### Tái sử dụng $\frac{\partial \ell_i}{\partial z}=0{,}5$ cho nhánh dưới ($a_{21}$)
 
 $$t_2=a_{21}x_1+a_{22}x_2+c_2,\qquad h_2=\operatorname{ReLU}(t_2)$$
 
-$$\frac{\partial s}{\partial t_2}=\underbrace{\frac{\partial s}{\partial z}}_{0{,}5}\cdot v_2\cdot g'(t_2)=1\qquad\Rightarrow\qquad\frac{\partial s}{\partial a_{21}}=\frac{\partial s}{\partial t_2}\cdot x_1=1\times1=1$$
+$$\frac{\partial \ell_i}{\partial t_2}=\underbrace{\frac{\partial \ell_i}{\partial z}}_{0{,}5}\cdot v_2\cdot g'(t_2)=1\qquad\Rightarrow\qquad\frac{\partial \ell_i}{\partial a_{21}}=\frac{\partial \ell_i}{\partial t_2}\cdot x_1=1\times1=1$$
 
 </div>
 <div v-else-if="$clicks===13">
 
 ### Gradient của 9 tham số
 
-$$\nabla_\theta s=\left(\frac{\partial s}{\partial a_{11}},\,\frac{\partial s}{\partial a_{12}},\,\frac{\partial s}{\partial a_{21}},\,\frac{\partial s}{\partial a_{22}},\,\frac{\partial s}{\partial c_1},\,\frac{\partial s}{\partial c_2},\,\frac{\partial s}{\partial v_1},\,\frac{\partial s}{\partial v_2},\,\frac{\partial s}{\partial b}\right)$$
+$$\nabla_\theta \ell_i=\left(\frac{\partial \ell_i}{\partial a_{11}},\,\frac{\partial \ell_i}{\partial a_{12}},\,\frac{\partial \ell_i}{\partial a_{21}},\,\frac{\partial \ell_i}{\partial a_{22}},\,\frac{\partial \ell_i}{\partial c_1},\,\frac{\partial \ell_i}{\partial c_2},\,\frac{\partial \ell_i}{\partial v_1},\,\frac{\partial \ell_i}{\partial v_2},\,\frac{\partial \ell_i}{\partial b}\right)$$
 
-$$\nabla_\theta s=\left(1;\;0;\;1;\;0;\;1;\;1;\;0{,}5;\;0{,}25;\;0{,}5\right)$$
+$$\nabla_\theta \ell_i=\left(1;\;0;\;1;\;0;\;1;\;1;\;0{,}5;\;0{,}25;\;0{,}5\right)$$
 
-Hai đạo hàm theo $a_{12},\,a_{22}$ bằng $0$ vì $x_2=0$; tầng ra cũng tái sử dụng $\frac{\partial s}{\partial z}=0{,}5$.
+Hai đạo hàm theo $a_{12},\,a_{22}$ bằng $0$ vì $x_2=0$; tầng ra cũng tái sử dụng $\frac{\partial \ell_i}{\partial z}=0{,}5$.
 
 </div>
 <div v-else>
 
 ### Cập nhật đồng thời 9 tham số
 
-$$\theta_{\text{mới}}=\theta+\alpha\,\nabla_\theta s\qquad(\alpha=0{,}1)$$
+$$\theta_{\text{mới}}=\theta+\alpha\,\nabla_\theta \ell_i\qquad(\alpha=0{,}1)$$
 
 $$\theta_{\text{mới}}=(1;\,-1;\,0{,}5;\,1;\,0;\,0;\,2;\,2;\,-3)+0{,}1\cdot(1;\,0;\,1;\,0;\,1;\,1;\,0{,}5;\,0{,}25;\,0{,}5)$$
 
@@ -1700,9 +1700,9 @@ $$p=\sigma(0{,}9275)=\frac{1}{1+e^{-0{,}9275}}\approx0{,}7166$$
 
 ### Tính lại log xác suất của nhãn thật.
 
-$$y=1\quad\Rightarrow\quad q=p\quad\Rightarrow\quad s=\ln\sigma(0{,}9275)\approx-0{,}3333$$
+$$y=1\quad\Rightarrow\quad q_i=p\quad\Rightarrow\quad \ell_i=\ln\sigma(0{,}9275)\approx-0{,}3333$$
 
-Trên cùng mẫu, $p$ tăng từ $0{,}5$ lên $0{,}7166$ và $s$ tăng từ $-0{,}6931$ lên $-0{,}3333$.
+Trên cùng mẫu, $p$ tăng từ $0{,}5$ lên $0{,}7166$ và $\ell_i$ tăng từ $-0{,}6931$ lên $-0{,}3333$.
 
 </div>
 
@@ -1730,13 +1730,13 @@ Thức · CS188 L22
 
 Giữ nguyên mạng vừa giới thiệu. Chỉ vào a₁₁ trên cạnh ngang phía trên. Cố định đầu vào và các tham số còn lại. Nhánh h₂ vẫn góp vào z nhưng không phụ thuộc vào a₁₁.
 
-Bấm → lần lượt để hiện đầu vào, điểm tầng ẩn, ReLU, điểm đầu ra, xác suất. Bấm lần 6 để hiện s. Từ lần 7 đến 11, mỗi lần đi ngược một cạnh màu cam và nhân thêm một đạo hàm cục bộ theo quy tắc móc xích. Đây là tham số minh họa cho một mẫu. Với y = 1, q = p nên đạo hàm log p theo z là 1 − p. Với y = 0, q = 1 − p nên đạo hàm là −p. Cả hai đều bằng y − p.
+Bấm → lần lượt để hiện đầu vào, điểm tầng ẩn, ReLU, điểm đầu ra, xác suất. Bấm lần 6 để hiện ℓᵢ. Từ lần 7 đến 11, mỗi lần đi ngược một cạnh màu cam và nhân thêm một đạo hàm cục bộ theo quy tắc móc xích. Đây là tham số minh họa cho một mẫu. Với y = 1, qᵢ = p nên đạo hàm log p theo z là 1 − p. Với y = 0, qᵢ = 1 − p nên đạo hàm là −p. Cả hai đều bằng y − p.
 
 Ví dụ x₁ = 1, x₂ = 0, y = 1, hai ReLU cho h₁ = 1 và h₂ = 0,5. Chọn v₁ = v₂ = 2 và b = −3 thì z = 0, p = 0,5. Đạo hàm theo a₁₁ bằng (1 − 0,5) × 2 × 1 × 1 = 1. Tăng nhẹ a₁₁ làm tăng log xác suất của nhãn thật trên mẫu này.
 
-Dừng ở lần bấm 11 để đọc kết quả đạo hàm theo a₁₁. Nhịp trình bày: lướt nhanh bước 1–5 (tính xuôi), dồn trọng tâm vào bước 12 khi nhánh dưới **tái sử dụng** ∂s/∂z = 0,5 đã tính sẵn (linh hồn của Backprop), và ở bước 13 chỉ nhanh vì sao ∂s/∂a₁₂ = ∂s/∂a₂₂ = 0 (do x₂ = 0). Các độ lệch có đạo hàm cục bộ bằng 1. Dùng toàn bộ giá trị cũ để tính gradient trước khi cập nhật. Đây là một bước trên một mẫu, chưa phải kết quả của cả bốn mẫu XOR.
+Dừng ở lần bấm 11 để đọc kết quả đạo hàm theo a₁₁. Nhịp trình bày: lướt nhanh bước 1–5 (tính xuôi), dồn trọng tâm vào bước 12 khi nhánh dưới **tái sử dụng** ∂ℓᵢ/∂z = 0,5 đã tính sẵn (linh hồn của Backprop), và ở bước 13 chỉ nhanh vì sao ∂ℓᵢ/∂a₁₂ = ∂ℓᵢ/∂a₂₂ = 0 (do x₂ = 0). Các độ lệch có đạo hàm cục bộ bằng 1. Dùng toàn bộ giá trị cũ để tính gradient trước khi cập nhật. Đây là một bước trên một mẫu, chưa phải kết quả của cả bốn mẫu XOR.
 
-Ở lần bấm 14, chỉ các tham số được cập nhật. Bấm thêm 5 lần để tính lại t, h, z, p và s trên cùng mẫu với bộ tham số mới. So sánh xác suất và log xác suất trước và sau cập nhật.
+Ở lần bấm 14, chỉ các tham số được cập nhật. Bấm thêm 5 lần để tính lại t, h, z, p và ℓᵢ trên cùng mẫu với bộ tham số mới. So sánh xác suất và log xác suất trước và sau cập nhật.
 
 Nếu dùng cả bốn mẫu để cập nhật một lần thì sao?
 -->
@@ -1749,21 +1749,21 @@ class: lecture v5
 
 ## Batch Gradient Ascent — dùng **cả bốn mẫu** XOR cho mỗi lần cập nhật.
 
-Với mẫu thứ $i$, gọi $q_i$ là xác suất mạng gán cho nhãn đúng và đặt $s_i=\ln q_i$.
+Với mẫu thứ $i$, gọi $q_i$ là xác suất mạng gán cho nhãn đúng và đặt $\ell_i=\ln q_i$.
 
-$$\bar{s}=\frac{s_1+s_2+s_3+s_4}{4}$$
+$$\bar{\ell}=\frac{\ell_1+\ell_2+\ell_3+\ell_4}{4}$$
 
 ### 1. Tính gradient của từng mẫu với cùng một bộ tham số $\theta$.
 
-$$\nabla_\theta s_1,\qquad \nabla_\theta s_2,\qquad \nabla_\theta s_3,\qquad \nabla_\theta s_4$$
+$$\nabla_\theta \ell_1,\qquad \nabla_\theta \ell_2,\qquad \nabla_\theta \ell_3,\qquad \nabla_\theta \ell_4$$
 
 ### 2. Lấy trung bình bốn gradient.
 
-$$\nabla_\theta \bar{s}=\frac{\nabla_\theta s_1+\nabla_\theta s_2+\nabla_\theta s_3+\nabla_\theta s_4}{4}$$
+$$\nabla_\theta \bar{\ell}=\frac{\nabla_\theta \ell_1+\nabla_\theta \ell_2+\nabla_\theta \ell_3+\nabla_\theta \ell_4}{4}$$
 
 ### 3. Cập nhật cả 9 tham số một lần với tốc độ học $\alpha$.
 
-$$\theta_{\text{mới}}=\theta+\alpha\,\nabla_\theta \bar{s}$$
+$$\theta_{\text{mới}}=\theta+\alpha\,\nabla_\theta \bar{\ell}$$
 
 Khác với cách cộng tổng ở ví dụ email, ta chia trung bình để độ lớn bước cập nhật không phình theo số mẫu.
 

@@ -36,7 +36,7 @@ const nodes=computed(()=>[
   {x:458,y:210,name:'h₂',at:3,value:net.value.h[1],back:12},
   {x:645,y:151,name:'z',at:4,value:net.value.z,back:8},
   {x:800,y:151,name:'p',at:5,value:net.value.probability,back:7},
-  {x:974,y:151,name:'s',at:6,value:net.value.score},
+  {x:974,y:151,name:'ℓᵢ',at:6,value:net.value.score},
 ].slice(0,props.showTarget?9:8))
 // Each connection is clipped to the perimeter of its two nodes.
 const edges=[
