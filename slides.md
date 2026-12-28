@@ -36,9 +36,13 @@ Naïve Bayes, hồi quy Logistic và mạng nơ-ron học cách phân loại t�
 </div>
 
 <!--
-Thiện · Mở đầu
+**Thiện · 1**
 
-Nếu chỉ cho máy xem vài hình đã ghi nhãn, làm sao nó nhận ra một hình mới? Thiện trình bày cách Naïve Bayes và hồi quy Logistic dự đoán xác suất của nhãn. Thức giải thích cách tìm trọng số và cách mạng nơ-ron học đặc trưng. Bắt đầu với Naïve Bayes.
+Chào thầy và các bạn, mình là Thiện. Nếu chỉ xem vài bức hình đã ghi nhãn, làm sao máy nhận ra một hình mới? Hôm nay nhóm mình sẽ theo dõi cách máy đưa ra và sửa một dự đoán.
+
+**Giải thích** Mình sẽ bắt đầu với thư rác và chữ số viết tay. Sau đó Thức sẽ minh họa cách máy điều chỉnh trọng số và tự học đặc trưng.
+
+**Chuyển ý** Giả sử chưa đọc thư, mình đã biết khoảng một phần ba số thư là rác. Đọc thêm một từ thì dự đoán thay đổi thế nào?
 -->
 
 ---
@@ -79,16 +83,13 @@ MSSV: `24120228`
 </div>
 
 <!--
-Bài toán Phân loại (Classification):
-Cho đầu vào x, dự đoán nhãn (lớp) y trong một tập hữu hạn. Đây là một trong những công nghệ thương mại phổ biến nhất của AI.
+**Thiện · 2**
 
-Các ứng dụng thực tế:
-- Chẩn đoán y tế: triệu chứng → tên bệnh.
-- Phát hiện gian lận: giao dịch → gian lận / bình thường.
-- Chấm bài tự động: văn bản → điểm số.
-- Phân loại thư: email → spam / ham (hoặc phòng ban CSKH).
-- Phân tích cảm xúc: đánh giá → khen / chê.
-- Nhận diện ngôn ngữ: đoạn văn → tiếng Việt / Anh / Nhật…
+Naïve Bayes trả lời câu hỏi ấy bằng cách đếm. Ta đếm số thư rác, rồi đếm xem mỗi từ xuất hiện thường xuyên đến đâu trong từng loại thư.
+
+**Giải thích** Bayes giúp suy từ bằng chứng về nhãn. Chữ “naïve” chỉ giả định đơn giản hóa cách các bằng chứng liên hệ với nhau khi đã biết nhãn.
+
+**Chuyển ý** Trước khi tính, mình muốn làm rõ máy học phần nào trong mô hình này.
 -->
 
 ---
@@ -126,6 +127,16 @@ act: "Mở đầu"
 </div>
 </div>
 
+<!--
+**Thiện · 3**
+
+Ở bài mạng Bayes, đề thường cho sẵn bảng xác suất có điều kiện, viết tắt là CPT. Ta dùng bảng đó để suy luận. Với hộp thư thực tế, ai sẽ điền hàng nghìn con số vào bảng?
+
+**Giải thích** Trong ví dụ hôm nay, ta chọn trước cấu trúc mạng. Máy ước lượng các con số từ thư đã gán nhãn. Đến khi có thư mới, ta lại dùng bảng vừa học để suy luận.
+
+**Chuyển ý** Thử bắt đầu bằng ba email. Các bạn dựa vào dấu hiệu nào để phân loại chúng?
+-->
+
 ---
 act: "Phân loại"
 ---
@@ -159,11 +170,13 @@ act: "Phân loại"
 </div>
 
 <!--
-Đặc trưng (Features) là gì?
-Là những dấu hiệu giúp máy phân biệt spam và ham:
-- Từ vựng: FREE!, money, ORDER, NHẬN THƯỞNG, CLICK…
-- Mẫu văn bản: giá tiền ($99), viết IN HOA.
-- Phi văn bản: người gửi có trong danh bạ không? Có gửi hàng loạt cho nhiều người không?
+**Thiện · 4**
+
+Mời các bạn đọc ba thư. Dấu hiệu nào khiến mình nghi ngờ thư thứ hai? Có thể là chữ in hoa, đường dẫn hoặc lời hứa nhận thưởng.
+
+**Giải thích** Mỗi thư là một mẫu. Spam và ham là hai nhãn có thể chọn. Những tín hiệu đo được như có viết hoa toàn bộ hay không là đặc trưng. Chỉ riêng việc nhắc đến một con số chưa đủ kết luận, vì thư xin điểm cũng có số.
+
+**Chuyển ý** Nếu thay email bằng ảnh và tăng từ hai lên mười nhãn, bài toán thay đổi ra sao?
 -->
 
 ---
@@ -213,10 +226,13 @@ act: "Phân loại"
 </div>
 
 <!--
-Đặc trưng có thể dùng:
-- Pixel thô: ô (6, 8) đang bật (đậm) hay tắt (trắng).
-- Đặc trưng hình dáng: số thành phần liên thông, tỷ lệ dài/rộng, số vòng khép kín (NumLoops).
-- Ngày nay, đặc trưng thường được mô hình tự học thay vì thiết kế thủ công.
+**Thiện · 5**
+
+Thử đọc ảnh có dấu hỏi. Nếu hai bạn đọc ra hai số khác nhau, máy có thể biểu diễn sự phân vân ấy thế nào?
+
+**Giải thích** Máy nhận một lưới độ đậm. Có thể dùng từng ô làm đặc trưng hoặc đếm số vòng khép kín. Nhãn vẫn là một trong mười chữ số. Ta cần cách so sánh các khả năng khi nét viết mơ hồ.
+
+**Chuyển ý** Mình sẽ gọi nhãn chưa biết là Y và dùng những gì nhìn thấy làm bằng chứng.
 -->
 
 ---
@@ -250,6 +266,16 @@ act: "Mô hình Naïve Bayes"
   <img src="/images/robot-spam-cans.png" alt="Robot phân loại hộp SPAM" class="pdf-img" style="max-height:330px;" />
 </div>
 </div>
+
+<!--
+**Thiện · 6**
+
+Đọc P(Y ∣ F₁,…,Fₙ) là xác suất của từng nhãn sau khi đã quan sát các đặc trưng. Chữ F viết hoa chỉ biến, còn f viết thường là giá trị cụ thể trên ảnh này.
+
+**Giải thích** Theo Bayes, với cùng một ảnh f, ta so sánh P(Y) × P(f ∣ Y). Mẫu số P(f) giống nhau cho mọi nhãn. Nhãn có tích lớn nhất cũng có xác suất hậu nghiệm lớn nhất.
+
+**Chuyển ý** Làm sao tính xác suất của cả một lưới mà không phải lưu bảng cho mọi bức ảnh có thể có?
+-->
 
 ---
 class: digit-features
@@ -319,9 +345,13 @@ $$P(Y \mid F_{0,0} \dots F_{15,15}) \propto P(Y) \prod_{i,j} P(F_{i,j} \mid Y)$$
 </div>
 
 <!--
-Ghi nhớ: Nhãn Y là "nguyên nhân" chung; các điểm ảnh F₁ ... Fₙ không nối với nhau (độc lập có điều kiện khi biết Y).
+**Thiện · 7**
 
-Ta cần học gì? Chỉ cần học xác suất tiên nghiệm P(Y) và từng bảng xác suất điều kiện nhỏ P(Fᵢ,ⱼ | Y)!
+Đọc sơ đồ từ Y xuống từng ô. Khi cố định chữ số, mô hình coi các ô độc lập với nhau. Ngoài thực tế, các ô kề nhau thường cùng thuộc một nét bút. Đây là giả định để giảm số lượng tham số.
+
+**Giải thích** Lưới 16 × 16 cho 256 giá trị. Dấu ∏ nghĩa là nhân 256 xác suất ứng với trạng thái thực tế của từng ô, kể cả ô trắng. Nhân thêm P(Y) đúng một lần. Dấu ∝ nghĩa là tỉ lệ thuận vì đã lược mẫu số chung.
+
+**Chuyển ý** Thử đọc hai ô được khoanh trên một lưới nhỏ hơn.
 -->
 
 ---
@@ -333,6 +363,16 @@ act: "Mô hình Naïve Bayes"
 <div style="text-align:center;margin-top:26px;">
   <img src="/images/graph-digit-cpts.png" alt="Bảng xác suất tiên nghiệm P(Y) và xác suất điều kiện của pixel F(3,1) và F(5,5)" class="pdf-img" style="max-height:430px;" />
 </div>
+
+<!--
+**Thiện · 8**
+
+Chỉ vào hàng số 3. Trước khi nhìn ảnh, mỗi số có xác suất 0,1. Hai bảng bên phải ghi xác suất ô có mực khi đã biết chữ số.
+
+**Giải thích** Ô (3,1) đang trắng nên lấy 1 − 0,05 = 0,95. Ô (5,5) có mực nên lấy 0,90. Chỉ xét hai ô, điểm của số 3 là 0,1 × 0,95 × 0,90 = 0,0855. Đây là điểm chung của nhãn và hai quan sát. Muốn có hậu nghiệm phải chia cho tổng điểm của mọi nhãn.
+
+**Chuyển ý** Nếu thay từng ô ảnh bằng từng vị trí từ, ta dùng lại phép nhân này thế nào?
+-->
 
 ---
 act: "Naïve Bayes cho văn bản"
@@ -367,6 +407,16 @@ $$P(Y, W_1 \dots W_n) = P(Y) \prod_{i=1}^{n} P(W_i \mid Y)$$
 
 </div>
 </div>
+
+<!--
+**Thiện · 9**
+
+Wᵢ là từ xuất hiện ở vị trí i trong thư. Với mỗi nhãn, mọi vị trí cùng tra một bảng. Ta nhân xác suất của nhãn với xác suất từng lần xuất hiện của từ.
+
+**Giải thích** Đổi chỗ “free” và “now” chỉ đổi thứ tự các thừa số nên tích giữ nguyên. Nếu “free” xuất hiện hai lần, xác suất của nó được nhân hai lần. Mô hình giữ tần suất nhưng mất thông tin về trật tự từ.
+
+**Chuyển ý** Thử tra bảng xem từ nào giúp phân biệt hai loại thư.
+-->
 
 ---
 class: word-counts
@@ -429,6 +479,16 @@ $$P(Y, W_1 \dots W_n) = P(Y) \prod_{i} P(W_i \mid Y)$$
 </div>
 </div>
 
+<!--
+**Thiện · 10**
+
+Bảng bên trái đếm theo thư. Khoảng hai phần ba là ham và một phần ba là spam. Hai bảng tiếp theo đếm theo lượt từ trong mỗi nhóm thư.
+
+**Giải thích** Ví dụ, 0,0156 là xác suất gặp “và” ở một vị trí trong thư rác. Trong thư thường, con số này là 0,0210. Gặp “và” nghiêng nhẹ về ham. Bảng chỉ liệt kê vài từ phổ biến nên một từ vắng mặt ở đây vẫn có thể có xác suất dương.
+
+**Chuyển ý** Mình sẽ cộng dồn bằng chứng của cả câu và xem đến từ nào dự đoán đổi chiều.
+-->
+
 ---
 class: spam-logs
 act: "Naïve Bayes cho văn bản"
@@ -476,6 +536,16 @@ $$P(\text{spam} \mid w) = \frac{e^{-81.4}}{e^{-81.4} + e^{-84.7}} = \mathbf{96.4
 </div>
 </div>
 
+<!--
+**Thiện · 11**
+
+Bắt đầu bằng ln của tiên nghiệm. Mỗi hàng cộng thêm ln P(từ ∣ nhãn) vì ln của tích bằng tổng các ln. Log tăng nên điểm lớn hơn vẫn thắng, kể cả khi cả hai điểm đều âm.
+
+**Giải thích** Theo cột tổng trên màn hình, “cân” đưa spam lên trước. Từ “khi” có cùng xác suất nên giữ nguyên khoảng cách. Chia cả tử và mẫu cho e mũ −81,4, ta được 1/(1 + exp(−3,3)) ≈ 96,4%. Đây là xác suất cho một thư. Các số hiển thị đã làm tròn, nên dùng cột tổng khi trình bày.
+
+**Chuyển ý** Muốn biết bộ lọc làm tốt trên nhiều thư mới, ta phải đánh giá thế nào?
+-->
+
 ---
 class: train-split
 act: "Huấn luyện & Đánh giá"
@@ -508,6 +578,16 @@ act: "Huấn luyện & Đánh giá"
   </div>
 </div>
 </div>
+
+<!--
+**Thiện · 12**
+
+Tưởng tượng mình có ba hộp thư riêng. Hộp train dùng để đếm. Hộp held-out dùng để so sánh các cách làm trơn. Khi đã chốt lựa chọn, mình mới mở hộp test để báo cáo kết quả.
+
+**Giải thích** Nếu thấy điểm test thấp rồi quay lại chỉnh mô hình theo chính các lỗi ấy, thông tin từ test đã ảnh hưởng đến lựa chọn. Điểm số sau đó có thể quá lạc quan.
+
+**Chuyển ý** Vậy trong lúc học, ta đang giảm loại lỗi nào?
+-->
 
 ---
 act: "Huấn luyện & Đánh giá"
@@ -564,6 +644,16 @@ act: "Huấn luyện & Đánh giá"
   </div>
 </div>
 
+<!--
+**Thiện · 13**
+
+Đi từ đám mây bên trái đến tập train. Ta chỉ quan sát được một mẫu hữu hạn từ thế giới thực. ERM chọn mô hình có mất mát trung bình nhỏ nhất trên mẫu ấy.
+
+**Giải thích** Với mất mát 0–1, đúng tính 0 và sai tính 1. Sai 3 trong 100 thư cho rủi ro thực nghiệm 0,03. Thêm mẫu đại diện hoặc hạn chế độ phức tạp có thể giúp mô hình dự đoán tốt hơn ngoài tập train.
+
+**Chuyển ý** Nhìn hình kế tiếp, thử chọn đường mà bạn tin nhất khi cần dự đoán giữa hai chấm.
+-->
+
 ---
 act: "Tổng quát hóa & Quá khớp"
 ---
@@ -595,6 +685,16 @@ act: "Tổng quát hóa & Quá khớp"
 </div>
 </div>
 
+<!--
+**Thiện · 14**
+
+Chỉ vào hai biên của đường bậc 15. Nó đi sát các điểm đã thấy nhưng dao động mạnh ở nơi ít dữ liệu. Một thay đổi nhỏ ở đầu vào có thể khiến dự đoán thay đổi rất lớn.
+
+**Giải thích** Quá khớp thường thể hiện qua lỗi train thấp và lỗi trên mẫu mới cao hơn nhiều. Nếu đường quá đơn giản đến mức bỏ qua cả xu hướng chính, lỗi trên train cũng cao. Đó là thiếu khớp.
+
+**Chuyển ý** Trong Naïve Bayes, quá khớp có thể nằm gọn trong một con số ở bảng xác suất.
+-->
+
 ---
 act: "Tổng quát hóa & Quá khớp"
 ---
@@ -609,6 +709,16 @@ act: "Tổng quát hóa & Quá khớp"
   <img src="/images/robot-hat-overfit.png" alt="Robot quá khớp" class="pdf-img" style="max-height:260px;" />
 </div>
 </div>
+
+<!--
+**Thiện · 15**
+
+Che hàng cuối và so sánh hai cột. Tiên nghiệm và ô đầu bằng nhau. Hai ô tiếp theo nghiêng về số 3 với tỉ số 0,9/0,1 và 0,7/0,1. Như vậy số 3 đang dẫn 63 lần.
+
+**Giải thích** Mở hàng cuối. Một ô có mực được gán xác suất 0 nếu nhãn là 3. Cả tích của số 3 lập tức bằng 0, nên số 2 thắng trong phép so sánh này. Chưa từng quan sát một nét bút không có nghĩa nét đó bất khả thi.
+
+**Chuyển ý** Con số 0 ấy xuất hiện từ đâu khi ta học bảng xác suất?
+-->
 
 ---
 act: "Ước lượng & Làm trơn"
@@ -630,6 +740,16 @@ act: "Ước lượng & Làm trơn"
   <img src="/images/robot-jellybeans-chart.png" alt="Robot rút kẹo đỏ xanh và vẽ biểu đồ cột" class="pdf-img" style="max-height:300px;" />
 </div>
 </div>
+
+<!--
+**Thiện · 16**
+
+Giả sử mình rút ba viên kẹo và thấy hai đỏ, một xanh. Ước lượng đơn giản nhất cho xác suất đỏ là số lần thấy đỏ chia tổng số lượt, tức 2/3.
+
+**Giải thích** Công thức là c(x)/N. Khi tính P(từ ∣ spam), mẫu số là tổng lượt từ trong thư rác. Khi tính P(spam), mẫu số là tổng số thư. Chọn đúng tập để đếm là điều quan trọng nhất.
+
+**Chuyển ý** Vì sao tần suất quan sát lại là một lựa chọn hợp lý về mặt toán học?
+-->
 
 ---
 class: parameter-fit
@@ -678,6 +798,16 @@ $$\theta_{\text{MAP}} = \arg\max_\theta P(\mathbf{X} \mid \theta)\, P(\theta)$$
 </div>
 </div>
 
+<!--
+**Thiện · 17**
+
+Đọc arg max là tìm giá trị θ làm biểu thức lớn nhất. Ta giữ dữ liệu X cố định rồi thử các θ. Với các lần rút độc lập và xác suất đỏ θ, chuỗi đỏ, đỏ, xanh cho likelihood θ²(1−θ), lớn nhất tại 2/3.
+
+**Giải thích** MAP cân nhắc thêm niềm tin ban đầu P(θ). Theo Bayes, P(X) giữ nguyên khi thay θ nên có thể bỏ lúc so sánh. Nếu tiên nghiệm đều trên cùng miền tham số, MLE và MAP cho cùng lựa chọn.
+
+**Chuyển ý** Nếu cả ba lần đều ra đỏ, MLE sẽ dự đoán gì cho màu xanh?
+-->
+
 ---
 act: "Ước lượng & Làm trơn"
 ---
@@ -695,6 +825,16 @@ act: "Ước lượng & Làm trơn"
   <img src="/images/robot-smoothing-monsters.png" alt="Robot đeo kính râm tự tin giữa ma xanh và quái vật đỏ" class="pdf-img" style="height:225px;" />
 </div>
 </div>
+
+<!--
+**Thiện · 18**
+
+Hãy nhìn hai hình mặt trời. Mình có thể rất tin vào điều đã quan sát nhiều lần, nhưng một lịch sử hữu hạn vẫn có thể bỏ sót một khả năng.
+
+**Giải thích** Với ba viên đỏ và chưa có viên xanh, ước lượng trực tiếp cho xanh là 0/3. Trong Naïve Bayes, chỉ một thừa số 0 cũng xóa hết các bằng chứng khác. Làm trơn dành một phần xác suất cho kết quả có thể xảy ra mà ta chưa gặp.
+
+**Chuyển ý** Ta phải cộng bao nhiêu vào tử và mẫu để tổng xác suất vẫn bằng 1?
+-->
 
 ---
 act: "Ước lượng & Làm trơn"
@@ -748,6 +888,16 @@ $$P_{\text{LAP}, k}(x) = \frac{c(x) + k}{N + k \lvert X \rvert}$$
 </div>
 </div>
 
+<!--
+**Thiện · 19**
+
+Quay lại hai viên đỏ và một viên xanh. Ta thêm k lượt giả cho mỗi màu. Có hai màu nên tổng số lượt tăng thêm 2k. Tổng quát, có ∣X∣ khả năng thì mẫu số là N + k∣X∣.
+
+**Giải thích** Với k = 1, đỏ thành 3/5, xanh thành 2/5. Tổng vẫn là 1. Khi k = 100, số đếm giả lấn át ba lần rút thật nên cả hai gần 1/2. Trong bài toán từ, ∣X∣ là kích thước từ vựng.
+
+**Chuyển ý** Vậy chọn k nhỏ để tin dữ liệu hay k lớn để tránh quá tin vào vài mẫu?
+-->
+
 ---
 class: tuning-plot
 act: "Tinh chỉnh & Đặc trưng"
@@ -794,6 +944,16 @@ act: "Tinh chỉnh & Đặc trưng"
 </div>
 </div>
 
+<!--
+**Thiện · 20**
+
+Chỉ vào hai đầu đồ thị. k nhỏ dễ giữ lại các ước lượng cực đoan. k rất lớn kéo các xác suất về gần nhau, khiến những từ vốn hữu ích khó phân biệt hai lớp.
+
+**Giải thích** Với mỗi k, dùng cùng tập train để lập bảng rồi so độ chính xác trên cùng tập held-out. Chọn k cho kết quả tốt nhất theo tiêu chí đã định. Đỉnh trên hình chỉ minh họa cho một bộ dữ liệu.
+
+**Chuyển ý** Sau khi chọn k, mình vẫn cần đọc những email mà bộ lọc đoán sai.
+-->
+
 ---
 act: "Tinh chỉnh & Đặc trưng"
 ---
@@ -832,6 +992,16 @@ Nhiều email quảng cáo hợp lệ (hoặc lừa đảo tinh vi) viết rất
 </div>
 </div>
 
+<!--
+**Thiện · 21**
+
+Mời lớp đọc hai thư quảng cáo. Giá tiền và đường dẫn có thể xuất hiện cả trong thư hợp lệ. Mình muốn biết thêm điều gì về người gửi trước khi đánh dấu spam?
+
+**Giải thích** Ta có thể mã hóa việc từng liên hệ bằng một biến 0 hoặc 1. Hãy kiểm tra trên held-out xem tín hiệu mới có giảm lỗi không. Hai tín hiệu gần như trùng nhau có thể khiến Naïve Bayes tính cùng một bằng chứng hai lần.
+
+**Chuyển ý** Một cách khác là cho mỗi tín hiệu một trọng số và cộng chúng thành một điểm.
+-->
+
 ---
 class: lecture
 ---
@@ -851,9 +1021,13 @@ $$z\ge 0 \Rightarrow \text{thư rác} \qquad z<0 \Rightarrow \text{thư thườn
 ### Nhân cả $w$ và $b$ với 10 thì điểm số tăng gấp 10 lần về độ lớn nhưng nhãn vẫn giữ nguyên. Vậy điểm số cho biết gì về xác suất?
 
 <!--
-Thiện · Từ nhãn sang xác suất
+**Thiện · 22**
 
-Trong cách viết gộp, b là trọng số của một đặc trưng luôn bằng 1. Ví dụ tiếp theo chỉ dùng một đặc trưng, nên tích vô hướng trở thành phép nhân hai số. Với cùng một mô hình, điểm cho phép xếp hạng các thư, nhưng chưa thể đọc trực tiếp thành xác suất.
+Hình dung mỗi đặc trưng có một lá phiếu với độ mạnh và chiều tác động riêng. Ký hiệu w chuyển vị nhân x nghĩa là nhân từng cặp wⱼ, xⱼ rồi cộng lại. Sau cùng cộng b.
+
+**Giải thích** Khi mọi xⱼ bằng 0, điểm xuất phát là b. Trọng số âm làm điểm giảm khi đặc trưng tăng. Theo quy ước ở đây, điểm từ 0 trở lên được xếp vào spam. Mặt z = 0 là ranh giới quyết định.
+
+**Chuyển ý** Thử giữ đúng một tín hiệu là người gửi có trong danh bạ hay chưa.
 -->
 
 ---
@@ -878,9 +1052,13 @@ $$z=wx+b \qquad \text{Dự đoán spam nếu } z\ge 0$$
 ### Điểm 3 và 0,1 cho biết gì về xác suất thư rác?
 
 <!--
-Thiện · CS188 L21
+**Thiện · 23**
 
-Mời lớp tính điểm B trước. Ở cùng một mô hình, điểm vẫn thể hiện thứ tự nhưng không có đơn vị xác suất. Nhân cả w và b với 10 vẫn giữ mọi quyết định, dù số điểm đổi hẳn. Hai trọng số được đặt để minh họa, chưa phải kết quả huấn luyện.
+Cho lớp tính thư B trước. Người gửi đã lưu nên x = 1. Điểm giảm 2,9 từ mức ban đầu 3, còn 0,1. Với thư A, x = 0 nên điểm giữ nguyên ở 3.
+
+**Giải thích** Cả hai điểm đều dương. B chỉ vừa qua ngưỡng, còn A cách ngưỡng xa hơn. Không thể đọc 0,1 thành 10% vì z có thể nhận bất kỳ số thực nào. Các trọng số ở đây dùng để minh họa.
+
+**Chuyển ý** Ta cần một hàm giữ nguyên thứ tự hai điểm và đưa chúng về khoảng từ 0 đến 1.
 -->
 
 ---
@@ -913,9 +1091,13 @@ B có $z=0{,}1$ nên $p\approx52{,}5\%$.
 ### Đây là dự đoán của mô hình. Ta chọn trọng số theo tiêu chí nào?
 
 <!--
-Thiện · CS188 L21
+**Thiện · 24**
 
-Đổi mã nhãn âm từ −1 sang 0. Chỉ vào hai điểm cam. Hàm tăng, σ(0)=0,5 và hai đầu tiến về 0, 1. Áp sigmoid lên điểm Perceptron tùy ý chưa đảm bảo xác suất đáng tin. Ta cần học theo nhãn thật.
+Chỉ vào giữa đường cong. Khi z = 0 thì e mũ 0 bằng 1 nên p = 1/2. Khi z tăng, e mũ âm z giảm, mẫu số nhỏ đi và p tăng.
+
+**Giải thích** Thư A có xác suất dự đoán 95,3%, thư B chỉ 52,5%. Với ngưỡng 50%, cả hai vẫn bị đánh dấu. Các con số này phụ thuộc vào trọng số. Muốn biết mô hình dự đoán tốt đến đâu, ta cần nhãn thật.
+
+**Chuyển ý** Nếu B thực ra là thư thường, ta nên ghi nhận 52,5% hay phần còn lại?
 -->
 
 ---
@@ -941,9 +1123,13 @@ $$L(\theta)=\prod_{i=1}^{N}q_i
 Log tự nhiên tăng nghiêm ngặt nên tối đa hóa $L$ tương đương tối đa hóa $\ell$.
 
 <!--
-Thiện · CS188 L21
+**Thiện · 25**
 
-L là likelihood khi xem dữ liệu cố định và thay đổi tham số. Đọc ℓ là log-likelihood. Tối đa hóa tổng log tương đương giảm tổng cross-entropy −ℓ. Với dữ liệu tách hoàn toàn và không điều chuẩn, có thể không tồn tại nghiệm hữu hạn. Ở ví dụ sắp tới, mỗi nhóm chứa cả hai nhãn.
+pᵢ luôn chỉ xác suất spam. qᵢ chỉ xác suất gán cho nhãn đúng. Nếu B là thư thường thì qᵢ = 1 − 0,525 = 0,475. Mô hình càng tự tin vào nhãn sai, qᵢ càng gần 0 và ln qᵢ càng âm.
+
+**Giải thích** Giả sử các mẫu độc lập khi đã biết tham số, ta nhân các qᵢ để được L. Lấy ln biến tích thành tổng ℓ, giữ nguyên bộ tham số tối ưu. Tăng ℓ cũng tương đương giảm mất mát −ℓ.
+
+**Chuyển ý** Nếu có ba thư mục, ta lấy xác suất của nhãn đúng từ đâu?
 -->
 
 ---
@@ -967,11 +1153,13 @@ $$P(y=k\mid x)=\frac{e^{z_k}}{\sum_{j=1}^{K} e^{z_j}}\qquad (j\text{ chạy qua 
 ### Nếu nhãn thật là học tập, mẫu này đóng góp $\ln(0{,}2)$ vào $\ell$.
 
 <!--
-Thiện · CS188 L21
+**Thiện · 26**
 
-Softmax chuẩn hóa bằng 2+1+7=10. Điểm lớn nhất vẫn cho lớp có xác suất lớn nhất. Với hai lớp, Softmax cho lớp 1 bằng sigmoid của hiệu hai điểm.
+Mỗi thư mục có một bộ trọng số và một điểm riêng. Softmax lấy hàm mũ để mọi giá trị đều dương, rồi chia cho tổng để các xác suất cộng thành 1.
 
-Chuyển lời cho Thức — “Dù có hai hay nhiều lớp, ta đều muốn tăng tổng log xác suất của các nhãn thật. Nhưng biết cách đánh giá một bộ trọng số rồi, làm sao tìm được bộ tốt hơn? Thức sẽ minh họa từng bước với bộ lọc thư rác.”
+**Giải thích** Vì e mũ ln 2 bằng 2, e mũ 0 bằng 1 và e mũ ln 7 bằng 7, mẫu số là 10. Nếu nhãn thật là học tập, ta lấy 2/10 dù spam đứng đầu. Mẫu này đóng góp ln(0,2) ≈ −1,61.
+
+**Chuyển ý** Mình đã có cách chấm điểm một bộ trọng số. Mời Thức tiếp tục với câu hỏi làm sao tìm được bộ trọng số tốt hơn.
 -->
 
 ---
@@ -991,9 +1179,13 @@ class: lecture v5
 → Qua bài toán **XOR**, ta sẽ xem mạng nơ-ron tạo đặc trưng mới và học bằng cách nào.
 
 <!--
-Thức · CS188 L22
+**Thức · 27**
 
-Cảm ơn Thiện. Mình là Thức. Vừa rồi, Thiện đã trình bày cách đánh giá một bộ trọng số. Phần của mình sẽ trả lời hai câu hỏi. Máy tìm bộ trọng số tốt hơn bằng cách nào? Và nếu đã tìm được bộ tốt nhất mà mô hình vẫn phân loại sai thì sao?
+Cảm ơn Thiện. Mình là Thức. Ta vừa biết cách chấm một bộ trọng số bằng log xác suất của các nhãn thật. Nhưng nếu có hàng nghìn bộ để thử, ta nên thử bộ nào tiếp theo?
+
+**Giải thích** Mình sẽ tách hai vấn đề. Với email, ta tìm tham số tốt hơn trong cùng một mô hình. Với hai công tắc, ta sẽ thấy vì sao đôi khi phải thay cách biểu diễn đầu vào.
+
+**Chuyển ý** Để nhìn rõ từng bước, mình bắt đầu với ba thư và chỉ một tham số có tác dụng.
 -->
 
 ---
@@ -1020,13 +1212,13 @@ $$\ell(b)=\sum_{i=1}^{3}\ell_i(b)=\sum_{i=1}^{3}\ln q_i=\ln p+\ln p+\ln(1-p)=2\l
 Khi $b=0$, mô hình dự đoán 50% cho mỗi thư. Để tăng $\ell(b)$, ta nên tăng hay giảm $b$?
 
 <!--
-Thức · CS188 L22
+**Thức · 28**
 
-Thu bài toán về một biến. Độ lệch b chính là hệ số tự do ở phần trước. Vì x bằng 0 nên mọi lựa chọn w đều cho cùng điểm.
+Đây là ba thư giả lập mới. Cả ba đều có x = 0 nên wx luôn bằng 0, dù w thay đổi thế nào. Vì vậy cả ba nhận cùng xác suất spam p = σ(b).
 
-Ba mẫu mới là dữ liệu giả lập dùng xuyên suốt phần tối ưu, không phải đo lường từ hai email trước. Bài toán một chiều vì chỉ có b ảnh hưởng đến điểm. Ở b=0 mô hình đoán 50% trong khi hai trên ba thư là spam. Hỏi lớp dự đoán hướng.
+**Giải thích** Hai nhãn spam cho hai thừa số p, một nhãn thường cho 1 − p. Lấy log của p²(1 − p) được 2 ln p + ln(1 − p). Tại b = 0, ta dự đoán 50% trong khi tỉ lệ quan sát là 2/3. Mời lớp đoán nên tăng hay giảm b.
 
-Dùng đạo hàm để kiểm tra dự đoán của lớp.
+**Chuyển ý** Dùng đạo hàm để kiểm tra dự đoán ấy.
 -->
 
 ---
@@ -1055,15 +1247,15 @@ $$\ell'(0)=2-3\times 0{,}5=0{,}5>0$$
 </v-click>
 
 <!--
-Thức · CS188 L22
+**Thức · 29**
 
-Viết p = (1 + e⁻ᵇ)⁻¹. Đạo hàm hàm ngoài và đạo hàm e⁻ᵇ cùng mang dấu âm nên hai dấu triệt tiêu. Tách mẫu số thành hai thừa số. Vì e⁻ᵇ = (1 + e⁻ᵇ) − 1, ta có e⁻ᵇ/(1 + e⁻ᵇ) = 1 − p. Bấm để đối chiếu với dự đoán của lớp. Ta sẽ gặp lại quy tắc này khi tính gradient của tầng ẩn.
+Viết sigmoid thành (1 + exp(−b))⁻¹. Khi lấy đạo hàm, hai dấu âm triệt tiêu. Tách kết quả thành p nhân với 1 − p. Đây là độ nhạy của xác suất khi ta thay đổi b.
 
-Tìm chiều thay đổi của b từ ba thư. Khi đạo hàm bằng 0 thì sao? Hàm b³ tại 0 là phản ví dụ cho kết luận cứ dừng là đạt cực đại. Riêng ở đây độ dốc đổi từ dương sang âm.
+**Giải thích** Vì ℓ phụ thuộc vào b qua p, ta nhân đạo hàm của ℓ theo p với đạo hàm của p theo b. Mỗi thư rác đóng góp 1 − p, thư thường góp −p, tổng là 2 − 3p. Mời lớp đoán dấu rồi bấm →.
 
-Đọc dℓ/db là tốc độ thay đổi cục bộ. Đạo hàm ln(1−p) có dấu trừ do đạo hàm bên trong. Có thể đi từ σ(b)=1/(1+exp(−b)) tới σ′=exp(−b)/(1+exp(−b))². Khi p lớn hơn 2/3, hướng sẽ đảo lại.
+[click] Tại b = 0, độ dốc là 0,5 nên tăng nhẹ b sẽ tăng ℓ. Khi p vượt 2/3, độ dốc đổi sang âm. Chính sự đổi dấu này cho thấy ta đi qua cực đại.
 
-Biết chiều rồi, chọn bước dài bao nhiêu?
+**Chuyển ý** Biết hướng rồi, nên bước bao xa?
 -->
 
 ---
@@ -1088,13 +1280,13 @@ $$b_{\text{mới}}=0+1\times0{,}5=0{,}5$$
 ### Tăng $\alpha$ có luôn tốt hơn?
 
 <!--
-Thức · CS188 L22
+**Thức · 30**
 
-Biến dấu dương vừa tìm được thành một bước cụ thể. Chỉ b được học, còn α do người huấn luyện chọn. So sánh hai giá trị âm trên bảng.
+Ta dùng dấu cộng vì muốn tăng ℓ. α là tốc độ học do mình chọn. Với α = 1 và độ dốc 0,5, b mới bằng 0 + 1 × 0,5 = 0,5.
 
-Thay số vào 2 ln p + ln(1−p). Mỗi bước cần tính lại đạo hàm ở điểm mới. Với α=4 bước đầu đến b=2, vượt qua nghiệm ln 2. Bảo lớp chọn dự đoán trước khi chạy.
+**Giải thích** Lưu ý hai số 0,5 có vai trò khác nhau. Ban đầu 0,5 là xác suất. Sau bước này 0,5 là độ lệch, tương ứng p ≈ 0,622. ℓ tăng từ khoảng −2,079 lên −1,922 vì số sau ít âm hơn. Bước tiếp theo phải tính lại độ dốc.
 
-Thử giữ nguyên dữ liệu và chỉ đổi α.
+**Chuyển ý** Nếu chọn α = 4 thì bước đầu đã tới b = 2. Liệu đi xa hơn có tốt hơn?
 -->
 
 ---
@@ -1108,15 +1300,15 @@ class: lecture v5
 <AscentLab />
 
 <!--
-Thức · CS188 L22
+**Thức · 31**
 
-So sánh bước ngắn và bước vượt đỉnh. Log-likelihood Logistic chuẩn là hàm lõm theo tham số nên cực đại địa phương cũng là toàn cục. Điều đó không bảo đảm hội tụ với mọi α. Dữ liệu tách hẳn có thể không có nghiệm hữu hạn, đặc trưng trùng có thể khiến nghiệm không duy nhất. Với mạng nhiều tầng, mục tiêu thường không lõm.
+Cho lớp chọn tốc độ học trước khi chạy. Giữ nguyên dữ liệu và điểm bắt đầu để so sánh công bằng.
 
-Nếu thầy hỏi vì sao mạng nơ-ron thường không có log-likelihood lõm, viết lên bảng một mạng với x = y = 1, một nút ReLU, trọng số đầu ra bằng 1 và các bias bằng 0. Chỉ thay đổi trọng số đầu vào w. Khi đó ℓ(w) = ln σ(ReLU(w)). Với w = −1, 0, 1, lần lượt được −0,693, −0,693, −0,313. Tại 0, đồ thị thấp hơn trung điểm dây cung (−0,503), vi phạm tính lõm. Đây là phản ví dụ cho tính lõm nói chung. Nếu giữ cố định tầng ẩn và chỉ học tầng Logistic cuối thì log-likelihood vẫn lõm theo tham số tầng cuối.
+**Giải thích** Chọn 1, đi một bước và đối chiếu ℓ ≈ −1,922. Thử 4 trong bốn bước để thấy điểm nhảy qua lại. Thử 0,1 để thấy bước ngắn. Đỉnh thỏa p = 2/3, tức tỉ số p/(1 − p) bằng 2. Vì tỉ số này bằng exp(b), ta có b = ln 2. Một bước quá dài có thể vượt đỉnh dù hướng ban đầu đúng.
 
-Chọn 1, bấm một bước và đối chiếu −1,922. Bấm thêm vài lần. Chọn 4 để tự đặt lại rồi đi bốn bước, quan sát hai phía đỉnh. Chọn 0,1 để thấy đi chậm. Đỉnh thỏa p=2/3 nên b=ln 2. Đây là log-likelihood thật của ba thư. Khi có cả người gửi quen, ta cần học thêm w.
+**Nếu cần nói thêm** Nếu thầy hỏi vì sao mạng nơ-ron thường không có log-likelihood lõm, viết lên bảng một mạng với x = y = 1, một nút ReLU, trọng số đầu ra bằng 1 và các bias bằng 0. Chỉ thay đổi trọng số đầu vào w. Khi đó ℓ(w) = ln σ(ReLU(w)). Với w = −1, 0, 1, lần lượt được −0,693, −0,693, −0,313. Tại 0, đồ thị thấp hơn trung điểm dây cung (−0,503), vi phạm tính lõm. Đây là phản ví dụ cho tính lõm nói chung. Nếu giữ cố định tầng ẩn và chỉ học tầng Logistic cuối thì log-likelihood vẫn lõm theo tham số tầng cuối.
 
-Thêm ba người gửi đã lưu để w cũng có tác dụng.
+**Chuyển ý** Bây giờ mình thêm ba người gửi đã lưu để xem w làm thay đổi dự đoán thế nào.
 -->
 
 ---
@@ -1142,13 +1334,13 @@ $$\ell(w,b)=\sum_{i=1}^{6}\ell_i(w,b)=\sum_{i=1}^{6}\ln q_i=\underbrace{2\ln p_0
 ### Làm sao để cập nhật đồng thời cả $w$ và $b$?
 
 <!--
-Thức · CS188 L22
+**Thức · 32**
 
-Tách đóng góp của hai nhóm. Mời lớp nhìn lại ba thư ban đầu ở hàng đầu. Nhóm sau có một spam nên chỉ có một ln p₁.
+Nhìn hàng đầu, x = 0 nên nhóm cũ vẫn dùng p₀ = σ(b). Ở hàng sau, x = 1 nên nhóm mới dùng p₁ = σ(w + b). Chỉ số dưới chỉ nhóm người gửi.
 
-Chỉ số dưới 0 và 1 ở đây chỉ nhóm x, không phải thứ tự mẫu. Đặt mục tiêu p₀=2/3, p₁=1/3. Có thể giải tay b=ln 2, w=−2 ln 2. Thực tế nhiều chiều thường không có công thức đóng tiện như vậy.
+**Giải thích** Mỗi nhóm có ba thư. Nhóm đầu góp 2 ln p₀ + ln(1 − p₀), nhóm sau góp ln p₁ + 2 ln(1 − p₁). Vì nhóm đã lưu có tỉ lệ spam thấp hơn, ta kỳ vọng w âm. Nếu khớp hai tỉ lệ thì b = ln 2 và w + b = −ln 2.
 
-Lúc trước ta chỉ cần chỉnh b. Giờ ta bắt đầu với w và b đều bằng 0 rồi xem Gradient Ascent cập nhật hai tham số này qua từng bước.
+**Chuyển ý** Thử xuất phát từ w và b đều bằng 0. Gradient có đưa w về phía âm như ta đoán không?
 -->
 
 ---
@@ -1174,17 +1366,17 @@ $$(0{,}000;0{,}000)+1\cdot(-0{,}500;0{,}000)=(-0{,}500;0{,}000)$$
 </GradientWalk>
 
 <!--
-Thức · CS188 L22
+**Thức · 33**
 
-Vào thẳng demo. Mỗi đường nối các điểm có cùng log-likelihood. Càng gần màu vàng, giá trị càng cao. Gradient gồm hai đạo hàm riêng theo w và b. Khi khác 0, nó vuông góc với đường đồng mức và chỉ hướng tăng nhanh nhất tại chỗ.
+Mỗi đường đồng mức nối những điểm có cùng ℓ. Ở gốc, hai nhóm đều dự đoán 1,5 thư rác. Nhóm đã lưu chỉ có một thư rác, nên đạo hàm theo w là 1 − 1,5 = −0,5.
 
-Nếu cần minh họa, bấm “Xem 3D”. Hai trục w và b nằm ở độ cao 0. Lúc bắt đầu, chấm cam nằm bên dưới tại ℓ(0,0) = −6 ln 2. Bấm “Xem 2D” để nhìn từ trên xuống.
+**Giải thích** b tác động lên cả hai nhóm. Phần dư +0,5 của nhóm đầu và −0,5 của nhóm sau triệt tiêu. Vì vậy bước đầu chỉ đổi w. Bấm “Đi một bước” rồi hỏi lớp vì sao bước sau có thể đổi cả b. Lúc này p₁ đã giảm, hai phần dư không còn bù nhau.
 
-Tại gốc, p₀ = p₁ = 0,5. Chỉ nhóm đã lưu có w trong điểm số. Cả hai nhóm đều có b. Vì vậy gradient là (−0,5; 0). Hỏi lớp bước thứ hai còn đi ngang không rồi bấm “Đi một bước”.
+**Nếu cần nói thêm** Nếu cần minh họa, bấm “Xem 3D”. Hai trục w và b nằm ở độ cao 0. Lúc bắt đầu, chấm cam nằm bên dưới tại ℓ(0,0) = −6 ln 2. Bấm “Xem 2D” để nhìn từ trên xuống.
 
 Mỗi bước cộng α lần gradient vào (w,b) rồi tính lại gradient ở vị trí mới. Bấm “Đi một bước” nhiều lần để thấy điểm tiến dần tới đỉnh (−2 ln 2, ln 2). Dùng định lý Pythagore với hai thành phần gradient. Bình phương từng đạo hàm riêng, cộng lại rồi lấy căn bậc hai. Ở gốc, độ dài là 0,500. Chọn ngưỡng minh họa 0,010 cho độ dài gradient. Với α = 1, bước 12 vẫn có độ dài 0,024. Đến bước 16, độ dài lần đầu nhỏ hơn ngưỡng, còn 0,008. Tính bằng số chưa làm tròn, chỉ làm tròn khi hiển thị. Tại đỉnh, ℓ ≈ −3,819.
 
-Mỗi bước dùng cả sáu email. Nếu có hàng triệu email thì sao?
+**Chuyển ý** Mỗi bước vừa rồi cần đọc cả sáu thư. Nếu có hàng triệu thư thì sao?
 -->
 
 ---
@@ -1224,15 +1416,13 @@ $$\theta_{\text{mới}}=\theta+\alpha\,\nabla_\theta\ell_J(\theta)$$
 </style>
 
 <!--
-Thức · CS188 L22
+**Thức · 34**
 
-Slide 33 cộng log xác suất của sáu nhãn thật. Slide 34 lấy gradient của tổng đó để cập nhật w và b. Vì đạo hàm của tổng bằng tổng các đạo hàm, ta có thể tính riêng từng gradient rồi cộng lại. Với nhóm J = {1, 2}, ta chỉ cộng hai gradient đầu tiên. Các số trong bảng là thứ tự thư sau khi xáo trộn. Với mỗi thư i, qᵢ là xác suất mô hình gán cho nhãn thật. Tính các gradient trong cùng một nhóm tại cùng bộ tham số, cộng lại rồi mới cập nhật.
+Đọc mỗi cặp ngoặc là một lần cập nhật. Cùng đi qua sáu thư một lượt, batch cập nhật một lần, stochastic sáu lần và mini-batch cỡ hai cập nhật ba lần.
 
-Ở demo sáu thư, mỗi bước dùng cả sáu mẫu. Stochastic chọn một mẫu mỗi bước. Mini-batch cho phép tính song song trên một nhóm nhỏ. Khi đổi cỡ nhóm, cần xem lại tốc độ học α. Ở ví dụ email ta cộng tổng gradient rồi chỉnh α; sang mạng nơ-ron ta có thể chia trung bình theo cỡ nhóm để bước cập nhật không phình theo số mẫu.
+**Giải thích** J là nhóm đang dùng. Vì đạo hàm của tổng bằng tổng các đạo hàm, ta tính từng gradient tại cùng θ trong nhóm, cộng lại rồi mới cập nhật. Nếu đổi từ tổng sang trung bình, với cùng α, bước sẽ ngắn đi bằng số mẫu trong nhóm.
 
-Cả ba cách đều cập nhật trọng số của cùng một mô hình. Để xem giới hạn của hồi quy Logistic, ta thử nó trên bài toán hai công tắc XOR.
-
-Berkeley CS188 Spring 2025, Lecture 22, trang 17–19.
+**Chuyển ý** Cả ba cách đều học cùng một mô hình Logistic. Liệu có quy luật nào mà dù chọn trọng số thế nào ta cũng đoán sai?
 -->
 
 ---
@@ -1277,17 +1467,15 @@ Hai đoạn nối các điểm cùng lớp cắt nhau tại $(0{,}5; 0{,}5)$ nê
 </style>
 
 <!--
-Thức · CS188 L22
+**Thức · 35**
 
-Giới thiệu bài toán mới: hai công tắc điều khiển cùng một bóng đèn (như đèn cầu thang). Quy ước 0 là tắt, 1 là bật. Khác trạng thái thì đèn sáng (luật XOR, “hoặc loại trừ”); cùng trạng thái thì đèn tắt.
+Mời lớp thử hai công tắc. Từ (0,1) đèn sáng, bật thêm công tắc thứ nhất thành (1,1) thì đèn tắt. XOR nghĩa là đúng một trong hai công tắc bật.
 
-Chỉ vào dòng thứ hai (0, 1 → sáng, chấm tròn góc trên trái). Nếu bật thêm công tắc thứ nhất thành (1, 1) thì đèn tắt (hình vuông góc trên phải).
+**Giải thích** Sigmoid tăng và σ(0) = 0,5 nên ngưỡng p ≥ 0,5 tương đương z ≥ 0. Với hai đầu vào, biên z = 0 là đường thẳng nếu có trọng số khác 0. Thử kẻ một đường tách hai màu rồi bấm →.
 
-Sau đó nối sang Logistic Regression: hàm sigmoid phi tuyến nhưng tăng nghiêm ngặt và σ(0) = 0,5, nên ngưỡng p ≥ 0,5 tương đương z ≥ 0. Khi ít nhất một trọng số khác 0, biên w₁x₁ + w₂x₂ + b = 0 là một đường thẳng trong mặt phẳng (x₁, x₂); nếu cả hai trọng số bằng 0 thì mọi đầu vào nhận cùng một dự đoán.
+[click] Mỗi đoạn nối hai điểm cùng nhãn phải nằm trọn về phía của nhãn đó. Hai đoạn cùng đi qua tâm, nên không thể nằm ở hai phía. Tâm chỉ là giao điểm hình học.
 
-Mời lớp thử kẻ một đường thẳng phân cách. Bấm → để hiện hai đường nét đứt nối các điểm cùng nhãn: chúng cắt nhau tại (0,5 ; 0,5), nên không thể nằm ở hai phía khác nhau của cùng một đường thẳng. Tâm (0,5 ; 0,5) chỉ là giao điểm hình học, không phải trạng thái công tắc thứ năm.
-
-Kết luận chỉ áp dụng khi dùng trực tiếp x₁ và x₂. Nếu đổi tọa độ bằng các đặc trưng mới, ta có thể giữ tầng Logistic ở cuối không? Thử thêm tầng ẩn ở slide kế.
+**Chuyển ý** Nếu giữ Logistic ở cuối nhưng đổi tọa độ của bốn điểm trước thì sao?
 -->
 
 ---
@@ -1329,15 +1517,14 @@ $$z=v_1h_1+v_2h_2+b,\quad p=\sigma(z)$$
 .network-zoom {max-width:830px}
 </style>
 
-
 <!--
-Thức · CS188 L22
+**Thức · 36**
 
-Đưa hai nơ-ron vào giữa đầu vào và bộ phân loại vừa xét. Đọc từng cạnh đi vào h₁, nhân mỗi đầu vào với trọng số riêng rồi cộng c₁ và áp dụng g.
+Theo hai cạnh đi vào nơ-ron thứ nhất. a₁₁ nhân x₁, a₁₂ nhân x₂, rồi cộng độ lệch c₁ để được t₁. Áp dụng hàm g mới cho ra đặc trưng h₁.
 
-Chỉ vào hai nút mới. Chỉ số j là 1 hoặc 2. Một tầng ẩn và một tầng đầu ra có tham số, đầu vào không tính vào hai tầng đó. Có thể xếp thêm tầng ẩn. Cả a, c, v, b đều được học. Đặc trưng cũ là hai công tắc, đặc trưng mới do từng nơ-ron tạo ra.
+**Giải thích** Nơ-ron thứ hai có bộ trọng số riêng. Tầng cuối xem h₁ và h₂ như hai đầu vào mới, nhân với v₁ và v₂ rồi cộng b. Ta vẫn dùng sigmoid để tính xác suất đèn sáng. Cả trọng số và độ lệch của hai tầng đều có thể học.
 
-Chỉ vào g giữa t₁ và h₁. Trước khi chọn hàm g, hãy thử kiểm tra: nếu bỏ qua bước biến đổi này và chuyển thẳng t sang h thì sao?
+**Chuyển ý** Nếu bỏ bước biến đổi và cho h bằng đúng t, thêm tầng có giúp gì không?
 -->
 
 ---
@@ -1367,13 +1554,15 @@ Khi $g(t)=t$, ta gộp được hai tầng thành một. Điểm số vẫn có 
 </v-click>
 
 <!--
-Thức · CS188 L22
+**Thức · 37**
 
-Kiểm tra trường hợp vừa nêu. Ma trận A cỡ 2 × 2, v chuyển vị là hàng 1 × 2 nên tích với A cho hàng hai trọng số. Tích với c là một số. Phép affine có thể không giữ gốc khi độ lệch khác 0.
+Thử phép thế một biến. Với h = 2x + 1, thay vào 3h + 2 chỉ được 6x + 5. Ta vẫn có một hệ số nhân x và một số cộng thêm.
 
-Ký hiệu ⊤ là chuyển vị. A có hai hàng và hai cột, mỗi hàng tương ứng một nơ-ron ẩn. Nêu trường hợp trọng số mới bằng 0 thì quyết định là hằng. Không cần chứng minh bằng quy nạp cho nhiều tầng.
+**Giải thích** Với hai đầu vào, mỗi hàng của A là trọng số của một nơ-ron, c chứa hai độ lệch. Dấu ⊤ nghĩa là chuyển vị. Bấm → để nhóm lại các số hạng.
 
-Giờ ta biết g bắt buộc phải phi tuyến. Hãy xem ba hàm kích hoạt phổ biến.
+[click] v chuyển vị nhân A cho hai trọng số mới. v chuyển vị nhân c rồi cộng b cho một độ lệch mới. Dù thêm tầng, biên quyết định vẫn là đường thẳng hoặc dự đoán là hằng.
+
+**Chuyển ý** Muốn giải XOR bằng mạng này, ta cần một phép biến đổi phi tuyến. Thử so sánh ba lựa chọn.
 -->
 
 ---
@@ -1401,13 +1590,13 @@ Với $t=-1$, ba đầu ra lần lượt là $0$, $-0{,}762$ và $0{,}269$ (làm
 ### Hãy thử dùng ReLU ở tầng ẩn: hai nơ-ron có tách được XOR không?
 
 <!--
-Thức · CS188 L22
+**Thức · 38**
 
-Quay lại hⱼ = g(tⱼ). Chọn cùng điểm −1 trên ba trục ngang rồi đọc đầu ra. ReLU giữ phần dương và đưa phần âm về 0. Tanh giữ dấu, còn sigmoid đưa giá trị vào khoảng (0, 1).
+Chọn cùng t = −1 trên ba trục ngang. ReLU trả 0, tanh khoảng −0,76, sigmoid khoảng 0,27. Tại t = 0, hai hàm đầu cho 0 còn sigmoid cho 0,5.
 
-Tanh và sigmoid khả vi tại mọi điểm hữu hạn. ReLU gấp khúc ở 0 nên không có đạo hàm thông thường tại đó. Khi huấn luyện, thư viện có thể quy ước dùng 0.
+**Giải thích** ReLU chặn phần âm và giữ nguyên phần dương. Tanh giữ dấu và giới hạn đầu ra giữa −1 và 1. Sigmoid đưa điểm về khoảng (0,1), phù hợp để đọc xác suất ở đầu ra. ReLU gấp khúc tại 0, trong demo ta quy ước đạo hàm ở đó bằng 0.
 
-Ta vẫn giữ sigmoid ở đầu ra. Thử chọn ReLU cho tầng ẩn để xem nó bẻ lại bốn điểm XOR ra sao.
+**Chuyển ý** Thử dùng ReLU để mỗi nơ-ron nhận ra đúng một trường hợp đèn sáng.
 -->
 
 ---
@@ -1443,17 +1632,13 @@ Hai mẫu đèn tắt trùng nhau tại $(0,0)$. Đường $h_1+h_2=0{,}5$ giờ
 ### Nếu chưa biết phải chọn trọng số nào, làm sao để mạng tự học từ bốn mẫu này?
 
 <!--
-Thức · CS188 L22
+**Thức · 39**
 
-Nhờ hàm phi tuyến như ReLU vừa xem, hai tầng không còn gộp lại thành một đường thẳng nữa. Bây giờ chỉ vào hai đồ thị. Tầng ra vẫn dùng một đường thẳng, nhưng tầng ẩn đã thay đổi tọa độ của các mẫu. ReLU chỉ là một cách dựng ví dụ với bộ trọng số cụ thể.
+Theo điểm (1,0) từ hình trái sang hình phải. Hai hiệu là 1 và −1, qua ReLU còn (1,0). Với (0,1), hai nơ-ron đổi vai. Cả (0,0) lẫn (1,1) đều về gốc nên chỉ còn ba vị trí.
 
-Với (1,0), hai hiệu là 1 và −1. ReLU giữ 1 và đưa −1 về 0. Với (0,1), hai nơ-ron đổi vai. Nếu trừ hai hiệu trực tiếp, hai mẫu sáng nằm ở hai phía của 0 nên một ngưỡng duy nhất không chọn được cả hai.
+**Giải thích** Tổng h₁ + h₂ bằng trị tuyệt đối của x₁ − x₂. Khi hai công tắc khác nhau, tổng là 1. Khi giống nhau, tổng là 0. Trừ 0,5 cho điểm ±0,5, tương ứng xác suất khoảng 62,2% hoặc 37,8%. Chỉ cần nằm đúng phía ngưỡng là phân loại đúng.
 
-Chứng minh tồn tại một nghiệm bằng hai hiệu vừa dựng. Hai hàng trọng số là (1,−1) và (−1,1), hai độ lệch ẩn bằng 0. Tổng hai ReLU là trị tuyệt đối của hiệu, trừ 0,5 rồi áp sigmoid. Xác suất trên bảng đã làm tròn.
-
-Hỏi trường hợp (1,1) đã đi đâu. Hai mẫu tắt trùng nhau ở gốc nên chỉ thấy ba vị trí. Điểm ±0,5 đủ cho phân loại, xác suất chưa bằng 0 hay 1. Huấn luyện không nhất thiết tìm đúng bộ trọng số dựng tay, chỉ cần tìm một bộ cho kết quả phù hợp.
-
-Bỏ bộ tham số tự chọn và thử huấn luyện.
+**Chuyển ý** Mình vừa chọn tay trọng số vì biết quy luật. Nếu chỉ có bốn mẫu đã ghi nhãn thì mạng học bằng cách nào?
 -->
 
 ---
@@ -1485,13 +1670,13 @@ $$\theta_{\text{mới}}=\theta+\alpha\,\nabla_\theta \ell_i\qquad(\alpha\text{ l
 </style>
 
 <!--
-Thức · CS188 L22
+**Thức · 40**
 
-Trước đó ta biết đáp án XOR nên có thể tự chọn trọng số. Bây giờ ta khởi tạo mạng rồi học từ bốn mẫu có nhãn. Đọc θ theo thứ tự trên hình.
+Đếm các tham số trên hình. Bốn cạnh vào tầng ẩn, hai độ lệch ẩn, hai cạnh ra và một độ lệch đầu ra, tổng cộng chín số trong θ.
 
-Xét một mẫu trước. Nếu đèn sáng thì qᵢ = p, nếu đèn tắt thì qᵢ = 1 − p. Vì ln là hàm tăng, tăng ℓᵢ cũng làm tăng qᵢ. Gradient gồm 9 đạo hàm riêng theo đúng thứ tự trong θ. α là tốc độ học. Ta dùng dấu cộng vì muốn tăng ℓᵢ.
+**Giải thích** Với một mẫu i, qᵢ bằng p nếu đèn sáng và 1 − p nếu đèn tắt. Mục tiêu ℓᵢ = ln qᵢ tăng khi mạng gán xác suất cao hơn cho nhãn thật. Mỗi thành phần gradient cho biết ℓᵢ nhạy thế nào khi thay đổi riêng một tham số.
 
-Slide sau minh họa một bước Gradient Ascent trên một mẫu. Nếu dùng cả bốn mẫu cùng lúc, ta lấy trung bình bốn gradient trước khi cập nhật.
+**Chuyển ý** Chọn một cạnh ở xa đầu ra, a₁₁. Làm sao biết thay đổi cạnh ấy sẽ ảnh hưởng đến ℓᵢ bao nhiêu?
 -->
 
 ---
@@ -1697,19 +1882,49 @@ Trên cùng mẫu, $p$ tăng từ $0{,}5$ lên $0{,}7166$ và $\ell_i$ tăng t�
 </style>
 
 <!--
-Thức · CS188 L22
+**Thức · 41**
 
-Giữ nguyên mạng vừa giới thiệu. Chỉ vào a₁₁ trên cạnh ngang phía trên. Cố định đầu vào và các tham số còn lại. Nhánh h₂ vẫn góp vào z nhưng không phụ thuộc vào a₁₁.
+Chỉ vào a₁₁. Ta sẽ đi xuôi để tính dự đoán, đi ngược để đo tác động của cạnh này, rồi kiểm tra lại trên cùng mẫu. Bấm → theo từng bước.
 
-Bấm → lần lượt để hiện đầu vào, điểm tầng ẩn, ReLU, điểm đầu ra, xác suất. Bấm lần 6 để hiện ℓᵢ. Từ lần 7 đến 11, mỗi lần đi ngược một cạnh màu cam và nhân thêm một đạo hàm cục bộ theo quy tắc móc xích. Đây là tham số minh họa cho một mẫu. Với y = 1, qᵢ = p nên đạo hàm log p theo z là 1 − p. Với y = 0, qᵢ = 1 − p nên đạo hàm là −p. Cả hai đều bằng y − p.
+[click] **1 · Đầu vào** Chỉ công tắc thứ nhất bật nên nhãn đúng là sáng.
 
-Ví dụ x₁ = 1, x₂ = 0, y = 1, hai ReLU cho h₁ = 1 và h₂ = 0,5. Chọn v₁ = v₂ = 2 và b = −3 thì z = 0, p = 0,5. Đạo hàm theo a₁₁ bằng (1 − 0,5) × 2 × 1 × 1 = 1. Tăng nhẹ a₁₁ làm tăng log xác suất của nhãn thật trên mẫu này.
+[click] **2 · Điểm ẩn** Vì x₂ bằng 0, hai cạnh từ công tắc thứ hai chưa đóng góp. Ta được 1 và 0,5.
 
-Dừng ở lần bấm 11 để đọc kết quả đạo hàm theo a₁₁. Nhịp trình bày: lướt nhanh bước 1–5 (tính xuôi), dồn trọng tâm vào bước 12 khi nhánh dưới **tái sử dụng** ∂ℓᵢ/∂z = 0,5 đã tính sẵn (linh hồn của Backprop), và ở bước 13 chỉ nhanh vì sao ∂ℓᵢ/∂a₁₂ = ∂ℓᵢ/∂a₂₂ = 0 (do x₂ = 0). Các độ lệch có đạo hàm cục bộ bằng 1. Dùng toàn bộ giá trị cũ để tính gradient trước khi cập nhật. Đây là một bước trên một mẫu, chưa phải kết quả của cả bốn mẫu XOR.
+[click] **3 · ReLU** Cả hai điểm dương nên đầu ra giữ nguyên.
 
-Ở lần bấm 14, chỉ các tham số được cập nhật. Bấm thêm 5 lần để tính lại t, h, z, p và ℓᵢ trên cùng mẫu với bộ tham số mới. So sánh xác suất và log xác suất trước và sau cập nhật.
+[click] **4 · Điểm cuối** Hai nhánh góp 2 và 1, vừa đủ bù độ lệch −3.
 
-Nếu dùng cả bốn mẫu để cập nhật một lần thì sao?
+[click] **5 · Xác suất** z bằng 0 đưa ta về giữa đường sigmoid, p bằng 0,5.
+
+[click] **6 · Mục tiêu** Nhãn đúng là sáng nên lấy ln p, bằng khoảng −0,6931. Nhớ số này để lát nữa so sánh.
+
+[click] **7 · Đi ngược** Đạo hàm ln p là 1/p. Tại p bằng một nửa, độ nhạy bằng 2.
+
+[click] **8 · Qua sigmoid** Nhân với p(1 − p) = 0,25 được 0,5. Dạng chung là y − p vì nếu y bằng 0, đạo hàm ln(1 − p) theo z là −p.
+
+[click] **9 · Nhánh trên** Khi h₁ tăng một lượng nhỏ, z tăng gấp đôi lượng đó vì v₁ = 2. Nhân 0,5 với 2 được 1.
+
+[click] **10 · Qua ReLU** Tại t₁ dương, độ dốc bằng 1 nên tín hiệu truyền ngược giữ nguyên.
+
+[click] **11 · Dừng tại a₁₁** Đạo hàm t₁ theo a₁₁ là x₁. Nhân thêm 1, kết quả vẫn là 1. Tăng nhẹ trọng số này sẽ làm ℓᵢ tăng.
+
+[click] **12 · Nhánh dưới** Dùng lại đạo hàm theo z bằng 0,5. Ta chỉ cần nhân tiếp các đạo hàm trên nhánh dưới. Đây là cách lan truyền ngược tiết kiệm phép tính.
+
+[click] **13 · Cả chín số** Hai cạnh từ x₂ có gradient 0 vì x₂ bằng 0. Đạo hàm theo v₂ bằng 0,5 × h₂ = 0,25. Mỗi độ lệch có đạo hàm cục bộ bằng 1.
+
+[click] **14 · Cập nhật** Dùng cùng bộ tham số cũ để tính cả chín đạo hàm rồi mới cộng 0,1 lần gradient. Chẳng hạn a₁₁ tăng từ 1 lên 1,1.
+
+[click] **15 · Tính lại** Giữ nguyên đầu vào. Cả trọng số và độ lệch ẩn đã tăng nên hai điểm mới là 1,2 và 0,7.
+
+[click] **16 · Kích hoạt** Hai điểm vẫn dương, ReLU giữ cả hai.
+
+[click] **17 · Điểm mới** Hai đóng góp là 2,46 và 1,4175. Cộng độ lệch −2,95 được 0,9275.
+
+[click] **18 · Xác suất mới** Từ 50% lên 71,66%, mạng nghiêng nhiều hơn về nhãn sáng.
+
+[click] **19 · Đối chiếu** −0,3333 lớn hơn −0,6931. Ta đã cải thiện trên mẫu vừa xét. Ba mẫu còn lại có thể thay đổi theo hướng khác.
+
+**Chuyển ý** Muốn xét cả bốn mẫu trước khi cập nhật, ta kết hợp bốn gradient ra sao?
 -->
 
 ---
@@ -1739,9 +1954,13 @@ $$\theta_{\text{mới}}=\theta+\alpha\,\nabla_\theta \bar{\ell}$$
 Khác với cách cộng tổng ở ví dụ email, ta chia trung bình để độ lớn bước cập nhật không phình theo số mẫu.
 
 <!--
-Thức · CS188 L22
+**Thức · 42**
 
-Ở slide trước, ta tính một vector gồm 9 đạo hàm cho một mẫu. Ở đây ta tính bốn vector như vậy, giữ nguyên trọng số và độ lệch cho đến khi tính xong cả bốn mẫu. Chẳng hạn, lấy trung bình bốn đạo hàm theo a₁₁ để được phần tử đầu tiên của gradient trung bình. Làm tương tự với tám phần tử còn lại. Mục tiêu là tối đa hóa trung bình log xác suất của nhãn đúng trên toàn bộ tập XOR. Sang slide sau, demo XorLab bắt đầu lại từ đúng 9 tham số khởi tạo ở slide tính tay trước đó (trước khi cập nhật).
+Giữ nguyên chín tham số trong lúc tính cả bốn mẫu. Mỗi mẫu cho một vector chín đạo hàm. Hãy tưởng tượng xếp chúng thành bốn hàng rồi lấy trung bình theo từng cột.
+
+**Giải thích** Đạo hàm của trung bình bằng trung bình các đạo hàm. Chẳng hạn, cộng bốn đạo hàm theo a₁₁ rồi chia 4. Hai mẫu có thể kéo cùng một trọng số theo hai hướng ngược nhau. Ta chỉ cập nhật một lần sau khi gộp.
+
+**Chuyển ý** Quay lại bộ tham số ban đầu, trước bước tính tay, rồi xem mạng học cả bốn mẫu thế nào.
 -->
 
 ---
@@ -1757,11 +1976,13 @@ class: lecture v5
 Nhãn thật: <i class="off">■ Tắt</i>　<i class="on">● Sáng</i>　 Nền mỗi ô dựa trên $p$ tại tâm ô: <i class="on">xanh</i> nếu $p\ge 0{,}5$, <i class="off">cam</i> nếu $p<0{,}5$.
 
 <!--
-Thức · CS188 L22
+**Thức · 43**
 
-Bắt đầu từ mạng ReLU trong ví dụ tính gradient, trước khi cập nhật. Dự đoán sáng khi p ≥ 0,5. Đọc hai hàng (1,1) và (0,1) đang sai. Mỗi epoch lấy trung bình gradient của cả bốn mẫu. Quy ước đạo hàm ReLU tại 0 bằng 0.
+Bắt đầu với hai hàng sai (1,1) và (0,1). Mỗi ô nền cho biết dự đoán tại tâm ô. Màu càng đậm thì xác suất càng xa 0,5. Mỗi epoch dùng cả bốn mẫu để cập nhật một lần.
 
-Bấm +1 epoch. Đặt lại rồi bấm +10. Số mẫu đúng vẫn là 2/4 nhưng điểm trung bình tăng từ −0,687 lên −0,587. Màu nền càng đậm thì p càng xa 0,5. Đặt lại rồi bấm +50 epoch. Mạng chuyển từ đúng 2/4 sang 4/4. Đặt lại để chạy từng bước. Điểm trung bình có thể tăng trước khi số mẫu đúng tăng. Kết quả phụ thuộc vào khởi tạo và tốc độ học.
+**Giải thích** Bấm +1 epoch, đặt lại rồi thử +10. Số dự đoán đúng vẫn là 2/4 nhưng log xác suất trung bình tăng từ −0,687 lên −0,587. Xác suất có thể tiến gần nhãn đúng trước khi vượt ngưỡng. Đặt lại rồi thử +50 để thấy 4/4 với khởi tạo này.
+
+**Chuyển ý** Nếu chuyển từ đoán sáng hay tắt sang vẽ một đường liên tục, cách sắp xếp các nơ-ron có ảnh hưởng gì?
 -->
 
 ---
@@ -1775,15 +1996,13 @@ class: lecture v5
 <CurveLab duel />
 
 <!--
-Thức · CS188 L22
+**Thức · 44**
 
-Từ phân loại XOR, ta chuyển sang hồi quy. Mỗi mạng nhận x, dự đoán độ cao y bằng đầu ra tuyến tính và dùng Adam để giảm sai số bình phương trung bình trên nét vẽ.
+Bây giờ đầu ra là độ cao dự đoán ŷ tại x. Mạng rộng dùng một tầng tám nút, mạng sâu dùng bốn tầng, mỗi tầng hai nút. Cả hai đều có 16 trọng số và 9 độ lệch.
 
-Cùng 8 nơ-ron ẩn và 25 tham số, các bạn đoán mạng nào sẽ học sát hơn? Mạng rộng có một tầng ẩn với 8 nơ-ron. Mạng sâu có 4 tầng ẩn, mỗi tầng 2 nơ-ron. Các vòng tròn x và ŷ biểu thị đầu vào và đầu ra. Chạm vào mạng để phóng to và xem 16 trọng số được làm tròn đến hai chữ số thập phân. Độ dày cạnh phản ánh trị tuyệt đối của trọng số. Khi dự đoán thay đổi mạnh, demo tự phát chậm. Khi dao động nhỏ dần, các epoch đi nhanh hơn. Tốc độ phát không thay đổi tốc độ học của Adam. Mỗi mạng có 16 trọng số và 9 độ lệch b. Có 8 độ lệch ở các nơ-ron ẩn và 1 ở đầu ra. Đầu vào x không có độ lệch.
+**Giải thích** Chọn Chữ V rồi bấm So sánh. Tạm dừng và kéo x để đọc hai dự đoán. Adam giảm trung bình bình phương sai số. RMSE là căn bậc hai của trung bình các (ŷ − y)², cùng đơn vị với y. Sau 1.200 epoch, mạng có RMSE nhỏ hơn trên 129 điểm bám nét này sát hơn. Thử Sóng sin trước khi kết luận vì kết quả còn phụ thuộc khởi tạo và dữ liệu.
 
-Chọn Chữ V và bấm So sánh. Tạm dừng, kéo x để xem các nơ-ron ReLU nào đang hoạt động ứng với điểm đó. Hai chấm màu trên đồ thị là dự đoán của hai mạng. Kéo x chỉ đổi điểm đang quan sát. Bấm Tiếp tục để trọng số thay đổi. Đổi sang Sóng sin hoặc tự vẽ để thử lại.
-
-Đối chiếu RMSE trên 129 điểm sau 1.200 epoch. Kết quả phụ thuộc vào khởi tạo và quá trình tối ưu. Khả năng biểu diễn một hàm và khả năng học được hàm đó là hai câu hỏi khác nhau.
+**Chuyển ý** Hai mạng có cấu trúc khác nhau nhưng mỗi vòng học đều làm ba việc quen thuộc.
 -->
 
 ---
@@ -1813,13 +2032,13 @@ Trong thực tế, ta chỉ cần xây dựng mạng và hàm mục tiêu. Các 
 </style>
 
 <!--
-Thức · CS188 L22
+**Thức · 45**
 
-Từ một đường sang cả mạng. Ví dụ đạo hàm theo điểm đầu ra chỉ tính một lần rồi truyền cho cả hai nơ-ron. Nếu một giá trị được dùng ở hai nơi, cộng cả hai đóng góp. Tự động vi phân áp dụng đạo hàm của phép toán, không cần xê dịch tham số để ước lượng.
+Mời lớp nhớ lại ví dụ a₁₁. Tính xuôi cho p và lưu các giá trị trung gian. Lan truyền ngược dùng lại chúng để tính gradient. Cuối cùng thuật toán tối ưu mới đổi tham số.
 
-Nếu chỉ chạy lan truyền ngược, tham số đã đổi chưa? Chưa. Bước này tính gradient, còn thuật toán tối ưu mới dùng gradient để cập nhật. Xem Berkeley L22, trang 33–34.
+**Giải thích** Nếu chỉ chạy lan truyền ngược, trọng số đã đổi chưa? Chưa. Dọc một đường, ta nhân các đạo hàm cục bộ. Khi một giá trị ảnh hưởng đến mục tiêu qua nhiều đường, ta cộng các đóng góp. Sau khi cập nhật, ta tính xuôi lại vì dự đoán đã thay đổi.
 
-Chuyển từ kết quả trên tập huấn luyện sang khả năng khái quát hóa.
+**Chuyển ý** Trở lại hai ví dụ chính. Khi nào chỉ cần chỉnh tham số, khi nào cần học đặc trưng mới?
 -->
 
 ---
@@ -1843,11 +2062,11 @@ Tính xuôi → lan truyền ngược để tính gradient → cập nhật tr�
 **Naïve Bayes** học các xác suất từ số đếm. **Hồi quy Logistic** học trọng số trên đặc trưng có sẵn. **Mạng nơ-ron** còn học cách tạo đặc trưng.
 
 <!--
-Thức · CS188 L22
+**Thức · 46**
 
-Quay lại hai câu hỏi ban đầu. Với ba email, chỉ cần đổi độ lệch, xác suất spam đã đi từ 50% lên 62,2%, gần tỷ lệ hai phần ba hơn. Với XOR, dù chỉnh đường thẳng thế nào, ta cũng không tách được bốn điểm ban đầu. Tầng ẩn ReLU cho ta cách biểu diễn mới để tầng cuối phân loại được.
+Với ba email, đổi b từ 0 lên 0,5 đã đưa dự đoán từ 50% lên 62,2%, gần tỉ lệ 2/3 hơn. Với XOR, chỉnh một đường thẳng mãi vẫn không tách được hai lớp. Hai nơ-ron ReLU đã thay đổi cách biểu diễn để tầng cuối làm được việc đó.
 
-Ở đầu bài, Naïve Bayes học các xác suất từ số đếm. Đến Logistic, ta học trọng số trên các đặc trưng đã chọn. Với mạng nơ-ron, ta còn học được cách tạo đặc trưng. Lan truyền ngược tính gradient cho cả mạng, rồi thuật toán tối ưu dùng gradient ấy để cập nhật tham số.
+**Giải thích** Naïve Bayes học các bảng xác suất từ số đếm. Logistic học trọng số trên những đặc trưng ta chọn. Mạng nơ-ron còn học cách tạo đặc trưng. Với dữ liệu thực tế, ta vẫn cần kiểm tra trên mẫu mới để biết mô hình tổng quát hóa đến đâu.
 
-Em cảm ơn thầy và các bạn đã lắng nghe. Nhóm em xin nhận câu hỏi.
+**Kết bài** Em cảm ơn thầy và các bạn đã lắng nghe. Nhóm em xin nhận câu hỏi.
 -->
