@@ -127,38 +127,6 @@ act: "Mở đầu"
 </div>
 
 ---
-act: "Mở đầu"
----
-
-# Lộ trình Naïve Bayes
-
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;align-items:stretch;">
-
-<div style="border-top:5px solid #2226a3;background:#f4f6fd;padding:26px 22px;display:flex;flex-direction:column;gap:12px;">
-  <div style="color:#2226a3;font-size:0.86em;font-weight:700;letter-spacing:0.05em;">PHẦN A</div>
-  <div style="font-size:27px;font-weight:600;color:#111;line-height:1.22;">Phân loại &amp; Mô hình Naïve Bayes</div>
-  <div style="color:#404e68;line-height:1.35;">Lọc thư rác, chữ số viết tay, xác suất điều kiện và Bag-of-Words.</div>
-</div>
-
-<div style="border-top:5px solid #2226a3;background:#f4f6fd;padding:26px 22px;display:flex;flex-direction:column;gap:12px;">
-  <div style="color:#2226a3;font-size:0.86em;font-weight:700;letter-spacing:0.05em;">PHẦN B</div>
-  <div style="font-size:27px;font-weight:600;color:#111;line-height:1.22;">Huấn luyện &amp; Quá khớp</div>
-  <div style="color:#404e68;line-height:1.35;">Chia 3 tập dữ liệu, ERM và hiện tượng Overfitting.</div>
-</div>
-
-<div style="border-top:5px solid #2226a3;background:#f4f6fd;padding:26px 22px;display:flex;flex-direction:column;gap:12px;">
-  <div style="color:#2226a3;font-size:0.86em;font-weight:700;letter-spacing:0.05em;">PHẦN C</div>
-  <div style="font-size:27px;font-weight:600;color:#111;line-height:1.22;">Ước lượng, Làm trơn &amp; Demo</div>
-  <div style="color:#404e68;line-height:1.35;">MLE / MAP, làm trơn Laplace, tinh chỉnh <em>k</em> và thực nghiệm.</div>
-</div>
-
-</div>
-
-<p style="text-align:center;color:#2226a3;margin-top:46px;font-size:25px;">
-<strong>Trọng tâm:</strong> phân loại dựa trên mô hình xác suất — đơn giản, nhanh và hiệu quả.
-</p>
-
----
 act: "Phân loại"
 ---
 
@@ -547,50 +515,50 @@ act: "Huấn luyện & Đánh giá"
 
 # Tối thiểu hóa Rủi ro Thực nghiệm (ERM)
 
-<div style="display:flex;justify-content:center;margin:24px 0 20px;">
-<svg viewBox="0 0 920 230" style="width:100%;max-height:245px;">
-  <!-- True world cloud box -->
-  <rect x="20" y="26" width="230" height="125" rx="6" fill="#f8f9fc" stroke="#5B627D" stroke-width="2" stroke-dasharray="8 6" />
-  <text x="135" y="68" text-anchor="middle" fill="#404e68" style="font-size:21px;font-weight:700;">Thế giới thực</text>
-  <text x="135" y="98" text-anchor="middle" fill="#5B627D" style="font-size:18px;">(phân phối thật)</text>
-  <text x="135" y="128" text-anchor="middle" fill="#C23B22" style="font-size:17px;">Không biết trước</text>
+<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:28px 0 20px;">
+  <div style="flex:1;min-height:140px;border:2px dashed #5B627D;background:#f8f9fc;padding:16px 14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+    <div style="font-size:23px;font-weight:700;color:#404e68;">Thế giới thực</div>
+    <div style="color:#5B627D;margin-top:4px;">(phân phối thật)</div>
+    <div style="color:#C23B22;margin-top:6px;font-size:0.86em;">Không biết trước</div>
+  </div>
 
-  <!-- Arrow 1 -->
-  <line x1="255" y1="88" x2="335" y2="88" stroke="#2226a3" stroke-width="3" />
-  <polygon points="335,88 321,80 321,96" fill="#2226a3" />
-  <text x="295" y="74" text-anchor="middle" fill="#2226a3" style="font-size:16px;">Lấy mẫu</text>
+  <div style="display:flex;flex-direction:column;align-items:center;color:#2226a3;min-width:86px;">
+    <div style="font-size:0.78em;font-weight:600;">Lấy mẫu</div>
+    <div style="font-size:30px;line-height:1;">→</div>
+  </div>
 
-  <!-- Training set box -->
-  <rect x="342" y="26" width="235" height="125" rx="6" fill="#f4f6fd" stroke="#2226a3" stroke-width="2.5" />
-  <text x="459" y="68" text-anchor="middle" fill="#2226a3" style="font-size:21px;font-weight:700;">Tập Train</text>
-  <circle cx="408" cy="108" r="7" fill="#2226a3" />
-  <circle cx="436" cy="122" r="7" fill="#2226a3" />
-  <circle cx="464" cy="102" r="7" fill="#C23B22" />
-  <circle cx="494" cy="118" r="7" fill="#2226a3" />
-  <circle cx="516" cy="96" r="7" fill="#C23B22" />
+  <div style="flex:1;min-height:140px;border:2.5px solid #2226a3;background:#f4f6fd;padding:16px 14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+    <div style="font-size:23px;font-weight:700;color:#2226a3;">Tập Train</div>
+    <div style="display:flex;gap:10px;margin-top:14px;align-items:center;">
+      <span style="width:14px;height:14px;border-radius:50%;background:#2226a3;display:inline-block;"></span>
+      <span style="width:14px;height:14px;border-radius:50%;background:#C23B22;display:inline-block;"></span>
+      <span style="width:14px;height:14px;border-radius:50%;background:#2226a3;display:inline-block;"></span>
+      <span style="width:14px;height:14px;border-radius:50%;background:#C23B22;display:inline-block;"></span>
+      <span style="width:14px;height:14px;border-radius:50%;background:#2226a3;display:inline-block;"></span>
+    </div>
+  </div>
 
-  <!-- Arrow 2 -->
-  <line x1="582" y1="88" x2="662" y2="88" stroke="#2226a3" stroke-width="3" />
-  <polygon points="662,88 648,80 648,96" fill="#2226a3" />
-  <text x="622" y="74" text-anchor="middle" fill="#2226a3" style="font-size:16px;">Tối ưu</text>
+  <div style="display:flex;flex-direction:column;align-items:center;color:#2226a3;min-width:76px;">
+    <div style="font-size:0.78em;font-weight:600;">Tối ưu</div>
+    <div style="font-size:30px;line-height:1;">→</div>
+  </div>
 
-  <!-- Best model box -->
-  <rect x="668" y="26" width="232" height="125" rx="6" fill="#2226a3" />
-  <text x="784" y="74" text-anchor="middle" fill="#fff" style="font-size:21px;font-weight:700;">Mô hình tốt nhất</text>
-  <text x="784" y="106" text-anchor="middle" fill="#dbe3ff" style="font-size:18px;">lỗi thấp nhất trên Train</text>
-
-  <!-- Bottom warning -->
-  <rect x="190" y="176" width="540" height="42" rx="4" fill="#fff4f2" stroke="#C23B22" stroke-width="1.5" />
-  <text x="460" y="203" text-anchor="middle" fill="#C23B22" style="font-size:19px;font-weight:600;">Rủi ro: Tốt trên Train ≠ Chắc chắn tốt ngoài đời (Overfitting)</text>
-</svg>
+  <div style="flex:1;min-height:140px;background:#2226a3;color:#fff;padding:16px 14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+    <div style="font-size:23px;font-weight:700;">Mô hình tốt nhất</div>
+    <div style="color:#dbe3ff;margin-top:6px;font-size:0.86em;">lỗi thấp nhất trên Train</div>
+  </div>
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px;">
-  <div style="border-left:4px solid #2226a3;padding:8px 16px;background:#f4f6fd;">
+<div style="border:1.5px solid #C23B22;background:#fff4f2;color:#C23B22;text-align:center;padding:10px 20px;font-weight:600;max-width:780px;margin:0 auto 24px;">
+  Rủi ro: Tốt trên Train ≠ Chắc chắn tốt ngoài đời (Overfitting)
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+  <div style="border-left:4px solid #2226a3;padding:10px 16px;background:#f4f6fd;">
     <strong>Cách 1 · Thêm dữ liệu Train</strong><br/>
     Giúp mẫu gần giống phân phối thật hơn.
   </div>
-  <div style="border-left:4px solid #2226a3;padding:8px 16px;background:#f4f6fd;">
+  <div style="border-left:4px solid #2226a3;padding:10px 16px;background:#f4f6fd;">
     <strong>Cách 2 · Giới hạn độ phức tạp</strong><br/>
     Tránh mô hình “học vẹt” (regularization / làm trơn).
   </div>
@@ -605,9 +573,6 @@ act: "Tổng quát hóa & Quá khớp"
 <div class="mono-cols-2" style="grid-template-columns:1.15fr 1fr;align-items:center;">
 <div>
   <img src="/images/graph-overfit-poly15.png" alt="Đồ thị đa thức bậc 15 quá khớp các điểm dữ liệu" class="pdf-img" style="max-height:305px;" />
-  <div style="border-left:4px solid #C23B22;background:#fff4f2;padding:8px 14px;margin-top:10px;font-size:0.86em;line-height:1.3;">
-    <strong>Đọc đồ thị:</strong> Các chấm xanh là dữ liệu Train. Đường cong <strong>đa thức bậc 15</strong> cố uốn đi sát từng chấm nên vọt lên/xuống cực mạnh ở hai biên → đoán sai dữ liệu mới (<em>Overfitting</em>).
-  </div>
 </div>
 <div>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;text-align:center;">
@@ -682,7 +647,10 @@ Chọn tham số $\theta$ làm **dữ liệu quan sát dễ xảy ra nhất**:
 
 <div class="mono-formula">
 
-$$\theta_{\text{ML}} = \arg\max_\theta P(\mathbf{X} \mid \theta) = \arg\max_\theta \prod_i P_\theta(X_i)$$
+$$\begin{aligned}
+\theta_{\text{ML}} &= \arg\max_\theta P(\mathbf{X} \mid \theta) \\
+&= \arg\max_\theta \prod_i P_\theta(X_i)
+\end{aligned}$$
 
 </div>
 
@@ -696,7 +664,10 @@ Chọn tham số $\theta$ **có khả năng đúng nhất khi đã biết dữ l
 
 <div class="mono-formula">
 
-$$\theta_{\text{MAP}} = \arg\max_\theta P(\theta \mid \mathbf{X}) = \arg\max_\theta \frac{P(\mathbf{X} \mid \theta) P(\theta)}{P(\mathbf{X})}$$
+$$\begin{aligned}
+\theta_{\text{MAP}} &= \arg\max_\theta P(\theta \mid \mathbf{X}) \\
+&= \arg\max_\theta \frac{P(\mathbf{X} \mid \theta) P(\theta)}{P(\mathbf{X})}
+\end{aligned}$$
 
 </div>
 
